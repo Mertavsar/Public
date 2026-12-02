@@ -286,15 +286,34 @@ function kuzu_video_listesi() {
 	return $out;
 }
 
+/** Bölümdeki bütün videolar: önce Instagram'dan otomatik gelenler, sonra paneldeki YouTube linkleri. */
+function kuzu_tum_videolar() {
+	$out = array();
+	foreach ( kuzu_instagram_videolari() as $v ) {
+		$out[] = array(
+			'tur'    => 'ig',
+			'id'     => $v['id'],
+			'kod'    => $v['kod'],
+			'kapak'  => $v['kapak'],
+			'baslik' => $v['baslik'],
+		);
+	}
+	foreach ( kuzu_video_listesi() as $x ) {
+		$out[] = array( 'tur' => 'yt', 'id' => $x[0], 'baslik' => $x[1] );
+	}
+	return $out;
+}
+
 function kuzu_nav_videolar() {
-	if ( kuzu_video_listesi() ) {
+	if ( kuzu_tum_videolar() ) {
 		echo '<a class="nav" href="#videolar">Videolar</a>';
 	}
 }
 
 /** Videolar: video eklenmediyse bölüm hiç görünmez. YouTube oynatıcısı yalnızca tıklanınca yüklenir. */
 function kuzu_videolar() {
-	$v = kuzu_video_listesi();
+	$v   = kuzu_tum_videolar();
+	$kul = kuzu_instagram_kullanici();
 	if ( ! $v ) {
 		return;
 	}
@@ -309,20 +328,34 @@ function kuzu_videolar() {
           <p><?php echo esc_html( kuzu_ayar( 'video_yazi' ) ); ?></p>
         </div>
         <div class="rev-ctrl">
+	<?php if ( $kul ) : ?>
+          <a class="vid-takip" href="<?php echo esc_url( 'https://www.instagram.com/' . $kul . '/' ); ?>" target="_blank" rel="noopener"><?php echo kuzu_ig_ikon(); // sabit SVG ?><span>@<?php echo esc_html( $kul ); ?></span></a>
+	<?php endif; ?>
           <button type="button" class="gal-btn" id="vidPrev" aria-label="Önceki videolar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
           <button type="button" class="gal-btn" id="vidNext" aria-label="Sonraki videolar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
         </div>
       </div>
       <div class="vids" id="vids">
 	<?php foreach ( $v as $x ) :
-		list( $id, $baslik ) = $x;
+		$id     = $x['id'];
+		$baslik = $x['baslik'];
 		$etiket = $baslik ? $baslik : 'Kuzu Lahmacun videosu';
 		?>
         <figure class="vid">
+		<?php if ( 'ig' === $x['tur'] ) : ?>
+          <button type="button" class="vid-kare" data-ig="<?php echo esc_url( rest_url( 'kuzu/v1/ig/' . $id ) ); ?>"<?php echo $x['kod'] ? ' data-ig-kod="' . esc_attr( $x['kod'] ) . '"' : ''; ?> aria-label="<?php echo esc_attr( 'Videoyu oynat: ' . $etiket ); ?>">
+			<?php if ( $x['kapak'] ) : ?>
+            <img src="<?php echo esc_url( $x['kapak'] ); ?>" alt="" loading="lazy" decoding="async" width="405" height="720">
+			<?php endif; ?>
+            <span class="vid-kaynak" aria-hidden="true"><?php echo kuzu_ig_ikon(); // sabit SVG ?></span>
+            <span class="vid-oyna" aria-hidden="true"><?php echo $play; // sabit SVG ?></span>
+          </button>
+		<?php else : ?>
           <button type="button" class="vid-kare" data-yt="<?php echo esc_attr( $id ); ?>" aria-label="<?php echo esc_attr( 'Videoyu oynat: ' . $etiket ); ?>">
             <img src="https://i.ytimg.com/vi/<?php echo esc_attr( $id ); ?>/oardefault.jpg" data-yedek="https://i.ytimg.com/vi/<?php echo esc_attr( $id ); ?>/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="405" height="720">
             <span class="vid-oyna" aria-hidden="true"><?php echo $play; // sabit SVG ?></span>
           </button>
+		<?php endif; ?>
 		<?php if ( $baslik ) : ?>
           <figcaption><?php echo esc_html( $baslik ); ?></figcaption>
 		<?php endif; ?>
@@ -394,4 +427,9 @@ function kuzu_siparis( $yer ) {
 	} else {
 		echo "\n      " . '<div class="siparis-btns final-sip">' . $btns . "\n      </div>";
 	}
+}
+
+/** Instagram logosu (tek renk, currentColor). */
+function kuzu_ig_ikon() {
+	return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg>';
 }

@@ -4,7 +4,8 @@ Site lahmacunun hikâyesini anlatır (sitede her yerde "Lahmacun" yazılır). Ka
 fırın, servis. Havada dökülen her malzemenin adı, düştüğü yerden çıkan ince bir çizgiyle
 yazılır. Ardından kısa lahm-ı acîn yazısı, göç hikâyesi, dört kalem (hamur, et, iç, fırın),
 ustanın sözlüğü, menü ve paket sipariş butonları, galeri (işletmenin fotoğraflarıyla slider), Google yorumları,
-merak edilenler (SSS) ve final gelir. Kısa yazının hemen altında YouTube Shorts videoları (çerçeveli, 9:16).
+merak edilenler (SSS) ve final gelir. Kısa yazının hemen altında videolar (çerçeveli, 9:16): Instagram hesabındaki son Reels
+kendiliğinden gelir, ardından panelde elle girilen YouTube Shorts linkleri dizilir.
 
 - `index.html`: sitenin tamamı (tek dosya).
 - `kaynak/sahne1-3.mp4`: Google Flow sahneleri (beze ve açılış, malzeme yağmuru, fırın).
@@ -36,6 +37,12 @@ Medya'dan, ad, link, renk; sürükleyerek sıralanır; "+ Yemeksepeti" gibi hız
 kayan bant, galeri (Medya'dan seçilir, sürükleyerek sıralanır), Google API anahtarı ve "Yorumları şimdi yenile".
 Yorumlar günde bir kez kendiliğinden yenilenir, sitede yalnızca 5 yıldızlılar görünür. Kaydırma sahnesi, perde
 yazıları ve tasarım koddadır: değişiklik `index.html`'de yapılır, yeni sürüm zip'i üretilir.
+
+Instagram videoları (otomatik): panelde **Videolar: Instagram** kartına Instagram erişim anahtarı
+(Meta geliştirici uygulaması → Instagram ile giriş yapılan API → Belirteç oluştur) bir kez yapıştırılır.
+Tema saatte bir son videoları çeker (`inc/instagram.php`), kapakları `uploads/kuzu-instagram/`
+klasörüne indirir, anahtarı haftada bir 60 gün uzatır. Video dosyası `/wp-json/kuzu/v1/ig/<id>`
+üzerinden o an geçerli Instagram linkine yönlendirilir; oynamazsa Instagram'ın gömme oynatıcısı açılır.
 
 Videolar ayrıca **Görünüm → Özelleştir → Kuzu Lahmacun** içinde: link yapıştırılınca
 sağdaki önizleme o bölüme iner ve videoyu yerinde gösterir; **Yayımla** ile sitede. İki ekran aynı ayarı düzenler.

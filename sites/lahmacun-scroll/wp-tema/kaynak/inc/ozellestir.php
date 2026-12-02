@@ -42,7 +42,7 @@ add_action(
 		};
 
 		// Videolar
-		$wp_customize->add_section( 'kuzu_videolar', array( 'title' => 'Videolar (YouTube Shorts)', 'panel' => 'kuzu', 'priority' => 10 ) );
+		$wp_customize->add_section( 'kuzu_videolar', array( 'title' => 'Videolar (YouTube Shorts)', 'panel' => 'kuzu', 'priority' => 10, 'description' => 'Instagram videoları otomatik gelir: bağlantı Kuzu Lahmacun ayar sayfasındaki Instagram kartından kurulur. Buradaki YouTube linkleri Instagram videolarından sonra dizilir.' ) );
 		$ayar( 'videolar', 'sanitize_textarea_field' );
 		$wp_customize->add_control(
 			'kuzu_ayarlar[videolar]',

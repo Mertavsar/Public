@@ -50,6 +50,13 @@ function kuzu_ayarlar_temizle( $g ) {
 	if ( ! empty( $g['google_anahtar_sil'] ) ) {
 		$out['google_anahtar'] = '';
 	}
+	// Instagram anahtarı: alan boş gelirse kayıtlı olan kalır (sayfada gösterilmez)
+	$yeni                     = trim( sanitize_text_field( $g['instagram_anahtar'] ?? '' ) );
+	$out['instagram_anahtar'] = '' !== $yeni ? $yeni : ( is_array( $eski ) ? ( $eski['instagram_anahtar'] ?? '' ) : '' );
+	if ( ! empty( $g['instagram_anahtar_sil'] ) ) {
+		$out['instagram_anahtar'] = '';
+	}
+	$out['instagram_adet'] = (string) max( 1, min( 30, absint( $g['instagram_adet'] ?? 12 ) ) );
 	return $out;
 }
 
@@ -71,6 +78,8 @@ function kuzu_ayarlar_sayfa() {
 	$a      = get_option( 'kuzu_ayarlar', array() );
 	$anahtar_var = is_array( $a ) && ! empty( $a['google_anahtar'] );
 	$durum  = get_option( 'kuzu_google_durum' );
+	$ig_var = '' !== kuzu_ig_anahtar();
+	$ig_dur = get_option( 'kuzu_instagram_durum' );
 	$ad     = function ( $k ) { return 'kuzu_ayarlar[' . $k . ']'; };
 	$ids    = array_filter( array_map( 'absint', explode( ',', (string) kuzu_ayar( 'galeri' ) ) ) );
 	?>
@@ -79,6 +88,9 @@ function kuzu_ayarlar_sayfa() {
 		<?php settings_errors(); ?>
 		<?php if ( isset( $_GET['yenilendi'] ) && is_array( $durum ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
 			<div class="notice notice-<?php echo ! empty( $durum['hata'] ) ? 'error' : 'success'; ?> is-dismissible"><p><?php echo esc_html( $durum['mesaj'] ); ?></p></div>
+		<?php endif; ?>
+		<?php if ( isset( $_GET['ig'] ) && is_array( $ig_dur ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
+			<div class="notice notice-<?php echo ! empty( $ig_dur['hata'] ) ? 'error' : 'success'; ?> is-dismissible"><p><?php echo esc_html( $ig_dur['mesaj'] ); ?></p></div>
 		<?php endif; ?>
 		<p>Buradaki her şey ana sayfada görünür. Değiştirip en alttaki <b>Değişiklikleri kaydet</b> butonuna basın.
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener">Siteyi yeni sekmede aç →</a></p>
@@ -120,8 +132,37 @@ function kuzu_ayarlar_sayfa() {
 				<p><label>Menünün altındaki not<br><input class="regular-text" name="<?php echo esc_attr( $ad( 'menu_notu' ) ); ?>" value="<?php echo esc_attr( kuzu_ayar( 'menu_notu' ) ); ?>"></label></p>
 			</div>
 
+			<div class="card" id="instagram">
+				<h2>Videolar: Instagram (otomatik)</h2>
+				<p class="ipucu">Instagram hesabı bağlanınca son videolar (Reels) sitedeki Videolar bölümüne kendiliğinden gelir;
+					saatte bir yeni video var mı diye bakılır. Aşağıdaki YouTube linkleri varsa onlar Instagram videolarından sonra dizilir.</p>
+				<?php if ( is_array( $ig_dur ) ) : ?>
+					<p class="kuzu-durum<?php echo ! empty( $ig_dur['hata'] ) ? ' hata' : ''; ?>">
+						<?php echo esc_html( wp_date( 'j F Y H:i', (int) $ig_dur['zaman'] ) . ' · ' . $ig_dur['mesaj'] ); ?></p>
+				<?php endif; ?>
+				<p><label>Instagram erişim anahtarı (access token)<br>
+					<input class="regular-text" type="password" autocomplete="new-password" name="<?php echo esc_attr( $ad( 'instagram_anahtar' ) ); ?>" value=""
+						placeholder="<?php echo $ig_var ? 'Bağlı. Değiştirmek için yeni anahtarı yazın.' : 'IG… ile başlayan uzun anahtar'; ?>"></label></p>
+				<?php if ( $ig_var ) : ?>
+					<p><label><input type="checkbox" name="<?php echo esc_attr( $ad( 'instagram_anahtar_sil' ) ); ?>" value="1"> Instagram bağlantısını kaldır</label></p>
+				<?php endif; ?>
+				<p><label>Sitede en fazla kaç Instagram videosu görünsün<br>
+					<input type="number" min="1" max="30" name="<?php echo esc_attr( $ad( 'instagram_adet' ) ); ?>" value="<?php echo esc_attr( kuzu_ayar( 'instagram_adet' ) ); ?>" style="width:80px"></label></p>
+				<details><summary>Anahtar nasıl alınır? (bir kez, yaklaşık 10 dakika)</summary>
+					<ol>
+						<li>Instagram hesabı <b>İşletme</b> ya da <b>İçerik üreticisi</b> hesabı olmalı (Instagram → Ayarlar → Hesap türü).</li>
+						<li><a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">developers.facebook.com/apps</a> → <b>Uygulama oluştur</b>.
+							Kullanım durumu olarak <b>Instagram</b> (“Instagram'da mesajları ve içeriği yönet”) seçin.</li>
+						<li>Uygulamada <b>Instagram ile giriş yapılan API kurulumu</b> → <b>Hesap ekle</b> → işletmenin Instagram hesabıyla giriş yapın.</li>
+						<li>Hesabın yanındaki <b>Belirteç oluştur</b> (Generate token) butonuna basın, çıkan uzun anahtarı kopyalayıp buraya yapıştırın ve kaydedin.</li>
+					</ol>
+					<p>Anahtar 60 gün geçerlidir; tema onu haftada bir kendiliğinden uzatır, tekrar almanız gerekmez.
+						Instagram şifresi siteye girilmez; anahtar yalnızca videoları okuyabilir, hesapta değişiklik yapamaz.</p>
+				</details>
+			</div>
+
 			<div class="card" id="videolar">
-				<h2>Videolar (YouTube Shorts)</h2>
+				<h2>Videolar: YouTube Shorts (elle)</h2>
 				<p class="ipucu">Her satıra bir video: <code>YouTube linki | başlık</code>. Başlık isteğe bağlı. Shorts, normal video ve youtu.be linkleri olur.
 					Örnek: <code>https://youtube.com/shorts/AbCdEfGhIjK | Fırından yeni çıktı</code>. Hiç video yoksa bölüm sitede görünmez.</p>
 				<textarea rows="6" name="<?php echo esc_attr( $ad( 'videolar' ) ); ?>"><?php echo esc_textarea( kuzu_ayar( 'videolar' ) ); ?></textarea>
@@ -208,6 +249,18 @@ function kuzu_ayarlar_sayfa() {
 		</form>
 
 		<?php kuzu_kare_kontrol_karti(); ?>
+
+		<?php if ( $ig_var ) : ?>
+		<div class="card">
+			<h2>Instagram videolarını şimdi yenile</h2>
+			<p class="ipucu">Yeni paylaşılan video en geç bir saatte kendiliğinden gelir; beklemek istemezseniz basın.</p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="kuzu_instagram_yenile">
+				<?php wp_nonce_field( 'kuzu_instagram_yenile' ); ?>
+				<?php submit_button( 'Instagram videolarını şimdi yenile', 'secondary', 'submit', false ); ?>
+			</form>
+		</div>
+		<?php endif; ?>
 
 		<div class="card">
 			<h2>Yorumları şimdi yenile</h2>

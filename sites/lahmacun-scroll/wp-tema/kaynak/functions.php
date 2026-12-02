@@ -16,6 +16,7 @@ define( 'KUZU_URI', trailingslashit( get_template_directory_uri() ) . 'assets/' 
 require_once __DIR__ . '/inc/varsayilan.php';
 require_once __DIR__ . '/inc/ayarlar.php';
 require_once __DIR__ . '/inc/google.php';
+require_once __DIR__ . '/inc/instagram.php';
 require_once __DIR__ . '/inc/bolumler.php';
 require_once __DIR__ . '/inc/ozellestir.php';
 
