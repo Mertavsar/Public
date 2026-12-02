@@ -56,6 +56,9 @@ function kuzu_ayarlar_temizle( $g ) {
 	if ( ! empty( $g['instagram_anahtar_sil'] ) ) {
 		$out['instagram_anahtar'] = '';
 	}
+	// Eklentinin kısa kodu: yalnızca [ad ...] biçimi
+	$kk                       = trim( sanitize_text_field( $g['instagram_kisakod'] ?? '' ) );
+	$out['instagram_kisakod'] = preg_match( '~^\[[A-Za-z0-9_-]+[^\[\]]*\]$~', $kk ) ? $kk : '';
 	$out['instagram_adet'] = (string) max( 1, min( 30, absint( $g['instagram_adet'] ?? 12 ) ) );
 	return $out;
 }
@@ -134,8 +137,23 @@ function kuzu_ayarlar_sayfa() {
 
 			<div class="card" id="instagram">
 				<h2>Videolar: Instagram (otomatik)</h2>
-				<p class="ipucu">Instagram hesabı bağlanınca son videolar (Reels) sitedeki Videolar bölümüne kendiliğinden gelir;
-					saatte bir yeni video var mı diye bakılır. Aşağıdaki YouTube linkleri varsa onlar Instagram videolarından sonra dizilir.</p>
+				<p class="ipucu">Instagram'daki son paylaşımlar sitedeki Videolar bölümüne kendiliğinden gelir. İki yoldan biri yeter.</p>
+				<h3>Yol 1 · Eklentiyle (en kolay)</h3>
+				<ol class="ipucu">
+					<li>Eklentiler → Yeni ekle → <b>Smash Balloon Instagram Feed</b> (“Smash Balloon Social Photo Feed”) → Kur → Etkinleştir.</li>
+					<li>Sol menüde <b>Instagram Feed</b> → <b>Kaynak ekle / Connect</b> → işletmenin Instagram hesabıyla giriş yapın.</li>
+					<li>Eklentinin verdiği kısa kodu (ör. <code>[instagram-feed feed=1]</code>) aşağıya yapıştırıp kaydedin.</li>
+				</ol>
+				<p><label>Eklentinin kısa kodu<br>
+					<input class="regular-text" name="<?php echo esc_attr( $ad( 'instagram_kisakod' ) ); ?>" value="<?php echo esc_attr( kuzu_ayar( 'instagram_kisakod' ) ); ?>" placeholder="[instagram-feed feed=1]"></label></p>
+				<?php
+				$kk = kuzu_ayar( 'instagram_kisakod' );
+				if ( $kk && preg_match( '~^\[([A-Za-z0-9_-]+)~', $kk, $kkm ) && ! shortcode_exists( $kkm[1] ) ) {
+					echo '<p class="kuzu-durum hata">' . esc_html( $kkm[1] ) . ' kısa kodunu tanıyan eklenti etkin değil; sitede görünmez. Eklentiyi kurup etkinleştirin.</p>';
+				}
+				?>
+				<p class="ipucu">Kaç gönderi, kaç sütun, yalnızca videolar mı: bunlar eklentinin kendi ayarlarından seçilir. Tıklanınca Instagram açılır.</p>
+				<h3>Yol 2 · Eklentisiz (tema kendisi çeker, video sitede oynar)</h3>
 				<?php if ( is_array( $ig_dur ) ) : ?>
 					<p class="kuzu-durum<?php echo ! empty( $ig_dur['hata'] ) ? ' hata' : ''; ?>">
 						<?php echo esc_html( wp_date( 'j F Y H:i', (int) $ig_dur['zaman'] ) . ' · ' . $ig_dur['mesaj'] ); ?></p>

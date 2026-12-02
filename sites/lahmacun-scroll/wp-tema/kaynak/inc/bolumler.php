@@ -304,17 +304,25 @@ function kuzu_tum_videolar() {
 	return $out;
 }
 
+/** Panelde girilen Instagram eklentisi kısa kodu (eklenti etkin değilse boş). */
+function kuzu_ig_eklenti_kodu() {
+	$kk = kuzu_ayar( 'instagram_kisakod' );
+	return $kk && preg_match( '~^\[([A-Za-z0-9_-]+)~', $kk, $m ) && shortcode_exists( $m[1] ) ? $kk : '';
+}
+
 function kuzu_nav_videolar() {
-	if ( kuzu_tum_videolar() ) {
+	if ( kuzu_tum_videolar() || kuzu_ig_eklenti_kodu() ) {
 		echo '<a class="nav" href="#videolar">Videolar</a>';
 	}
 }
 
 /** Videolar: video eklenmediyse bölüm hiç görünmez. YouTube oynatıcısı yalnızca tıklanınca yüklenir. */
 function kuzu_videolar() {
-	$v   = kuzu_tum_videolar();
-	$kul = kuzu_instagram_kullanici();
-	if ( ! $v ) {
+	$ek  = kuzu_ig_eklenti_kodu();
+	// Eklenti bağlıysa Instagram'ı eklenti gösterir; temanın kendi çekimi devre dışı kalır.
+	$v   = $ek ? array_values( array_filter( kuzu_tum_videolar(), function ( $x ) { return 'yt' === $x['tur']; } ) ) : kuzu_tum_videolar();
+	$kul = $ek ? '' : kuzu_instagram_kullanici();
+	if ( ! $v && ! $ek ) {
 		return;
 	}
 	$play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
@@ -331,10 +339,16 @@ function kuzu_videolar() {
 	<?php if ( $kul ) : ?>
           <a class="vid-takip" href="<?php echo esc_url( 'https://www.instagram.com/' . $kul . '/' ); ?>" target="_blank" rel="noopener"><?php echo kuzu_ig_ikon(); // sabit SVG ?><span>@<?php echo esc_html( $kul ); ?></span></a>
 	<?php endif; ?>
+	<?php if ( $v ) : ?>
           <button type="button" class="gal-btn" id="vidPrev" aria-label="Önceki videolar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
           <button type="button" class="gal-btn" id="vidNext" aria-label="Sonraki videolar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+	<?php endif; ?>
         </div>
       </div>
+	<?php if ( $ek ) : ?>
+      <div class="vid-eklenti"><?php echo do_shortcode( $ek ); // eklentinin kendi çıktısı ?></div>
+	<?php endif; ?>
+	<?php if ( $v ) : ?>
       <div class="vids" id="vids">
 	<?php foreach ( $v as $x ) :
 		$id     = $x['id'];
@@ -362,6 +376,7 @@ function kuzu_videolar() {
         </figure>
 	<?php endforeach; ?>
       </div>
+	<?php endif; ?>
     </div>
   </section>
 

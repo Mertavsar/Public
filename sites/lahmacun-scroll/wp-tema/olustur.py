@@ -139,6 +139,7 @@ varsayilan = {
     "galeri_yazi": galeri_yazi,
     "videolar": "",
     "instagram_adet": "12",
+    "instagram_kisakod": "",
     "video_baslik": strip_tags(re.search(r'id="vidTitle">(.*?)</h2>', s).group(1)),
     "video_yazi": strip_tags(re.search(r'id="vidTitle">.*?</h2>\s*<p>(.*?)</p>', s, flags=re.S).group(1)),
     "siparis_yemeksepeti": "",
