@@ -80,3 +80,15 @@ Her videoda iki ayrı kaynak katmanı olur ve kullanıcıya üretimden ÖNCE gö
 Kullanıcıya verilen seslendirme metni HER ZAMAN ElevenLabs v3 etiketli paragraf düzeninde olur
 (`[excited] … [mysterious] … [short pause] … [warm] …`), dosyada `====` blokları arasında.
 Düz satır satır liste verme — kullanıcı "elevenlabs tarzında yaz" diye kızdı. Şablon: midye dolma / ıstakoz seslendirme.txt.
+
+## 2026-11-26…12-09 oturum notları
+- **Render bulutta yavaş** (GPU yok, SwiftShader; salon sahnesi ~3,5 sn/kare). Uzun 3D videolar için ses hizalanmış
+  **render paketi** repoya konur, kullanıcı PC'de (GPU) render eder: `tikla-bakalim/bolumler/2026-11-26-ciftlik-istakozu/render/`
+  (README, gpu-test.cjs, render.cjs, bitir.py). Aynı yapı: `kanallar/sea-secrets/ep04-farmed-lobster/render/`.
+- **Bölüm durumu:** TR çiftlik ıstakozu (ses+paket hazır) · Sea Secrets EP04 "Why Is Lobster So Expensive?" (ses+paket hazır,
+  EN sahneleri kare kontrolü PC'de) · EP05 havyar (ses+hizalama hazır, sahneler SAHNE_PLANI.md'ye göre PC'de yazılacak).
+- **Doğruluk:** "Caviar costs more than gold" YANLIŞ (altın ≥10× pahalı) → kanca efsaneyi çürütür.
+- **Hazır klip edit'i (futbol vb.):** kullanıcı benim seçtiğim müziği beğenmedi ("berbat") → **orijinal müziği koru**, sadece yazıyı değiştir;
+  müzik istenirse önce 2–3 seçenek sun, tek parçayı dayatma.
+- **PDF Mind analitiği:** Atlanta'dan aynı anda gelen, kaynağı "Veri yok", reklamı hiç yüklenemeyen kullanıcılar = Google Play
+  ön lansman test botları (Firebase Test Lab). Ayırmak için `firebase.test.lab` == "true" kontrolü.
