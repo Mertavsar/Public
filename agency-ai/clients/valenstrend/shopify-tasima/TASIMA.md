@@ -243,6 +243,11 @@ PDF'ini aldı). Cloudflare'de AAAA yoktu; değişen sadece 2 kayıt:
   artık 1250 TL eşiği) güncellendi ve kaydedildi; yayın için kullanıcı onayı bekleniyor.
 - Açık: ana sayfa banner görseli hâlâ "5 AL 1 HEDİYE" yazıyor; Meta'da 5 al 1 vaat eden reklamlar olabilir.
 - Fiyat sorusu: koton 250/330; kullanıcı "400 yerine 320" dedi, 320/400 mü kastedildiği soruldu, cevap bekleniyor.
+- Aynı gün güncelleme: kullanıcı "her 1250 TL'ye 1 koton, 2500'e 2" istedi → indirim adı "Her 1250 TL Alışverişe 1 Koton Eşarp
+  Hediye", sipariş başı sınır kaldırıldı. Kayan yazı/ürün notu "Her 1250 TL alışverişe 1 Koton Eşarp hediye"; sepet çubuğu
+  hak sayısını ve bir sonraki hediyeye kalan tutarı gösteriyor. Kullanıcı ana sayfa görselini editörden valenstrend_kampanya.jpg
+  yaptı; korundu. Canlı temada yayın yine changed_on_shopify verdi → canlı index.json birebir sandbox'a yazılıp yayınlandı (OK).
+- Koton fiyatları kullanıcı tarafından 320 / 400 yapılmış (ekranda görüldü).
 
 ## Kaynak mağaza özeti
 
