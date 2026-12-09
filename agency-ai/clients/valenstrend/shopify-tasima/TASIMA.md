@@ -232,6 +232,18 @@ PDF'ini aldı). Cloudflare'de AAAA yoktu; değişen sadece 2 kayıt:
   Araç bu kopyayı yayınlamadı ("only agent-created themes"); kullanıcı Shopify'dan yayınlayacak. Güncelleme 7 yedek.
 - Kullanılmayan dosya: valens-5al1-hediye-mobil.jpg (kullanıcı telefon kırpımı istemedi).
 
+## Kampanya değişikliği (9 Aralık 2026)
+
+- Kullanıcı: "sadece 1250 TL üzeri alışverişe 1 koton hediye ve 1000 TL üzeri ücretsiz kargo olacak, başka kampanya yok".
+- Yeni otomatik indirim: "1250 TL Üzeri Alışverişe 1 Koton Eşarp Hediye" (BXGY) DiscountAutomaticNode/1540323606614 —
+  kampanya-tum-esarp-ve-sallar'dan 1250 TL harcayana koton-esarp'tan 1 ürün %100, sipariş başı 1 kez, 9 Ara'dan itibaren.
+  ("Tüm ürünler" seçeneğini Shopify kabul etmedi; koleksiyon 1175 aktif ürünün 1172'sini kapsıyor, dışarıda bone/toka.)
+- "5 Eşarp/Şal Alana 1 Koton Eşarp Hediye" (1527228399702) kapatıldı (silinmedi, EXPIRED). Ücretsiz kargo kuralı aynen duruyor.
+- Canlı tema Güncelleme 8 (168030339158): kayan yazı, ürün sayfası notu ve sepet hediye çubuğu (vt-sepet-kampanya,
+  artık 1250 TL eşiği) güncellendi ve kaydedildi; yayın için kullanıcı onayı bekleniyor.
+- Açık: ana sayfa banner görseli hâlâ "5 AL 1 HEDİYE" yazıyor; Meta'da 5 al 1 vaat eden reklamlar olabilir.
+- Fiyat sorusu: koton 250/330; kullanıcı "400 yerine 320" dedi, 320/400 mü kastedildiği soruldu, cevap bekleniyor.
+
 ## Kaynak mağaza özeti
 
 | Öğe | Sayı / not |
