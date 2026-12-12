@@ -14,6 +14,8 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z), rnd = Math.random;
 const wrap = document.getElementById("wrap");
 function fit() { const s = Math.min(innerWidth / 1080, innerHeight / 1920); wrap.style.transform = `scale(${s})`; wrap.style.marginLeft = (innerWidth - 1080 * s) / 2 + "px"; }
 addEventListener("resize", fit); fit();
+// telefonda (Mobil oyun yayını) ekrana bir dokunuş → tam ekran: adres çubuğu ve tuşlar gizlenir
+addEventListener("pointerdown", e => { const d = document.documentElement; if (e.target.closest && e.target.closest("#test")) return; if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen({ navigationUI: "hide" }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("portrait").catch(() => {})).catch(() => {}); });
 
 // ------------------------------------------------------------------ 3D sahne
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true });
@@ -141,7 +143,7 @@ function findPort(text) { const words = (text || "").toLocaleUpperCase("tr-TR").
   return null; }
 function cityAdd(P, c, k) { if (!c) return; P.cities[c] = (P.cities[c] || 0) + k; const top = Object.entries(P.cities).sort((a, b) => b[1] - a[1])[0];
   if (top && top[1] > 0 && top[0] !== P.topCity) { const old = P.topCity; P.topCity = top[0]; if (old && !S.ended) toast(`${P.short}: ${cap1(top[0])} öne geçti, ${cap1(old)} geride!`, P.css, 3.2); } }
-function joinPort(u, f) { const p = f.region, c = f.city || u.city && CITY[u.city] === p && u.city || null; if (u.port === p && u.city === c) return; const live = !S.ended;
+function joinPort(u, f) { const p = f.region, c = f.city || u.city && CITY[u.city] === p && u.city || null; if (u.port === p && u.city === c) { if (!(now() - (u.sameT || -99) < 20)) { u.sameT = now(); toast(`${u.nick} zaten ${p} ekibinde ⚓`, PORT[p].css, 2); } return; } const live = !S.ended;
   if (u.port) { const O = PORT[u.port]; O.members--; if (live) { O.round -= u.round; cityAdd(O, u.city, -u.round); } O.night -= u.night; }
   u.port = p; u.city = c; const P = PORT[p]; P.members++; P.lastAct = now(); if (live) { P.round += u.round; cityAdd(P, c, u.round); } P.night += u.night;
   toast(`${u.nick}${c ? " (" + cap1(c) + ")" : ""} ${p} ekibine katıldı!`, P.css, 2.6); }

@@ -8,6 +8,18 @@ Python gerekmez. **GECE-AVI.html**'e çift tıkla → oyun tarayıcıda açılı
 LIVE Studio / OBS'de kaynak olarak bu dosyayı seç (Tarayıcı kaynağı → yerel dosya, 1080×1920).
 game.js değişirse tek dosyayı yeniden üretmek gerekir (esbuild ile paketlenir; Claude yapar).
 
+## LIVE Studio erişimi yoksa: telefondan "Mobil oyun" yayını
+1. Bilgisayarda TikFinity açık ve hesabına bağlı olsun.
+2. Bu klasörde **kopru.bat**'a çift tıkla (Node.js gerekir). Pencerede telefonda açılacak adres yazar,
+   ör. `http://192.168.1.10:8091/GECE-AVI.html?ws=ws://192.168.1.10:8091/`. Pencereyi yayın bitene kadar kapatma.
+   Windows güvenlik duvarı sorarsa "Özel ağ"a izin ver. Telefon ve bilgisayar aynı ev internetinde olmalı.
+3. Telefonda Chrome'da bu adresi aç, ekrana bir kez dokun → oyun tam ekran olur.
+4. TikTok → + → LIVE → **Mobil oyun** (oyun: Fishing Master) → Canlı yayına başla → Chrome'a geri dön.
+Not: Aynı kişi aynı şehri tekrar yazarsa "zaten … ekibinde" yazısı çıkar (20 sn'de bir).
+
+## Paketleme
+game.js değişince bu klasörde `node paketle.mjs` → GECE-AVI.html yeniden üretilir (esbuild, `three` → lib/three.module.js).
+
 ## Kurulum (Python'lu eski yol, ~15 dk)
 1. **Python** kur (python.org) — sadece sayfayı bilgisayarında açmak için.
 2. **TikFinity** kur (tikfinity.zerody.one), TikTok kullanıcı adınla bağlan.
