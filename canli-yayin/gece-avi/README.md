@@ -3,7 +3,12 @@
 4 bölge takımı yarışır, hediyeler balık olur. İzleyici sohbete şehrini yazar (RİZE, SAMSUN, İSTANBUL, İZMİR…),
 oyun onu bölgesine ekler; hediye attıkça sürüyü bölgesine çeker. Tur bitince en çok kasa getiren bölge kazanır.
 
-## Kurulum (bir kez, ~15 dk)
+## En kolay yol: GECE-AVI.html
+Python gerekmez. **GECE-AVI.html**'e çift tıkla → oyun tarayıcıda açılır (deneme: adrese `?demo=1&test=1` ekle).
+LIVE Studio / OBS'de kaynak olarak bu dosyayı seç (Tarayıcı kaynağı → yerel dosya, 1080×1920).
+game.js değişirse tek dosyayı yeniden üretmek gerekir (esbuild ile paketlenir; Claude yapar).
+
+## Kurulum (Python'lu eski yol, ~15 dk)
 1. **Python** kur (python.org) — sadece sayfayı bilgisayarında açmak için.
 2. **TikFinity** kur (tikfinity.zerody.one), TikTok kullanıcı adınla bağlan.
    TikFinity'nin ayarlarında **WebSocket / API** kısmını aç ve port'u kontrol et. Oyun varsayılan olarak
