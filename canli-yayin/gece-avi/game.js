@@ -1,4 +1,4 @@
-// GECE AVI — Tıkla Bakalım TikTok canlı yayın oyunu (3D). Hediye = av, liman takımları yarışır.
+// GECE AVI — Tıkla Bakalım TikTok canlı yayın oyunu (3D). Hediye = av, 4 bölge takımı yarışır.
 // Olaylar TikFinity'nin yerel WebSocket'inden gelir (varsayılan ws://localhost:21213/). ?ws=... ile değişir.
 // Adres parametreleri: ?demo=1 (sahte izleyiciler) · ?test=1 (test paneli) · ?tur=300 (tur saniyesi) · ?hedef=5000 (beğeni hedefi) · ?ses=0
 import * as THREE from "three";
@@ -106,12 +106,20 @@ function splash(p, n = 120, big = false) { const g = new THREE.BufferGeometry(),
 const NETF = new THREE.InstancedMesh(new THREE.SphereGeometry(.7, 8, 6), new THREE.MeshStandardMaterial({ color: 0xffb21a, roughness: .5, emissive: 0x3a2400 }), 60); NETF.frustumCulled = false; scene.add(NETF);
 
 // ------------------------------------------------------------------ oyun durumu
-const PORTS = [
-  ["İSTANBUL", "#e3141b"], ["RİZE", "#1fbf5b"], ["TRABZON", "#a45cff"], ["SAMSUN", "#2f7bff"], ["SİNOP", "#ffb01f"], ["ORDU", "#ff6fae"], ["GİRESUN", "#00c2b8"],
-  ["ZONGULDAK", "#9aa7b4"], ["ÇANAKKALE", "#ff7a1a"], ["İZMİR", "#00a3ff"], ["MUĞLA", "#7ad1ff"], ["ANTALYA", "#ff4d4d"], ["MERSİN", "#ffd23a"], ["KASTAMONU", "#8bc34a"]];
+const PORTS = [ // [bölge, renk, kısa ad]
+  ["DOĞU KARADENİZ", "#1fbf5b", "D. KARADENİZ"], ["BATI KARADENİZ", "#2f7bff", "B. KARADENİZ"], ["MARMARA", "#e3141b", "MARMARA"], ["EGE-AKDENİZ", "#ffb01f", "EGE-AKDENİZ"]];
 const norm = s => s.toLocaleUpperCase("tr-TR").replace(/[^A-ZÇĞİÖŞÜ]/g, "");
-const ALIAS = { BODRUM: "MUĞLA", FETHİYE: "MUĞLA", MARMARİS: "MUĞLA", İNEBOLU: "KASTAMONU", İST: "İSTANBUL", İSTANBULL: "İSTANBUL", ISTANBUL: "İSTANBUL", RIZE: "RİZE", SINOP: "SİNOP", IZMIR: "İZMİR", CANAKKALE: "ÇANAKKALE", MUGLA: "MUĞLA", GIRESUN: "GİRESUN", MERSIN: "MERSİN" };
-const PORT = {}; PORTS.forEach(([n, c]) => PORT[n] = { name: n, css: c, col: new THREE.Color(c), round: 0, night: 0, members: 0, boat: null, slot: -1, lastAct: 0 });
+const asc = s => s.replace(/Ç/g, "C").replace(/Ğ/g, "G").replace(/İ/g, "I").replace(/Ö/g, "O").replace(/Ş/g, "S").replace(/Ü/g, "U");
+const CITIES = {
+  "DOĞU KARADENİZ": ["RİZE", "TRABZON", "ARTVİN", "GİRESUN", "ORDU", "HOPA", "ÇAYELİ", "PAZAR", "ARDEŞEN", "FINDIKLI", "AKÇAABAT", "SÜRMENE", "OF", "GÜMÜŞHANE", "BAYBURT"],
+  "BATI KARADENİZ": ["SAMSUN", "SİNOP", "KASTAMONU", "ZONGULDAK", "BARTIN", "AMASRA", "İNEBOLU", "DÜZCE", "AKÇAKOCA", "KARASU", "SAKARYA", "BOLU", "ÇORUM", "AMASYA", "TOKAT", "KARABÜK"],
+  "MARMARA": ["İSTANBUL", "TEKİRDAĞ", "KOCAELİ", "İZMİT", "BURSA", "BALIKESİR", "ÇANAKKALE", "YALOVA", "BANDIRMA", "ERDEK", "GELİBOLU", "EDİRNE", "KIRKLARELİ", "MUDANYA", "GEMLİK", "AYVALIK"],
+  "EGE-AKDENİZ": ["İZMİR", "MUĞLA", "AYDIN", "ANTALYA", "MERSİN", "BODRUM", "FETHİYE", "MARMARİS", "DATÇA", "KUŞADASI", "ÇEŞME", "FOÇA", "DİKİLİ", "KAŞ", "ALANYA", "ADANA", "HATAY", "İSKENDERUN", "MANİSA", "DENİZLİ"]};
+const CITY = {}; for (const [r, cs] of Object.entries(CITIES)) for (const c of cs) CITY[c] = r;
+const CITYKEYS = Object.keys(CITY).sort((a, b) => b.length - a.length);
+const REGKEY = { DOĞUKARADENİZ: "DOĞU KARADENİZ", DOGUKARADENIZ: "DOĞU KARADENİZ", BATIKARADENİZ: "BATI KARADENİZ", BATIKARADENIZ: "BATI KARADENİZ", MARMARA: "MARMARA", EGE: "EGE-AKDENİZ", AKDENİZ: "EGE-AKDENİZ", AKDENIZ: "EGE-AKDENİZ", EGEAKDENİZ: "EGE-AKDENİZ" };
+const PORT = {}; PORTS.forEach(([n, c, sh]) => PORT[n] = { name: n, short: sh, css: c, col: new THREE.Color(c), round: 0, night: 0, members: 0, boat: null, slot: -1, lastAct: 0, cities: {}, topCity: null });
+const cap1 = c => c.charAt(0) + c.slice(1).toLocaleLowerCase("tr-TR");
 const USERS = {}; // id -> {nick, port, night, round, rank}
 const RANKS = [[0, "MİÇO"], [10, "TAYFA"], [50, "AĞCI"], [150, "REİS"], [400, "KAPTAN"], [1000, "AMİRAL"]];
 const rankOf = k => RANKS.filter(r => k >= r[0]).pop()[1];
@@ -121,15 +129,25 @@ const fishOf = d => FISH.filter(f => d >= f[0]).pop();
 const S = { roundNo: 1, roundStart: 0, likes: 0, goal: CFG.hedef, poyrazUntil: 0, lodosUntil: 0, lodosDir: 0, captain: null, ended: 0, winner: null, lastGift: 0, nextIdle: 15, quiz: null, shake: 0 };
 const now = () => performance.now() / 1000;
 const popups = [], toasts = [], welcomes = [];
-function toast(txt, col = "#ffd23a", dur = 3.2) { toasts.push({ txt, col, t0: now(), dur }); if (toasts.length > 3) toasts.shift(); }
-function user(d) { const id = d.uniqueId || d.userId || d.nickname || "misafir"; let u = USERS[id]; if (!u) { u = USERS[id] = { id, nick: (d.nickname || id).slice(0, 18), port: null, night: 0, round: 0, rank: "MİÇO", seen: now() }; welcome(u); } return u; }
-function welcome(u) { welcomes.push({ txt: `Hoş geldin ${u.nick}! ⚓ Limanını yaz, takımına katıl.`, t0: now() }); if (welcomes.length > 2) welcomes.shift(); }
-function findPort(text) { const w = norm(text); for (const [k, v] of Object.entries(ALIAS)) if (w.includes(norm(k))) return v; for (const [n] of PORTS) if (w.includes(norm(n))) return n; return null; }
-function joinPort(u, p) { if (u.port === p) return; const live = !S.ended; if (u.port) { PORT[u.port].members--; if (live) PORT[u.port].round -= u.round; PORT[u.port].night -= u.night; } u.port = p; PORT[p].members++; PORT[p].lastAct = now(); if (live) PORT[p].round += u.round; PORT[p].night += u.night; ensureBoat(p);
-  toast(`${u.nick} ${p} ekibine katıldı!`, PORT[p].css, 2.6); }
+// duyurular sırayla, tek tek çıkar (üst üste binmesin); kuyrukta en fazla 3 bekler
+function toast(txt, col = "#ffd23a", dur = 3.2) { const t = now(); for (let i = toasts.length - 1; i >= 0; i--) if (t - toasts[i].t0 > toasts[i].dur) toasts.splice(i, 1);
+  if (toasts.length > 3) toasts.splice(1, 1); const prev = toasts[toasts.length - 1]; toasts.push({ txt, col, t0: prev ? Math.max(t, prev.t0 + prev.dur) : t, dur: toasts.length ? Math.min(dur, 2.4) : dur }); }
+function user(d) { const id = d.uniqueId || d.userId || d.nickname || "misafir"; let u = USERS[id]; if (!u) { u = USERS[id] = { id, nick: (d.nickname || id).slice(0, 18), port: null, city: null, night: 0, round: 0, rank: "MİÇO", seen: now() }; welcome(u); } return u; }
+function welcome(u) { welcomes.push({ txt: `Hoş geldin ${u.nick}! ⚓ Şehrini yaz, bölge takımına katıl.`, t0: now() }); if (welcomes.length > 2) welcomes.shift(); }
+// sohbetten şehir bul: tek kelime şehir adı (OF gibi kısa adlar ancak mesajın tamamıysa)
+function findPort(text) { const words = (text || "").toLocaleUpperCase("tr-TR").split(/[^A-ZÇĞİÖŞÜa-zçğıöşü]+/).filter(Boolean).map(norm); const whole = norm(text || "");
+  if (REGKEY[whole]) return { region: REGKEY[whole], city: null };
+  for (const c of CITYKEYS) { const n = norm(c), a = asc(n); if (c.length <= 3 ? (whole === n || whole === a) : words.some(w => w === n || w === a || (n.length >= 5 && (w.startsWith(n) || w.startsWith(a))))) return { region: CITY[c], city: c }; }
+  return null; }
+function cityAdd(P, c, k) { if (!c) return; P.cities[c] = (P.cities[c] || 0) + k; const top = Object.entries(P.cities).sort((a, b) => b[1] - a[1])[0];
+  if (top && top[1] > 0 && top[0] !== P.topCity) { const old = P.topCity; P.topCity = top[0]; if (old && !S.ended) toast(`${P.short}: ${cap1(top[0])} öne geçti, ${cap1(old)} geride!`, P.css, 3.2); } }
+function joinPort(u, f) { const p = f.region, c = f.city || u.city && CITY[u.city] === p && u.city || null; if (u.port === p && u.city === c) return; const live = !S.ended;
+  if (u.port) { const O = PORT[u.port]; O.members--; if (live) { O.round -= u.round; cityAdd(O, u.city, -u.round); } O.night -= u.night; }
+  u.port = p; u.city = c; const P = PORT[p]; P.members++; P.lastAct = now(); if (live) { P.round += u.round; cityAdd(P, c, u.round); } P.night += u.night;
+  toast(`${u.nick}${c ? " (" + cap1(c) + ")" : ""} ${p} ekibine katıldı!`, P.css, 2.6); }
 function onChat(d) { const u = user(d); const p = findPort(d.comment || ""); if (p) joinPort(u, p);
   if (S.quiz && !S.quiz.done && norm(d.comment || "").includes(norm(S.quiz.a))) { S.quiz.done = true; addKasa(u, 5, "DOĞRU CEVAP"); toast(`✅ ${u.nick} bildi: ${S.quiz.a}! +5 kasa`, "#1fbf5b", 4); } }
-function addKasa(u, k, why) { const live = !S.ended; u.night += k; if (live) u.round += k; if (u.port) { if (live) PORT[u.port].round += k; PORT[u.port].night += k; PORT[u.port].lastAct = now(); }
+function addKasa(u, k, why) { const live = !S.ended; u.night += k; if (live) u.round += k; if (u.port) { if (live) { PORT[u.port].round += k; cityAdd(PORT[u.port], u.city, k); } PORT[u.port].night += k; PORT[u.port].lastAct = now(); }
   const r = rankOf(u.night); if (r !== u.rank) { u.rank = r; if (r !== "MİÇO" && r !== "TAYFA") toast(`⭐ ${u.nick} ${r} oldu!`, "#ffd23a", 3.5); }
   const top = Object.values(USERS).sort((a, b) => b.night - a.night)[0]; if (top && top.night > 0 && S.captain !== top.id) { const old = S.captain && USERS[S.captain]; S.captain = top.id; if (old) toast(`⚓ ${top.nick} dümeni ${old.nick}'dan aldı!`, "#ffd23a", 4); } }
 function onGift(d) {
@@ -138,18 +156,15 @@ function onGift(d) {
   const mul = now() < S.poyrazUntil ? 2 : 1; const k = f[2] * rep * mul; addKasa(u, k);
   popups.push({ u, fish: f, k, rep, t0: now(), big: f[2] >= 30, gift: d.giftName || "Hediye" }); if (popups.length > 3) popups.shift();
   S.lastGift = now(); S.nextIdle = 25 + rnd() * 10;
-  if (!u.port) welcomes.push({ txt: `${u.nick}, limanını yaz ki avın limanına yazılsın!`, t0: now() });
+  if (!u.port) welcomes.push({ txt: `${u.nick}, şehrini yaz ki avın bölgene yazılsın!`, t0: now() });
   launchFish(u.port, f, Math.min(rep, 6)); beep(f[2] >= 30 ? "big" : "gift"); if (f[2] >= 100) S.shake = now();
 }
 function onLike(d) { const n = d.likeCount || 1; S.likes += n; if (S.likes >= S.goal) { S.likes -= S.goal; S.goal = Math.round(S.goal * 1.3 / 100) * 100; toast("🎉 GIRGIR AĞI DOLDU! Hepinize teşekkürler!", "#ff2d55", 5); confetti(now()); beep("win"); } }
 function onFollow(d) { const u = user(d); toast(`➕ ${u.nick} kaptanlarımıza katıldı! ⛵`, "#2f7bff", 3); }
 
 // ------------------------------------------------------------------ tekneler ve yuvalar
-const SLOTS = [[0, -66, Math.PI / 2], [-27, -46, .7], [27, -44, 2.4], [-25, -2, -.5], [25, 2, -2.6]];
-function ensureBoat(p) { const P = PORT[p]; if (P.boat) return; const used = new Set(Object.values(PORT).filter(x => x.boat).map(x => x.slot));
-  let slot = SLOTS.findIndex((_, i) => !used.has(i));
-  if (slot < 0) { const weakest = Object.values(PORT).filter(x => x.boat).sort((a, b) => a.round - b.round || a.lastAct - b.lastAct)[0]; if (weakest.round > P.round) return; slot = weakest.slot; scene.remove(weakest.boat); weakest.boat = null; weakest.slot = -1; }
-  const b = makeBoat(P.col.getHex()); scene.add(b); P.boat = b; P.slot = slot; P.enter = now(); }
+const SLOTS = [[-27, -46, .7], [27, -44, 2.4], [-25, -2, -.5], [25, 2, -2.6]];
+PORTS.forEach(([n], i) => { const P = PORT[n]; const b = makeBoat(P.col.getHex()); scene.add(b); P.boat = b; P.slot = i; P.enter = 0; });
 const shoal = { x: 0, z: -18 };
 function boatPos(P) { const [x, z, h] = SLOTS[P.slot]; return { x, z, h }; }
 
@@ -174,8 +189,8 @@ S.lastIdle = 0;
 
 // ------------------------------------------------------------------ tur
 function roundTime(t) { return Math.max(0, CFG.tur - (t - S.roundStart)); }
-function endRound(t) { const w = Object.values(PORT).filter(p => p.round > 0).sort((a, b) => b.round - a.round)[0]; S.ended = t; S.winner = w ? { name: w.name, k: w.round, css: w.css } : null; beep("win"); confetti(t); }
-function newRound(t) { S.roundNo++; S.roundStart = t; S.ended = 0; S.winner = null; for (const p of Object.values(PORT)) p.round = 0; for (const u of Object.values(USERS)) u.round = 0; S.howT = t; }
+function endRound(t) { const w = Object.values(PORT).filter(p => p.round > 0).sort((a, b) => b.round - a.round)[0]; S.ended = t; S.winner = w ? { name: w.name, k: w.round, css: w.css, city: w.topCity } : null; beep("win"); confetti(t); }
+function newRound(t) { S.roundNo++; S.roundStart = t; S.ended = 0; S.winner = null; for (const p of Object.values(PORT)) { p.round = 0; p.cities = {}; p.topCity = null; } for (const u of Object.values(USERS)) u.round = 0; S.howT = t; }
 
 // ------------------------------------------------------------------ ses (WebAudio, yumuşak)
 let AC = null; function beep(kind) { if (!CFG.ses) return; try { AC = AC || new AudioContext(); const t = AC.currentTime; const o = AC.createOscillator(), g = AC.createGain(); o.connect(g); g.connect(AC.destination);
@@ -198,7 +213,7 @@ const panel = document.getElementById("test"); if (Q.get("test") === "1") panel.
 addEventListener("keydown", e => { if (e.key === "t" || e.key === "T") panel.style.display = panel.style.display === "flex" ? "none" : "flex"; });
 const NAMES = ["Ayşe", "Mehmet", "Ali", "Zeynep", "Kemal", "Fatma", "Hasan", "Elif", "Murat", "Emre", "Selin", "Burak", "Deniz", "Reis Osman", "Kaptan Yusuf"];
 const fake = () => { const n = NAMES[Math.floor(rnd() * NAMES.length)]; return { uniqueId: n, nickname: n }; };
-const fakePort = () => PORTS[Math.floor(rnd() * 7)][0];
+const DEMOC = ["RİZE", "TRABZON", "SAMSUN", "SİNOP", "İSTANBUL", "ÇANAKKALE", "İZMİR", "BODRUM", "ANTALYA", "ORDU", "BURSA", "ZONGULDAK"]; const fakePort = () => DEMOC[Math.floor(rnd() * DEMOC.length)];
 const ACT = {
   join: () => { const d = fake(); onChat({ ...d, comment: fakePort() }); },
   rose: () => onGift({ ...fake(), diamondCount: 1, repeatCount: 1 + Math.floor(rnd() * 3), giftName: "Gül" }),
@@ -227,13 +242,13 @@ function panelBox(x, y, w, h, r = 28, border = "rgba(255,210,80,.85)") { G.save(
 function medal(x, y, n) { const c = [["#fff3b0", "#e0a400"], ["#f4f7fb", "#9aa6b3"], ["#ffd2a8", "#b8652a"]][n - 1] || ["#7aa0c8", "#2a4a70"]; const g = G.createRadialGradient(x - 8, y - 8, 2, x, y, 30); g.addColorStop(0, c[0]); g.addColorStop(1, c[1]);
   G.beginPath(); G.arc(x, y, 26, 0, 7); G.fillStyle = g; G.fill(); T(String(n), x, y + 11, 32, "#2a1600", "", 0); }
 function proj(p) { const v = p.clone().project(camera); return [(v.x + 1) / 2 * 1080, (1 - v.y) / 2 * 1920, v.z]; }
-const RULES = "Limanını yaz: İSTANBUL, RİZE, TRABZON, SİNOP…  ●  Hediye at, sürüyü limanına çek  ●  🌹 Gül = hamsi · 🎁 = palamut · 💎 = kalkan · 🦁 = ORKİNOS  ●  Süre bitince sürü kimdeyse o liman kazanır  ●  ❤️ Beğen, gırgır ağını hep birlikte doldurun  ●  ";
+const RULES = "Şehrini yaz: RİZE, SAMSUN, İSTANBUL, İZMİR…  ●  Şehrin bölge takımına katılır: DOĞU KARADENİZ · BATI KARADENİZ · MARMARA · EGE-AKDENİZ  ●  Hediye at, sürüyü bölgene çek  ●  🌹 Gül = hamsi · 🎁 = palamut · 💎 = kalkan · 🦁 = ORKİNOS  ●  Süre bitince en çok kasa getiren bölge kazanır  ●  Bölgenin içinde şehirler de yarışır  ●  ❤️ Beğen, gırgır ağını hep birlikte doldurun  ●  ";
 function drawHUD(t) {
   G.clearRect(0, 0, 1080, 1920);
   // başlık
   G.save(); const rib = G.createLinearGradient(0, 190, 0, 250); rib.addColorStop(0, "#ff3b3b"); rib.addColorStop(1, "#b30d12");
   G.beginPath(); G.moveTo(250, 196); G.lineTo(830, 196); G.lineTo(800, 222); G.lineTo(830, 248); G.lineTo(250, 248); G.lineTo(280, 222); G.closePath(); G.fillStyle = rib; G.fill(); G.restore();
-  T("LİMANLAR YARIŞIYOR", 540, 236, 38, "#fff", "#5a0004", 6); T("GECE AVI", 540, 172, 150, gold(60, 172), "#2a1200", 14);
+  T("BÖLGELER YARIŞIYOR", 540, 236, 38, "#fff", "#5a0004", 6); T("GECE AVI", 540, 172, 150, gold(60, 172), "#2a1200", 14);
   panelBox(40, 60, 170, 78, 24); T(`TUR ${S.roundNo}`, 125, 115, 46, "#fff", "#000", 6);
   const ev = now() < S.poyrazUntil ? ["🌬️ POYRAZ 2X", "#22c1ff", "#1060ff"] : now() < S.lodosUntil ? ["🌊 LODOS", "#2f7bff", "#1b3a8a"] : null;
   if (ev) { G.save(); rr(40, 150, 240, 62, 31); const g = G.createLinearGradient(40, 0, 280, 0); g.addColorStop(0, ev[1]); g.addColorStop(1, ev[2]); G.fillStyle = g; G.shadowColor = ev[1]; G.shadowBlur = 20 + 10 * Math.sin(t * 8); G.fill(); G.restore(); T(ev[0], 160, 193, 34, "#fff", "#00264d", 5); }
@@ -244,10 +259,10 @@ function drawHUD(t) {
   if (hot) T("SON 30 SANİYE!", 540, 320, 60, "#ff4040", "#2a0000", 8);
   // tekne etiketleri
   const lead = Object.values(PORT).filter(p => p.boat).sort((a, b) => b.round - a.round)[0];
-  for (const P of Object.values(PORT)) { if (!P.boat) continue; const [x, y] = proj(P.boat.position.clone().add(V(0, 12, 0))); const L = P === lead && P.round > 0; const w = L ? 290 : 200, h = L ? 92 : 70;
+  for (const P of Object.values(PORT)) { if (!P.boat) continue; const [x, y] = proj(P.boat.position.clone().add(V(0, 12, 0))); const L = P === lead && P.round > 0; const w = L ? 330 : 250, h = L ? 92 : 70;
     const ent = sm((t - P.enter) / .5); G.save(); G.globalAlpha = ent; rr(x - w / 2, y - h, w, h, h / 2); const g = G.createLinearGradient(0, y - h, 0, y); g.addColorStop(0, P.css); g.addColorStop(1, "#140a20"); G.fillStyle = g; G.shadowColor = P.css; G.shadowBlur = L ? 36 : 16; G.fill();
     G.lineWidth = L ? 5 : 3; G.strokeStyle = L ? "#ffd23a" : "rgba(255,255,255,.7)"; G.stroke(); G.restore();
-    T(P.name, x, y - h + (L ? 42 : 31), L ? 38 : 27, "#fff", "#000", 5); T(`🐟 ${P.round} kasa · ${P.members} kişi`, x, y - (L ? 14 : 11), L ? 26 : 20, L ? "#ffe066" : "#dfe9ff", "#000", 4, "center", "PS");
+    T(P.name, x, y - h + (L ? 42 : 31), L ? 34 : 25, "#fff", "#000", 5); T(`🐟 ${P.round} kasa · ${P.members} kişi${P.topCity ? " · " + cap1(P.topCity) : ""}`, x, y - (L ? 14 : 11), L ? 26 : 20, L ? "#ffe066" : "#dfe9ff", "#000", 4, "center", "PS");
     if (L) T("👑", x, y - h - 12, 50, "#fff", "", 0); }
   // hediye kartları
   let py = 1090; for (let i = popups.length - 1; i >= 0; i--) { const p = popups[i], k = t - p.t0; if (k > 3.2) continue; const a = sm(k / .2) * (1 - sm((k - 2.8) / .4)); const s = p.big ? back(k / .35) : 1;
@@ -255,11 +270,11 @@ function drawHUD(t) {
     if (p.big) { hg.addColorStop(0, "#ff2d55"); hg.addColorStop(1, "#ff7a1a"); } else { hg.addColorStop(0, "rgba(255,255,255,.97)"); hg.addColorStop(1, "rgba(230,240,255,.97)"); }
     G.fillStyle = hg; G.shadowColor = p.big ? "#ff2d55" : "rgba(0,0,0,.4)"; G.shadowBlur = p.big ? 36 : 14; G.fill(); G.restore();
     G.save(); G.globalAlpha = a; T(`${p.u.nick} → ${p.fish[1]}!${p.rep > 1 ? " x" + p.rep : ""}`, 110, py + (p.big ? 54 : 44), p.big ? 44 : 36, p.big ? "#fff" : "#111", p.big ? "#5a0010" : "", p.big ? 5 : 0, "left");
-    T(`+${p.k} kasa${p.u.port ? " · " + p.u.port : ""}`, 110, py + (p.big ? 96 : 78), 26, p.big ? "#fff3a8" : "#555", "", 0, "left", "PS"); T(p.big ? "💎" : "🐟", 60, py + (p.big ? 76 : 62), 44, "#fff", "", 0); G.restore(); py -= p.big ? 134 : 108; }
+    T(`+${p.k} kasa${p.u.port ? " · " + (p.u.city ? cap1(p.u.city) + " → " : "") + p.u.port : ""}`, 110, py + (p.big ? 96 : 78), 26, p.big ? "#fff3a8" : "#555", "", 0, "left", "PS"); T(p.big ? "💎" : "🐟", 60, py + (p.big ? 76 : 62), 44, "#fff", "", 0); G.restore(); py -= p.big ? 134 : 108; }
   // büyük +kasa yazısı
   const lb = popups.length && popups[popups.length - 1]; if (lb && lb.big && t - lb.t0 < 1.6) { const k = t - lb.t0; G.save(); G.globalAlpha = 1 - sm((k - 1.2) / .4); T(`+${lb.k} KASA!`, 540, 1000 - k * 40, Math.round(92 * back(k / .3)), gold(900, 1000), "#2a1200", 12); G.restore(); }
   // duyurular (dümen, rütbe, poyraz...)
-  let ty = 1230; for (const o of toasts) { const k = t - o.t0; if (k > o.dur) continue; const a = sm(k / .2) * (1 - sm((k - o.dur + .3) / .3)); G.save(); G.globalAlpha = a; G.font = "34px PS"; const w = Math.min(980, G.measureText(o.txt).width + 70);
+  let ty = 1240; for (const o of toasts) { const k = t - o.t0; if (k < 0 || k > o.dur) continue; const a = sm(k / .2) * (1 - sm((k - o.dur + .3) / .3)); G.save(); G.globalAlpha = a; G.font = "34px PS"; const w = Math.min(980, G.measureText(o.txt).width + 70);
     rr(540 - w / 2, ty, w, 64, 32); G.fillStyle = o.col; G.shadowColor = o.col; G.shadowBlur = 18; G.fill(); G.restore(); G.save(); G.globalAlpha = a; T(o.txt, 540, ty + 44, 34, "#111", "", 0, "center", "PS"); G.restore(); ty += 74; }
   // hoş geldin
   const wl = welcomes.filter(w => t - w.t0 < 4); wl.forEach((w, i) => { const k = t - w.t0, a = sm(k / .25) * (1 - sm((k - 3.6) / .4)); G.save(); G.globalAlpha = a; G.font = "30px PS"; const ww = Math.min(1000, G.measureText(w.txt).width + 60);
@@ -269,13 +284,12 @@ function drawHUD(t) {
     G.save(); G.globalAlpha = a; T("❓ SORU · ilk bilen +5 kasa", 540, 520, 30, "#22c1ff", "", 0, "center", "PS"); T(S.quiz.q, 540, 580, 40, "#fff", "#000", 5); if (S.quiz.done) T("✅ BİLİNDİ: " + S.quiz.a, 540, 660, 40, "#1fbf5b", "#000", 5); G.restore(); }
   // nasıl oynanır (tur başında)
   if (S.howT && t - S.howT < 7) { const k = t - S.howT, a = sm(k / .3) * (1 - sm((k - 6.5) / .5)); G.save(); G.globalAlpha = a; panelBox(60, 420, 960, 330, 34);
-    T("NASIL OYNANIR?", 540, 490, 56, gold(440, 490), "#2a1200", 8); ["① Sohbete LİMANINI yaz", "② Hediye at → balığı limanına çek", "③ Süre bitince sürü kimdeyse o kazanır"].forEach((s, i) => T(s, 540, 560 + i * 62, 40, "#fff", "#000", 5, "center", "PS")); G.restore(); }
+    T("NASIL OYNANIR?", 540, 490, 56, gold(440, 490), "#2a1200", 8); ["① Sohbete ŞEHRİNİ yaz (Rize, İzmir…)", "② Hediye at → balığı bölgene çek", "③ En çok kasa getiren bölge kazanır"].forEach((s, i) => T(s, 540, 560 + i * 62, 40, "#fff", "#000", 5, "center", "PS")); G.restore(); }
   // tablo + reis (alt)
-  const B = 1335; panelBox(40, B, 600, 300, 30); T("⚓ LİMANLAR · BU TUR", 70, B + 54, 38, gold(B + 20, B + 54), "#1a0d00", 6, "left");
-  const rows = Object.values(PORT).filter(p => p.members > 0 || p.round > 0).sort((a, b) => b.round - a.round).slice(0, 4); const mx = Math.max(1, ...rows.map(r => r.round));
-  if (!rows.length) T("Henüz liman yok — limanını yaz!", 340, B + 160, 30, "#9fc3e0", "", 0, "center", "PS");
-  rows.forEach((P, i) => { const y = B + 108 + i * 50; medal(90, y - 11, i + 1); T(P.name, 132, y, 30, "#fff", "#000", 4, "left", "PS");
-    G.save(); rr(340, y - 26, 200, 24, 12); G.fillStyle = "rgba(255,255,255,.1)"; G.fill(); rr(340, y - 26, Math.max(10, 200 * P.round / mx), 24, 12); const bg = G.createLinearGradient(340, 0, 540, 0); bg.addColorStop(0, P.css); bg.addColorStop(1, "#fff"); G.fillStyle = bg; G.fill(); G.restore();
+  const B = 1335; panelBox(40, B, 600, 300, 30); T("⚓ BÖLGELER · BU TUR", 70, B + 54, 38, gold(B + 20, B + 54), "#1a0d00", 6, "left");
+  const rows = Object.values(PORT).sort((a, b) => b.round - a.round); const mx = Math.max(1, ...rows.map(r => r.round));
+    rows.forEach((P, i) => { const y = B + 108 + i * 50; medal(90, y - 11, i + 1); T(P.short, 132, y - 6, 27, "#fff", "#000", 4, "left", "PS"); T(P.topCity ? "önde: " + cap1(P.topCity) : "şehrini yaz!", 132, y + 18, 19, P.topCity ? "#ffe066" : "#9fc3e0", "", 0, "left", "PS");
+    G.save(); rr(350, y - 26, 190, 24, 12); G.fillStyle = "rgba(255,255,255,.1)"; G.fill(); rr(350, y - 26, Math.max(10, 190 * P.round / mx), 24, 12); const bg = G.createLinearGradient(350, 0, 540, 0); bg.addColorStop(0, P.css); bg.addColorStop(1, "#fff"); G.fillStyle = bg; G.fill(); G.restore();
     T(String(P.round), 610, y, 32, "#ffe066", "#000", 4, "right"); });
   panelBox(660, B, 380, 300, 30); T("GECENİN REİSİ", 850, B + 54, 36, gold(B + 20, B + 54), "#1a0d00", 6);
   const cap = S.captain && USERS[S.captain];
@@ -294,7 +308,7 @@ function drawHUD(t) {
   for (const x0 of [270 - off, 270 - off + tw]) T(RULES, x0, 1800, 36, "#fff", "#000", 3, "left", "PS"); G.restore();
   // tur sonu
   if (S.ended) { const k = t - S.ended, a = sm(k / .4); G.save(); G.globalAlpha = a; rr(60, 520, 960, 300, 34); G.fillStyle = S.winner ? S.winner.css : "#333"; G.shadowColor = "#000"; G.shadowBlur = 40; G.fill(); G.lineWidth = 8; G.strokeStyle = "#ffd23a"; G.stroke(); G.restore();
-    G.save(); G.globalAlpha = a; if (S.winner) { T("AĞ KAPANDI! 🎣", 540, 600, 54, "#fff", "#000", 6); T(`${S.winner.name} ${S.winner.k} KASA`, 540, 700, 88, gold(620, 700), "#2a1200", 12); T("TURUN KAZANANI!", 540, 780, 44, "#fff", "#000", 6); }
+    G.save(); G.globalAlpha = a; if (S.winner) { T("AĞ KAPANDI! 🎣", 540, 600, 54, "#fff", "#000", 6); T(`${S.winner.name} ${S.winner.k} KASA`, 540, 700, 72, gold(620, 700), "#2a1200", 12); T(S.winner.city ? `TURUN KAZANANI! · en çok kasa: ${cap1(S.winner.city)}` : "TURUN KAZANANI!", 540, 780, 40, "#fff", "#000", 6); }
     else { T("Bu tur av çıkmadı", 540, 690, 60, "#fff", "#000", 6); } G.restore(); }
   // konfeti
   const ck = t - confT; if (ck >= 0 && ck < 4) for (let i = 0; i < 160; i++) { const r = (i * 7919) % 1000 / 1000, x = (i * 89) % 1080, y = ck * (300 + r * 600) + (i * 37) % 400 - 300; G.save(); G.globalAlpha = 1 - sm((ck - 3) / 1); G.fillStyle = ["#ffd54a", "#e3141b", "#3fa06a", "#2aa8ff", "#fff"][i % 5]; G.translate(x, y); G.rotate(t * 5 + i); G.fillRect(-6, -10, 12, 20); G.restore(); }
@@ -312,10 +326,6 @@ function frame() {
   seaU.uT.value = t; sea.position.set(Math.round(camera.position.x / 20) * 20, 0, Math.round(camera.position.z / 20) * 20); sky.position.copy(camera.position); STARS.position.copy(camera.position);
   const cp = camera.position; moon.position.set(cp.x - 300, cp.y - 30, cp.z - 1500); moon.scale.setScalar(26); moon.lookAt(cp); moonHalo.position.copy(moon.position); moonHalo.scale.setScalar(55); moonHalo.lookAt(cp);
   moonPath.position.set(cp.x - 160, .4, cp.z - 600); moonPath.scale.set(50, 1000, 1); moonPath.rotation.z = -.24;
-  // en çok kasası olan 5 liman denizde: tekne yoksa en zayıf teknenin yerine geçer
-  if (Math.floor(t * .5) !== S.lastFix) { S.lastFix = Math.floor(t * .5); const want = Object.values(PORT).filter(p => p.round > 0 && !p.boat).sort((a, b) => b.round - a.round)[0]; if (want) ensureBoat(want.name); }
-  // ilk açılışta boş deniz olmasın: en az iki tekne
-  if (!Object.values(PORT).some(p => p.boat)) { ensureBoat("İSTANBUL"); ensureBoat("RİZE"); }
   // sürünün hedefi: bu turda önde giden liman (lodosta kaçar)
   const active = Object.values(PORT).filter(p => p.boat); const lead = active.slice().sort((a, b) => b.round - a.round)[0];
   let tx = 0, tz = -24; if (lead && lead.round > 0) { const b = boatPos(lead); const tot = active.reduce((s, p) => s + p.round, 0) || 1; const pull = clamp(.25 + .45 * lead.round / tot, 0, .7); tx = b.x * pull; tz = -24 + (b.z + 24) * pull; }

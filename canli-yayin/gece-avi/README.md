@@ -1,7 +1,7 @@
 # 🎣 GECE AVI — Tıkla Bakalım TikTok canlı yayın oyunu
 
-Limanlar yarışır, hediyeler balık olur. İzleyici sohbete limanını yazar (İSTANBUL, RİZE, TRABZON…),
-hediye attıkça sürüyü kendi limanına çeker; tur bitince sürü hangi limanın önündeyse o kazanır.
+4 bölge takımı yarışır, hediyeler balık olur. İzleyici sohbete şehrini yazar (RİZE, SAMSUN, İSTANBUL, İZMİR…),
+oyun onu bölgesine ekler; hediye attıkça sürüyü bölgesine çeker. Tur bitince en çok kasa getiren bölge kazanır.
 
 ## Kurulum (bir kez, ~15 dk)
 1. **Python** kur (python.org) — sadece sayfayı bilgisayarında açmak için.
@@ -24,13 +24,19 @@ hediye attıkça sürüyü kendi limanına çeker; tur bitince sürü hangi lima
 Birden fazlası: `http://localhost:8080/?tur=240&hedef=3000`
 
 ## Kurallar (ekranda alt bantta döner)
-- Sohbete **liman** yaz → o limanın ekibisin (İSTANBUL, RİZE, TRABZON, SAMSUN, SİNOP, ORDU, GİRESUN, ZONGULDAK, ÇANAKKALE, İZMİR, MUĞLA/BODRUM, ANTALYA, MERSİN, KASTAMONU).
+- Sohbete **şehrini** yaz → şehrin bölge takımına katılırsın. Ekranda hep 4 tekne var:
+  - DOĞU KARADENİZ: Rize, Trabzon, Artvin, Giresun, Ordu…
+  - BATI KARADENİZ: Samsun, Sinop, Kastamonu, Zonguldak, Bartın…
+  - MARMARA: İstanbul, Tekirdağ, Kocaeli, Bursa, Balıkesir, Çanakkale…
+  - EGE-AKDENİZ: İzmir, Muğla/Bodrum, Aydın, Antalya, Mersin…
+  (tam liste `game.js` → `CITIES`; bölge adını yazan da katılır)
+- Bölgenin içinde şehirler de yarışır: "D. KARADENİZ: Rize öne geçti, Trabzon geride!" 
 - **Hediye = av** (elmas değerine göre): hamsi 1 · istavrit 3 · palamut 10 · torik 20 · lüfer 30 · kalkan 50 · **orkinos 100** kasa. Seri hediyeler (x5 gül) çarpılır.
 - **Poyraz**: 30 sn av 2 kat · **Lodos**: sürü 20 sn kaçar · **Yunus**, **Soru** (ilk bilen +5 kasa): sessiz anlarda kendiliğinden gelir.
 - **Gecenin Reisi**: gece boyu en çok kasa çıkaran; biri geçerse "dümeni kaptı". Rütbeler: Miço → Tayfa → Ağcı → Reis → Kaptan → Amiral.
 - **Beğeniler** gırgır ağını doldurur; dolunca herkes birlikte kutlar, hedef büyür.
-- Tur sonu: ağ kapanır, kazanan liman ilan edilir, 10 sn sonra yeni tur.
+- Tur sonu: ağ kapanır, kazanan bölge ve o bölgenin en çok kasa getiren şehri ilan edilir, 10 sn sonra yeni tur.
 
 ## Kurallara uygunluk (hesap güvenliği)
 Hediye karşılığında para, çekiliş ya da gerçek ödül **vaat etme**. Oyundaki ödül yalnızca ekrandaki unvan ve skordur.
-Hediye atmayanlar da beğeni ve sohbetle oynar. Kimseyi hediyeye zorlayan cümle kurma; limanlar arası şaka güzel, hakaret engellenir.
+Hediye atmayanlar da beğeni ve sohbetle oynar. Kimseyi hediyeye zorlayan cümle kurma; bölgeler arası şaka güzel, hakaret engellenir.
