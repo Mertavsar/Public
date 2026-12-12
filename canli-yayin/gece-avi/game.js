@@ -125,7 +125,7 @@ function toast(txt, col = "#ffd23a", dur = 3.2) { toasts.push({ txt, col, t0: no
 function user(d) { const id = d.uniqueId || d.userId || d.nickname || "misafir"; let u = USERS[id]; if (!u) { u = USERS[id] = { id, nick: (d.nickname || id).slice(0, 18), port: null, night: 0, round: 0, rank: "MİÇO", seen: now() }; welcome(u); } return u; }
 function welcome(u) { welcomes.push({ txt: `Hoş geldin ${u.nick}! ⚓ Limanını yaz, takımına katıl.`, t0: now() }); if (welcomes.length > 2) welcomes.shift(); }
 function findPort(text) { const w = norm(text); for (const [k, v] of Object.entries(ALIAS)) if (w.includes(norm(k))) return v; for (const [n] of PORTS) if (w.includes(norm(n))) return n; return null; }
-function joinPort(u, p) { if (u.port === p) return; if (u.port) PORT[u.port].members--; u.port = p; PORT[p].members++; PORT[p].lastAct = now(); PORT[p].round += u.round; PORT[p].night += u.round; ensureBoat(p);
+function joinPort(u, p) { if (u.port === p) return; const live = !S.ended; if (u.port) { PORT[u.port].members--; if (live) PORT[u.port].round -= u.round; PORT[u.port].night -= u.night; } u.port = p; PORT[p].members++; PORT[p].lastAct = now(); if (live) PORT[p].round += u.round; PORT[p].night += u.night; ensureBoat(p);
   toast(`${u.nick} ${p} ekibine katıldı!`, PORT[p].css, 2.6); }
 function onChat(d) { const u = user(d); const p = findPort(d.comment || ""); if (p) joinPort(u, p);
   if (S.quiz && !S.quiz.done && norm(d.comment || "").includes(norm(S.quiz.a))) { S.quiz.done = true; addKasa(u, 5, "DOĞRU CEVAP"); toast(`✅ ${u.nick} bildi: ${S.quiz.a}! +5 kasa`, "#1fbf5b", 4); } }
