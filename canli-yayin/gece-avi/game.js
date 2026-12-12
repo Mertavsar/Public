@@ -203,7 +203,11 @@ function connect() { let ws; try { ws = new WebSocket(CFG.ws); } catch (e) { set
   ws.onopen = () => { wsOK = true; stEl.textContent = "TikFinity bağlı ✓"; };
   ws.onclose = () => { wsOK = false; stEl.textContent = "bağlı değil (3 sn sonra tekrar)"; setTimeout(connect, 3000); };
   ws.onerror = () => { };
-  ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (_) { return; } const ev = (m.event || m.type || "").toLowerCase(), d = m.data || m;
+  ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (_) { return; } const ev = String(m.event || m.type || "").toLowerCase(); let d = m.data || m;
+    // farklı biçimler: kullanıcı bilgisi data.user içinde de gelebilir
+    if (d.user && typeof d.user === "object") d = { ...d.user, ...d, uniqueId: d.uniqueId || d.user.uniqueId || d.user.userId, nickname: d.nickname || d.user.nickname };
+    if (d.giftDetails && !d.diamondCount) d.diamondCount = d.giftDetails.diamondCount; if (d.giftDetails && !d.giftName) d.giftName = d.giftDetails.giftName;
+    if (ev) { stEl.textContent = "TikFinity bağlı ✓ · son olay: " + ev; }
     if (ev === "chat" || ev === "comment") onChat(d); else if (ev === "gift") onGift(d); else if (ev === "like") onLike(d);
     else if (ev === "follow" || (ev === "social" && /follow/i.test(d.displayType || ""))) onFollow(d); else if (ev === "member" || ev === "join") user(d); }; }
 connect();
