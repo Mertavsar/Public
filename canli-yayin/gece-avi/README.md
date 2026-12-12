@@ -1,0 +1,36 @@
+# 🎣 GECE AVI — Tıkla Bakalım TikTok canlı yayın oyunu
+
+Limanlar yarışır, hediyeler balık olur. İzleyici sohbete limanını yazar (İSTANBUL, RİZE, TRABZON…),
+hediye attıkça sürüyü kendi limanına çeker; tur bitince sürü hangi limanın önündeyse o kazanır.
+
+## Kurulum (bir kez, ~15 dk)
+1. **Python** kur (python.org) — sadece sayfayı bilgisayarında açmak için.
+2. **TikFinity** kur (tikfinity.zerody.one), TikTok kullanıcı adınla bağlan.
+   TikFinity'nin ayarlarında **WebSocket / API** kısmını aç ve port'u kontrol et. Oyun varsayılan olarak
+   `ws://localhost:21213/` adresini dinler; farklıysa adrese `?ws=ws://localhost:PORT/` ekle.
+3. Bu klasörde **baslat.bat**'a çift tıkla → tarayıcıda oyun ve test paneli açılır (`http://localhost:8080/?test=1`).
+   Test panelinde "Gül", "Orkinos", "Poyraz" gibi butonlarla dene. Sağ üstteki panelde "TikFinity bağlı ✓" yazmalı.
+4. **TikTok LIVE Studio** (veya OBS): yeni kaynak → **Tarayıcı / Link** → `http://localhost:8080/`
+   Boyut **1080 × 1920**. (Yayında test panelini kapalı tut: adreste `?test=1` olmasın; panel T tuşuyla da açılır.)
+
+## Adres ayarları
+| Parametre | Ne yapar | Varsayılan |
+|---|---|---|
+| `?tur=300` | Tur süresi (sn) | 300 |
+| `?hedef=5000` | Beğeni (gırgır ağı) hedefi | 5000 |
+| `?demo=1` | Sahte izleyicilerle kendi kendine oynar (deneme/tanıtım) | kapalı |
+| `?ses=0` | Oyun seslerini kapatır | açık |
+| `?ws=…` | TikFinity WebSocket adresi | ws://localhost:21213/ |
+Birden fazlası: `http://localhost:8080/?tur=240&hedef=3000`
+
+## Kurallar (ekranda alt bantta döner)
+- Sohbete **liman** yaz → o limanın ekibisin (İSTANBUL, RİZE, TRABZON, SAMSUN, SİNOP, ORDU, GİRESUN, ZONGULDAK, ÇANAKKALE, İZMİR, MUĞLA/BODRUM, ANTALYA, MERSİN, KASTAMONU).
+- **Hediye = av** (elmas değerine göre): hamsi 1 · istavrit 3 · palamut 10 · torik 20 · lüfer 30 · kalkan 50 · **orkinos 100** kasa. Seri hediyeler (x5 gül) çarpılır.
+- **Poyraz**: 30 sn av 2 kat · **Lodos**: sürü 20 sn kaçar · **Yunus**, **Soru** (ilk bilen +5 kasa): sessiz anlarda kendiliğinden gelir.
+- **Gecenin Reisi**: gece boyu en çok kasa çıkaran; biri geçerse "dümeni kaptı". Rütbeler: Miço → Tayfa → Ağcı → Reis → Kaptan → Amiral.
+- **Beğeniler** gırgır ağını doldurur; dolunca herkes birlikte kutlar, hedef büyür.
+- Tur sonu: ağ kapanır, kazanan liman ilan edilir, 10 sn sonra yeni tur.
+
+## Kurallara uygunluk (hesap güvenliği)
+Hediye karşılığında para, çekiliş ya da gerçek ödül **vaat etme**. Oyundaki ödül yalnızca ekrandaki unvan ve skordur.
+Hediye atmayanlar da beğeni ve sohbetle oynar. Kimseyi hediyeye zorlayan cümle kurma; limanlar arası şaka güzel, hakaret engellenir.

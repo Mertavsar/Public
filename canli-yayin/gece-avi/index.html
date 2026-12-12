@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Gece Avı — Tıkla Bakalım canlı yayın oyunu</title>
+<style>
+@font-face{font-family:AN;src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:PS;src:url(fonts/Poppins-SemiBold.ttf)}
+html,body{margin:0;background:#050b16;overflow:hidden}
+#wrap{position:relative;width:1080px;height:1920px;transform-origin:0 0}
+canvas{position:absolute;left:0;top:0}
+#test{position:fixed;right:10px;bottom:10px;display:none;flex-wrap:wrap;gap:6px;width:420px;font:600 14px PS,sans-serif;z-index:9;background:rgba(0,0,0,.6);padding:10px;border-radius:12px}
+#test button{flex:1 1 30%;padding:8px;border:0;border-radius:8px;background:#ffd23a;font:inherit;cursor:pointer}
+#test .t{flex-basis:100%;color:#fff}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head><body>
+<div id="wrap"><canvas id="gl" width="1080" height="1920"></canvas><canvas id="hud" width="1080" height="1920"></canvas></div>
+<div id="test"><div class="t">TEST PANELİ (T tuşu aç/kapa) · bağlantı: <span id="st">—</span></div>
+<button data-a="join">Yeni izleyici + liman</button><button data-a="rose">🌹 Gül</button><button data-a="mid">🎁 Orta hediye</button>
+<button data-a="big">💎 Büyük hediye</button><button data-a="orca">🐋 Orkinos</button><button data-a="like">❤️ 300 beğeni</button>
+<button data-a="follow">➕ Takip</button><button data-a="poyraz">🌬️ Poyraz</button><button data-a="lodos">🌊 Lodos</button>
+<button data-a="quiz">❓ Soru</button><button data-a="end">⏱ Turu bitir</button><button data-a="demo">▶ Demo aç/kapa</button></div>
+<script type="module" src="game.js"></script>
+</body></html>
