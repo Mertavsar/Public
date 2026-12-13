@@ -261,6 +261,15 @@ PDF'ini aldı). Cloudflare'de AAAA yoktu; değişen sadece 2 kayıt:
 - Meta reklam hesabı: 13 Ara 20:36'da durum "In grace period" (ödeme ek süresi) oldu; kullanıcıya bildirildi.
   "1198089626086188 görülemiyor" hatasının sahibi API'den bulunamadı (büyük ihtimalle silinmiş/erişilemeyen video/gönderi).
 
+## Butonlar, başlıklar, Premium bölümü, sepet önerileri (13–14 Aralık 2026)
+
+- Ürün sayfası Sepete Ekle / Hemen Satın Al: yeşil gradyan (#3B7A5A → #24513C → #1A3A2B), banner yeşili #1E3C2D'den.
+- Ana sayfa bölüm başlıkları ortalı ve yarı kalın (Newsreader 500); "Tümünü Gör" bölüm sonunda ortada, çerçevesiz yeşil yazı + ok. Hepsi `sections/vt-stil.liquid` içinde CSS.
+- Krem bölümler (Koton, Organik Şal) beyaza yumuşak gradyanla geçiyor.
+- Kampanyalı Eşarp bölümü yerine Premium Eşarp (banner `premium_esarp.jpg`). Mert editörde Koton / Organik Eşarp / Organik Şal bannerlarını Gemini görselleriyle değiştirdi; birleştirilip korundu.
+- Sepet: mevcut `vt-sepet-kampanya` çubuğu (1000 TL kargo, 1250 TL hediye) duruyor. Yeni `snippets/vt-sepet-oneri.liquid`: sepette 3 öneri + "Ekle" butonu; hediye hakkı varsa Koton Eşarp'tan, yoksa Çok Satanlar'dan.
+- Mert'in talimatı: tema değişikliklerinde onay sormadan yap ve yayına al. Reklam hesabı kuralı (§0) değişmedi.
+
 ## Kategori sıralamaları, Çok Satanlar, kart tasarımı (13 Aralık 2026)
 
 - Kural: kategoride önce Mert'in verdiği kodlar (verilen sırayla, stokta olanlar; tam açık/düz çekim görseller öne), hemen ardından o listedeki TÜKENDİ'ler, sonra kategorinin geri kalanı. Listede olmayan ürün öne alınmaz.
