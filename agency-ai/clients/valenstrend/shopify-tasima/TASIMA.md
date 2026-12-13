@@ -249,6 +249,18 @@ PDF'ini aldı). Cloudflare'de AAAA yoktu; değişen sadece 2 kayıt:
   yaptı; korundu. Canlı temada yayın yine changed_on_shopify verdi → canlı index.json birebir sandbox'a yazılıp yayınlandı (OK).
 - Koton fiyatları kullanıcı tarafından 320 / 400 yapılmış (ekranda görüldü).
 
+## Ana sayfa mobil düzen + Koton sıralaması (13 Aralık 2026)
+
+- Kullanıcı ana görseli editörden değiştirdi: masaüstü Valens_Esarp_Kampanyasi_ve_Ucretsiz_Kargo.png,
+  mobil Gemini_Generated_Image_803hgu803hgu803h.jpg. Korundu.
+- Ana sayfadaki 5 ürün listesi mobilde kaydırmalı listeden 2 sütun ızgaraya alındı (carousel_on_mobile=false).
+  Yayın changed_on_shopify verdi; canlı index.json okunup üzerine uygulandı, kullanıcı onayıyla force yayın (OK).
+- product-list section'a "Mobilde gösterilecek ürün sayısı" (mobile_max_products, 0 = hepsi) ayarı eklendi;
+  mobilde fazlası CSS ile gizleniyor, masaüstü etkilenmiyor. Ana sayfadaki 5 listede 6 (2×3). Yayında.
+- Koton Eşarp kategorisi (MANUAL) başına kullanıcının listesi alındı: 774, 776, 767, 755, 743, 719, 706, 701, 700, 655, 591.
+- Meta reklam hesabı: 13 Ara 20:36'da durum "In grace period" (ödeme ek süresi) oldu; kullanıcıya bildirildi.
+  "1198089626086188 görülemiyor" hatasının sahibi API'den bulunamadı (büyük ihtimalle silinmiş/erişilemeyen video/gönderi).
+
 ## Kaynak mağaza özeti
 
 | Öğe | Sayı / not |
