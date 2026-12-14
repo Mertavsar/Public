@@ -1,6 +1,6 @@
-[mysterious] Lüfer balığını izlemek için, denizin dibine gizli dinleme cihazları yerleştirildi.
+[excited] Lüfer, her yıl İstanbul'un tam ortasından iki kez geçen bir balık. [mysterious] Üstelik küçükken adı bile farklı.
 
-[curious] Çünkü bu balık her yıl, İstanbul'un tam ortasından iki kez geçiyor. Neden? [warm] Adım adım anlatayım, cevabı sonda.
+[curious] Peki neden her yıl aynı yolu yüzüyor? [warm] Adım adım anlatayım, cevabı sonda.
 
 [warm] Bu videoyu balık seven birine gönder, kanala da abone ol.
 
@@ -20,9 +20,9 @@
 
 [excited] Lüfer sürüleri bu kez ters yöne döner. Boğaz'dan aşağı, Marmara'ya ve Ege'ye.
 
-[curious] Peki o dinleme cihazları ne yapıyor?
+[mysterious] Bu yolculuk o kadar önemli ki, lüferi izlemek için denizin dibine gizli dinleme cihazları yerleştirildi.
 
-[calm] Kuzey Ege'den Çanakkale'ye, Marmara'nın iki kıyısından İstanbul Boğazı'na, Kefken'den İğneada'ya kadar, tam yirmi beş noktaya alıcı yerleştirildi. [serious] Amaç, lüferin bu yolu ne zaman ve nasıl yüzdüğünü görmek.
+[calm] Kuzey Ege'den Çanakkale'ye, Marmara'nın iki kıyısından İstanbul Boğazı'na, Kefken'den İğneada'ya kadar, tam yirmi beş noktaya. [serious] Amaç, lüferin bu yolu ne zaman ve nasıl yüzdüğünü görmek.
 
 [warm] Yani cevap şu: Lüfer yazın beslenmek ve yumurtlamak için Karadeniz'e çıkar. Sular soğuyunca güneye iner.
 
