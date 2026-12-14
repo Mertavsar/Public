@@ -249,6 +249,37 @@ PDF'ini aldı). Cloudflare'de AAAA yoktu; değişen sadece 2 kayıt:
   yaptı; korundu. Canlı temada yayın yine changed_on_shopify verdi → canlı index.json birebir sandbox'a yazılıp yayınlandı (OK).
 - Koton fiyatları kullanıcı tarafından 320 / 400 yapılmış (ekranda görüldü).
 
+## Ana sayfa mobil düzen + Koton sıralaması (13 Aralık 2026)
+
+- Kullanıcı ana görseli editörden değiştirdi: masaüstü Valens_Esarp_Kampanyasi_ve_Ucretsiz_Kargo.png,
+  mobil Gemini_Generated_Image_803hgu803hgu803h.jpg. Korundu.
+- Ana sayfadaki 5 ürün listesi mobilde kaydırmalı listeden 2 sütun ızgaraya alındı (carousel_on_mobile=false).
+  Yayın changed_on_shopify verdi; canlı index.json okunup üzerine uygulandı, kullanıcı onayıyla force yayın (OK).
+- product-list section'a "Mobilde gösterilecek ürün sayısı" (mobile_max_products, 0 = hepsi) ayarı eklendi;
+  mobilde fazlası CSS ile gizleniyor, masaüstü etkilenmiyor. Ana sayfadaki 5 listede 6 (2×3). Yayında.
+- Koton Eşarp kategorisi (MANUAL) başına kullanıcının listesi alındı: 774, 776, 767, 755, 743, 719, 706, 701, 700, 655, 591.
+- Meta reklam hesabı: 13 Ara 20:36'da durum "In grace period" (ödeme ek süresi) oldu; kullanıcıya bildirildi.
+  "1198089626086188 görülemiyor" hatasının sahibi API'den bulunamadı (büyük ihtimalle silinmiş/erişilemeyen video/gönderi).
+
+## Butonlar, başlıklar, Premium bölümü, sepet önerileri (13–14 Aralık 2026)
+
+- Ürün sayfası Sepete Ekle / Hemen Satın Al: yeşil gradyan (#3B7A5A → #24513C → #1A3A2B), banner yeşili #1E3C2D'den.
+- Ana sayfa bölüm başlıkları ortalı ve yarı kalın (Newsreader 500); "Tümünü Gör" bölüm sonunda ortada, çerçevesiz yeşil yazı + ok. Hepsi `sections/vt-stil.liquid` içinde CSS.
+- Krem bölümler (Koton, Organik Şal) beyaza yumuşak gradyanla geçiyor.
+- Kampanyalı Eşarp bölümü yerine Premium Eşarp (banner `premium_esarp.jpg`). Mert editörde Koton / Organik Eşarp / Organik Şal bannerlarını Gemini görselleriyle değiştirdi; birleştirilip korundu.
+- Sepet: mevcut `vt-sepet-kampanya` çubuğu (1000 TL kargo, 1250 TL hediye) duruyor. Yeni `snippets/vt-sepet-oneri.liquid`: sepette 3 öneri + "Ekle" butonu; hediye hakkı varsa Koton Eşarp'tan, yoksa Çok Satanlar'dan.
+- Mert'in talimatı: tema değişikliklerinde onay sormadan yap ve yayına al. Reklam hesabı kuralı (§0) değişmedi.
+
+## Kategori sıralamaları, Çok Satanlar, kart tasarımı (13 Aralık 2026)
+
+- Kural: kategoride önce Mert'in verdiği kodlar (verilen sırayla, stokta olanlar; tam açık/düz çekim görseller öne), hemen ardından o listedeki TÜKENDİ'ler, sonra kategorinin geri kalanı. Listede olmayan ürün öne alınmaz.
+- Organik Soft Eşarp (MANUAL): 122, 142, 204, 090, 080, 016, 088 → tükenen 231, 057, 195, 211.
+- Organik Soft Şal (BEST_SELLING → MANUAL): 215, 216, 219, 242, 001, 032, 162, 003 → tükenen 184, 211, 009, 024.
+- Yeni manuel koleksiyon "Çok Satanlar" (handle `cok-satanlar`, id 496189374550): Koton/Eşarp/Şal sırayla dönüşümlü, tükenenler sonda. Ana sayfa "En Çok Satanlar" bu koleksiyona bağlandı.
+- Not: Organik Soft Eşarp 231 stok -109 (DENY, tükendi) ama Meta reklamı var.
+- Tasarım: product-list'e `card_shadow` ayarı (beyaz, 10px yuvarlak, gölgeli kart), vt-banner-grid'e `background_color` ayarı. Koton ve Organik Şal grupları krem (#F8F4EF), boşluklar artırıldı, başlıklar h3.
+- "Güncelleme 8" temasında yayında (commit 419fb9f0).
+
 ## Kaynak mağaza özeti
 
 | Öğe | Sayı / not |
