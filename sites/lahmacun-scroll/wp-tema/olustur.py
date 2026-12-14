@@ -63,6 +63,7 @@ php_bolum = {
     "nav-videolar": "<?php kuzu_nav_videolar(); ?>",
     "siparis-menu": "<?php kuzu_siparis( 'menu' ); ?>",
     "siparis-final": "<?php kuzu_siparis( 'final' ); ?>",
+    "siparis-ust": "<?php kuzu_siparis( 'ust' ); ?>",
     "lab": None,   # deneme kutusu sitede gizli kalır
 }
 for ad, yerine in php_bolum.items():

@@ -431,6 +431,16 @@ function kuzu_siparis( $yer ) {
 	if ( ! $l ) {
 		return;
 	}
+	if ( 'ust' === $yer ) {
+		// Telefonda üst çubuğun solunda yuvarlak butonlar: logo varsa logo, yoksa markanın renginde baş harf.
+		echo '<div class="sip-ust" role="group" aria-label="Eve sipariş">';
+		foreach ( $l as $x ) {
+			$ic = $x[3] ? '<img src="' . esc_url( $x[3] ) . '" alt="" width="40" height="40" decoding="async">' : '<b>' . esc_html( mb_strtoupper( mb_substr( $x[0], 0, 1 ) ) ) . '</b>';
+			echo "\n      " . '<a class="sip-y" href="' . esc_url( $x[1] ) . '" style="--marka:' . esc_attr( $x[2] ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( $x[0] . ' ile sipariş ver' ) . '" title="' . esc_attr( $x[0] ) . '">' . $ic . '</a>';
+		}
+		echo "\n    </div>";
+		return;
+	}
 	$ok   = '<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 	$btns = '';
 	foreach ( $l as $x ) {

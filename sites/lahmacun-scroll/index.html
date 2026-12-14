@@ -89,6 +89,16 @@ body.past-stage .topbar { background: var(--green-deep); box-shadow: 0 1px 0 rgb
 }
 .topbar .btn:hover { background: var(--cream); color: var(--green-deep); }
 .topbar .btn svg { width: 14px; height: 14px; }
+/* phone bar: order platforms as round buttons, top left (desktop has them in the menu and final) */
+.sip-ust { display: none; }
+.sip-y {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; text-decoration: none;
+  background: var(--marka); color: #fff; box-shadow: 0 0 0 2px rgba(244, 239, 225, .85), 0 6px 16px -6px rgba(0, 0, 0, .7);
+  -webkit-tap-highlight-color: transparent; transition: transform .2s ease;
+}
+.sip-y:active { transform: scale(.92); }
+.sip-y b { font-family: var(--f-display); font-weight: 900; font-size: 1.05rem; line-height: 1; }
+.sip-y img { width: 100%; height: 100%; object-fit: cover; background: #fff; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px; background: var(--cream); color: var(--green-deep);
   font-family: var(--f-display); font-weight: 800; text-decoration: none; border: 0; cursor: pointer;
@@ -195,10 +205,22 @@ body.past-stage .topbar { background: var(--green-deep); box-shadow: 0 1px 0 rgb
 .bar { display: none; opacity: var(--ui-o, 1); }
 @media (max-width: 1099px) { .rail-wrap { display: none; } }
 
+/* narrowest phones: directions becomes a round icon too, so every order button keeps its room */
+@media (max-width: 374px) {
+  .topbar:has(.sip-ust) .btn { width: 40px; height: 40px; min-height: 40px; padding: 0; justify-content: center; border-radius: 50%; }
+  .topbar:has(.sip-ust) .btn .btn-yazi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .topbar:has(.sip-ust) .btn svg { width: 17px; height: 17px; }
+}
 @media (max-width: 760px) {
   .topbar .brand { height: 32px; }
   .topbar nav a.nav { display: none; }
   .topbar .btn { padding: 7px 12px; font-size: .8rem; margin-left: 0; min-height: 40px; }
+  /* order buttons take the left; the small logo steps aside (the big one is in the intro and footer) */
+  .sip-ust { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none;
+    padding: 3px; margin: -3px; }
+  .sip-ust::-webkit-scrollbar { display: none; }
+  .topbar:has(.sip-ust) .brand { display: none; }
+  .topbar:has(.sip-ust) nav { flex: none; }
   .overlay { padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
   .chap h2 { font-size: clamp(1.45rem, 6.6vw, 2rem); margin: .55rem 0 .15rem; }
   .chaps { left: 0; right: 0; width: auto; }
@@ -561,6 +583,12 @@ body.past-stage .topbar { background: var(--green-deep); box-shadow: 0 1px 0 rgb
 
   <header class="topbar" id="topbar">
     <a class="brand" href="#track" aria-label="Kuzu Lahmacun — başa dön"><img src="logo-beyaz.svg" alt="Kuzu Lahmacun" width="105" height="40"></a>
+    <!--wp:siparis-ust--><div class="sip-ust" role="group" aria-label="Eve sipariş">
+      <a class="sip-y" href="#" style="--marka:#fa0050" target="_blank" rel="noopener" aria-label="Yemeksepeti'nden sipariş ver" title="Yemeksepeti"><b>Y</b></a>
+      <a class="sip-y" href="#" style="--marka:#f27a1a" target="_blank" rel="noopener" aria-label="Trendyol Yemek'ten sipariş ver" title="Trendyol Yemek"><b>T</b></a>
+      <a class="sip-y" href="#" style="--marka:#5d3ebc" target="_blank" rel="noopener" aria-label="Getir Yemek'ten sipariş ver" title="Getir Yemek"><b>G</b></a>
+      <a class="sip-y" href="#" style="--marka:#ff7e00" target="_blank" rel="noopener" aria-label="Migros Yemek'ten sipariş ver" title="Migros Yemek"><b>M</b></a>
+    </div><!--/wp:siparis-ust-->
     <nav aria-label="Bölümler">
       <a class="nav" href="#hikaye">Hikâye</a>
       <a class="nav" href="#sir">Sır</a>
@@ -571,7 +599,7 @@ body.past-stage .topbar { background: var(--green-deep); box-shadow: 0 1px 0 rgb
       <a class="nav" href="#sss">SSS</a>
       <a class="btn" href="https://www.google.com/maps?cid=13202010269743240704" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
-        Yol tarifi
+        <span class="btn-yazi">Yol tarifi</span>
       </a>
     </nav>
   </header>
@@ -1604,7 +1632,7 @@ body.past-stage .topbar { background: var(--green-deep); box-shadow: 0 1px 0 rgb
   })();
 
   // ── Sipariş butonları: önizlemede link henüz yoksa tıklanınca bir şey olmaz ──
-  document.querySelectorAll('.sip[href="#"]').forEach((a) => {
+  document.querySelectorAll('.sip[href="#"], .sip-y[href="#"]').forEach((a) => {
     a.removeAttribute("target"); a.title = "Link panelden eklenecek";
     a.addEventListener("click", (e) => e.preventDefault());
   });
