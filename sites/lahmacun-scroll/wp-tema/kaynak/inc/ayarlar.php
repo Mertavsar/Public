@@ -205,7 +205,8 @@ function kuzu_ayarlar_sayfa() {
 					İkon için Medya'dan platformun logosunu seçin (arka planı şeffaf PNG en iyisi); ikon yoksa renkli nokta görünür.
 					Ad ya da linki boş olan satır kaydedilmez. Hiç buton yoksa "Eve sipariş" alanı sitede görünmez.</p>
 				<p class="ipucu">Telefonda butonlar ekranın sol üstünde <b>yuvarlak</b> durur, sayfa boyunca hep görünür. Orada ikon dairenin içini doldurur;
-					bu yüzden ikon için platformun <b>kare uygulama simgesi</b> en güzel görünür (en az 120×120). İkon yoksa dairede markanın renginde adın baş harfi yazar.</p>
+					bu yüzden ikon için platformun <b>kare uygulama simgesi</b> en güzel görünür (en az 120×120). İkon yoksa dairede markanın renginde adın baş harfi yazar.
+					<b>Yemeksepeti, Trendyol, Getir ve Migros'un logoları temayla hazır gelir</b>: adında bu kelime geçen satırda ikon seçmeseniz de logo görünür.</p>
 				<table class="widefat kuzu-sip">
 					<thead><tr><th style="width:28px"></th><th style="width:150px">İkon</th><th>Ad</th><th>Link</th><th style="width:70px">Renk</th><th style="width:50px"></th></tr></thead>
 					<tbody id="kuzu-sip-satirlar">

@@ -414,6 +414,17 @@ function kuzu_siparis_satirlari() {
 	return $out;
 }
 
+/** Bilinen platformların logosu temayla gelir; panelde ikon seçilmezse adından bulunur. */
+function kuzu_hazir_ikon( $ad ) {
+	$ad = mb_strtolower( (string) $ad );
+	foreach ( array( 'yemeksepeti', 'trendyol', 'getir', 'migros' ) as $p ) {
+		if ( false !== strpos( $ad, $p ) ) {
+			return KUZU_URI . 'sip/' . $p . '.png';
+		}
+	}
+	return '';
+}
+
 function kuzu_siparis_listesi() {
 	$out = array();
 	foreach ( kuzu_siparis_satirlari() as $r ) {
@@ -421,6 +432,9 @@ function kuzu_siparis_listesi() {
 			continue;
 		}
 		$ikon  = ! empty( $r['ikon'] ) ? wp_get_attachment_image_url( (int) $r['ikon'], 'medium' ) : '';
+		if ( ! $ikon ) {
+			$ikon = kuzu_hazir_ikon( $r['ad'] );
+		}
 		$out[] = array( $r['ad'], $r['link'], ! empty( $r['renk'] ) ? $r['renk'] : '#d8342a', $ikon ? $ikon : '' );
 	}
 	return $out;

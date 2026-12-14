@@ -98,7 +98,8 @@ body.past-stage .topbar { background: var(--green-deep); box-shadow: 0 1px 0 rgb
 }
 .sip-y:active { transform: scale(.92); }
 .sip-y b { font-family: var(--f-display); font-weight: 900; font-size: 1.05rem; line-height: 1; }
-.sip-y img { width: 100%; height: 100%; object-fit: cover; background: #fff; }
+.sip-y img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); }
+.sip-y:has(img) { background: transparent; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px; background: var(--cream); color: var(--green-deep);
   font-family: var(--f-display); font-weight: 800; text-decoration: none; border: 0; cursor: pointer;
@@ -352,7 +353,7 @@ body.past-stage .topbar { background: var(--green-deep); box-shadow: 0 1px 0 rgb
   background: var(--cream); color: var(--ink); font-weight: 800; font-size: .95rem; transition: transform .2s ease, box-shadow .2s ease;
 }
 .sip i { width: 12px; height: 12px; border-radius: 50%; background: var(--marka); box-shadow: 0 0 0 3px color-mix(in srgb, var(--marka) 22%, transparent); }
-.sip-ikon { width: 22px; height: 22px; object-fit: contain; border-radius: 5px; flex: none; }
+.sip-ikon { width: 24px; height: 24px; object-fit: cover; border-radius: 50%; flex: none; }
 .sip .ok { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
 .sip:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .55), inset 0 0 0 2px var(--marka); }
 .final-sip { justify-content: center; margin-top: 4px; }
@@ -584,10 +585,10 @@ body.past-stage .topbar { background: var(--green-deep); box-shadow: 0 1px 0 rgb
   <header class="topbar" id="topbar">
     <a class="brand" href="#track" aria-label="Kuzu Lahmacun — başa dön"><img src="logo-beyaz.svg" alt="Kuzu Lahmacun" width="105" height="40"></a>
     <!--wp:siparis-ust--><div class="sip-ust" role="group" aria-label="Eve sipariş">
-      <a class="sip-y" href="#" style="--marka:#fa0050" target="_blank" rel="noopener" aria-label="Yemeksepeti'nden sipariş ver" title="Yemeksepeti"><b>Y</b></a>
-      <a class="sip-y" href="#" style="--marka:#f27a1a" target="_blank" rel="noopener" aria-label="Trendyol Yemek'ten sipariş ver" title="Trendyol Yemek"><b>T</b></a>
-      <a class="sip-y" href="#" style="--marka:#5d3ebc" target="_blank" rel="noopener" aria-label="Getir Yemek'ten sipariş ver" title="Getir Yemek"><b>G</b></a>
-      <a class="sip-y" href="#" style="--marka:#ff7e00" target="_blank" rel="noopener" aria-label="Migros Yemek'ten sipariş ver" title="Migros Yemek"><b>M</b></a>
+      <a class="sip-y" href="#" style="--marka:#fa0050" target="_blank" rel="noopener" aria-label="Yemeksepeti'nden sipariş ver" title="Yemeksepeti"><img src="sip/yemeksepeti.png" alt="" width="40" height="40" decoding="async"></a>
+      <a class="sip-y" href="#" style="--marka:#f27a1a" target="_blank" rel="noopener" aria-label="Trendyol Yemek'ten sipariş ver" title="Trendyol Yemek"><img src="sip/trendyol.png" alt="" width="40" height="40" decoding="async"></a>
+      <a class="sip-y" href="#" style="--marka:#5d3ebc" target="_blank" rel="noopener" aria-label="Getir Yemek'ten sipariş ver" title="Getir Yemek"><img src="sip/getir.png" alt="" width="40" height="40" decoding="async"></a>
+      <a class="sip-y" href="#" style="--marka:#ff7e00" target="_blank" rel="noopener" aria-label="Migros Yemek'ten sipariş ver" title="Migros Yemek"><img src="sip/migros.png" alt="" width="40" height="40" decoding="async"></a>
     </div><!--/wp:siparis-ust-->
     <nav aria-label="Bölümler">
       <a class="nav" href="#hikaye">Hikâye</a>
@@ -803,10 +804,10 @@ body.past-stage .topbar { background: var(--green-deep); box-shadow: 0 1px 0 rgb
       <!--wp:siparis-menu--><div class="siparis">
         <p class="siparis-baslik">Eve sipariş</p>
         <div class="siparis-btns">
-          <a class="sip" href="#" style="--marka:#fa0050" target="_blank" rel="noopener"><i></i>Yemeksepeti<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          <a class="sip" href="#" style="--marka:#f27a1a" target="_blank" rel="noopener"><i></i>Trendyol Yemek<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          <a class="sip" href="#" style="--marka:#5d3ebc" target="_blank" rel="noopener"><i></i>Getir Yemek<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          <a class="sip" href="#" style="--marka:#ff7e00" target="_blank" rel="noopener"><i></i>Migros Yemek<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="sip" href="#" style="--marka:#fa0050" target="_blank" rel="noopener"><img class="sip-ikon" src="sip/yemeksepeti.png" alt="" width="22" height="22" loading="lazy" decoding="async">Yemeksepeti<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="sip" href="#" style="--marka:#f27a1a" target="_blank" rel="noopener"><img class="sip-ikon" src="sip/trendyol.png" alt="" width="22" height="22" loading="lazy" decoding="async">Trendyol Yemek<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="sip" href="#" style="--marka:#5d3ebc" target="_blank" rel="noopener"><img class="sip-ikon" src="sip/getir.png" alt="" width="22" height="22" loading="lazy" decoding="async">Getir Yemek<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="sip" href="#" style="--marka:#ff7e00" target="_blank" rel="noopener"><img class="sip-ikon" src="sip/migros.png" alt="" width="22" height="22" loading="lazy" decoding="async">Migros Yemek<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </div><!--/wp:siparis-menu-->
     </div>
@@ -916,10 +917,10 @@ body.past-stage .topbar { background: var(--green-deep); box-shadow: 0 1px 0 rgb
         <a class="btn" href="#menu">Menüye bak</a>
       </div>
       <!--wp:siparis-final--><div class="siparis-btns final-sip">
-          <a class="sip" href="#" style="--marka:#fa0050" target="_blank" rel="noopener"><i></i>Yemeksepeti<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          <a class="sip" href="#" style="--marka:#f27a1a" target="_blank" rel="noopener"><i></i>Trendyol Yemek<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          <a class="sip" href="#" style="--marka:#5d3ebc" target="_blank" rel="noopener"><i></i>Getir Yemek<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          <a class="sip" href="#" style="--marka:#ff7e00" target="_blank" rel="noopener"><i></i>Migros Yemek<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="sip" href="#" style="--marka:#fa0050" target="_blank" rel="noopener"><img class="sip-ikon" src="sip/yemeksepeti.png" alt="" width="22" height="22" loading="lazy" decoding="async">Yemeksepeti<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="sip" href="#" style="--marka:#f27a1a" target="_blank" rel="noopener"><img class="sip-ikon" src="sip/trendyol.png" alt="" width="22" height="22" loading="lazy" decoding="async">Trendyol Yemek<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="sip" href="#" style="--marka:#5d3ebc" target="_blank" rel="noopener"><img class="sip-ikon" src="sip/getir.png" alt="" width="22" height="22" loading="lazy" decoding="async">Getir Yemek<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="sip" href="#" style="--marka:#ff7e00" target="_blank" rel="noopener"><img class="sip-ikon" src="sip/migros.png" alt="" width="22" height="22" loading="lazy" decoding="async">Migros Yemek<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </div><!--/wp:siparis-final-->
 
 <!--wp:lab-->      <section class="lab" id="lab" aria-labelledby="labTitle" hidden>

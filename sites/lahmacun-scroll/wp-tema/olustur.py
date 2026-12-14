@@ -73,7 +73,7 @@ for ad, yerine in php_bolum.items():
 assert "<!--wp:" not in body
 body = body.replace(HARITA, "<?php echo esc_url( kuzu_harita_linki() ); ?>")
 body = body.replace(YORUM, "<?php echo esc_url( kuzu_yorum_linki() ); ?>")
-body = re.sub(r'(?<=["\s,])(foto/|logo-beyaz\.svg|logo\.svg|favicon\.svg)', r"<?php echo KUZU_URI; ?>\1", body)
+body = re.sub(r'(?<=["\s,])(foto/|sip/|logo-beyaz\.svg|logo\.svg|favicon\.svg)', r"<?php echo KUZU_URI; ?>\1", body)
 assert "<?xml" not in body
 aciklama = re.search(r'<meta name="description" content="([^"]*)">', s).group(1)
 front = f"""<?php
@@ -190,6 +190,7 @@ A = os.path.join(T, "assets")
 for f in ("logo-beyaz.svg", "logo.svg", "favicon.svg"):
     shutil.copy(os.path.join(SITE, f), A)
 shutil.copytree(os.path.join(SITE, "foto"), os.path.join(A, "foto"))
+shutil.copytree(os.path.join(SITE, "sip"), os.path.join(A, "sip"))
 for d in ("frames", "frames-mobil"):
     shutil.copytree(os.path.join(SITE, d), os.path.join(A, "sahne", d))
 yer = os.path.join(SITE, "google", "yer.json")
