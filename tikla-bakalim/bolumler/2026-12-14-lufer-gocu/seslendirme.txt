@@ -1,10 +1,10 @@
-[mysterious] Ege'den Karadeniz'e, denizin dibine yirmi beş dinleme istasyonu kuruldu. [excited] Hepsi, tek bir balığın peşinde.
+[mysterious] Lüfer balığını izlemek için, denizin dibine gizli dinleme cihazları yerleştirildi.
 
-[curious] Bu balık her yıl İstanbul Boğazı'ndan iki kez geçiyor. Neden mi? [warm] Adım adım anlatayım, cevabı sonda.
+[curious] Çünkü bu balık her yıl, İstanbul'un tam ortasından iki kez geçiyor. Neden? [warm] Adım adım anlatayım, cevabı sonda.
 
 [warm] Bu videoyu balık seven birine gönder, kanala da abone ol.
 
-[calm] Bu balık lüfer. Küçüğüne çinekop diyoruz, büyüdükçe adı lüfer oluyor.
+[calm] Lüferin küçüğüne çinekop diyoruz, büyüdükçe adı lüfer oluyor.
 
 [serious] Yolculuk ilkbaharda başlıyor. Lüfer sürüleri Ege'den Çanakkale Boğazı'na, oradan Marmara'ya giriyor.
 
@@ -12,7 +12,7 @@
 
 [excited] Ve Karadeniz'e çıkıyorlar.
 
-[curious] Neden mi? [warm] Lüfer Karadeniz'de beslenir ve mayıs ile ağustos arasında yumurtlar. En yoğun ay, temmuz.
+[curious] Peki orada ne yapıyorlar? [warm] Lüfer Karadeniz'de beslenir ve mayıs ile ağustos arasında yumurtlar. En yoğun ay, temmuz.
 
 [warm] Buraya kadar ilginç geldiyse, bir beğeni bırak.
 
@@ -20,12 +20,12 @@
 
 [excited] Lüfer sürüleri bu kez ters yöne döner. Boğaz'dan aşağı, Marmara'ya ve Ege'ye.
 
-[curious] Peki o yirmi beş istasyon ne yapıyor?
+[curious] Peki o dinleme cihazları ne yapıyor?
 
-[calm] Kuzey Ege'den Çanakkale'ye, Marmara'nın iki kıyısından İstanbul Boğazı'na, Kefken'den İğneada'ya kadar denizin dibine alıcılar yerleştirildi. [serious] Amaç, lüferin bu yolu ne zaman ve nasıl yüzdüğünü görmek.
+[calm] Kuzey Ege'den Çanakkale'ye, Marmara'nın iki kıyısından İstanbul Boğazı'na, Kefken'den İğneada'ya kadar, tam yirmi beş noktaya alıcı yerleştirildi. [serious] Amaç, lüferin bu yolu ne zaman ve nasıl yüzdüğünü görmek.
 
 [warm] Yani cevap şu: Lüfer yazın beslenmek ve yumurtlamak için Karadeniz'e çıkar. Sular soğuyunca güneye iner.
 
-[excited] Ve her seferinde, İstanbul Boğazı'ndan geçer.
+[excited] Ve her seferinde, İstanbul'un tam ortasından geçer.
 
 [warm] Sen lüferi en çok nerede yedin? Yorumlara yaz.
