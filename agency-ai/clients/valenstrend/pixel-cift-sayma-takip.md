@@ -1,0 +1,30 @@
+# Meta Purchase çift sayma — takip
+
+Hesap: valenstrendonline 1251147858925019 · Piksel/veri seti: 1305259216806142 · Shopify: 9txzze-0r.myshopify.com
+
+## Başlangıç noktası (bundan SONRA gelen siparişler kontrol edilecek)
+- Son sipariş (düzeltme öncesi): **#1514** — 2026-12-16 12:26:37 UTC (15:26 TR) — 2.650 TL
+- Düzeltme tamamlandı: ~2026-12-16 13:10 UTC (16:10 TR)
+- Kontrol: #1515 ve sonrası. Saat saat Shopify sipariş sayısı vs Meta Purchase (WEB_ONLY / SERVER_ONLY, dataset stats; saatler PST döner, +11 = TR).
+- Beklenen: her sipariş = 1 tarayıcı + 1 sunucu olayı (birbiriyle tekilleşir), siparişsiz saatte Purchase = 0.
+- Olay Yöneticisi > Purchase > Olay kaynağı: "Meta ile Dönüşümler API'si" (kırmızı) 0'a inmeli, sadece "Shopify aracılığıyla" kalmalı.
+
+## Sebep (bulunan)
+- 11 Ara'dan itibaren sipariş başına 2-5 Purchase; tutar doğru, adet şişik.
+- Purchase olay kaynağı (18 Kas–15 Ara): tarayıcı 289, Shopify CAPI 226, **Meta ile Dönüşümler API'si 282** → ikinci sunucu kaynağı.
+- Tarayıcı Purchase'ların yalnızca %42'sinde order_id vardı.
+
+## Yapılanlar (16 Ara 2026)
+1. Eski WooCommerce dönemi Olay Kurulum Aracı kuralları: Purchase, InitiateCheckout, ViewContent INACTIVE; AddToCart, AddPaymentInfo silindi.
+2. Otomatik olaylar kapatıldı; WordPress/WooCommerce ortak entegrasyonları kesildi.
+3. Dönüşümler API'si Geçidi (Conversions API Gateway) piksel 1305259216806142 bağlantısı kesildi → ÇevrimDışı.
+4. WooCommerce entegrasyonu → ÇevrimDışı.
+5. "Meta ile Dönüşümler API'si" → Bağlantı beklemede. **"Şimdi bağla"ya basılmayacak.**
+6. Kontrol edildi, temiz: Shopify F&IG veri paylaşımı = 1305259216806142; Müşteri etkinliklerinde yalnız F&IG; satış kanallarında başka Meta uygulaması yok; temada piksel kodu yok; erişim jetonu listesi yok.
+
+## Not
+Panelde satın alma sayısı düşecek — gerçek sayı. Bu düşüşe göre reklam/bütçe kararı verilmeyecek.
+
+## Kontrol kayıtları
+| Tarih | Siparişler | Meta tarayıcı | Meta sunucu | Sonuç |
+|---|---|---|---|---|
