@@ -4,7 +4,7 @@
 
 [warm] Paylaş ve abone ol, çünkü birazdan yüzlerce kilometre yol gideceksin.
 
-[calm] Mayıs. Akdeniz. Binlerce orkinosla aynı sürüdesin.
+[calm] Mayıs. Akdeniz. Kocaman bir orkinos sürüsünün içindesin.
 
 [serious] Yukarıda bir gırgır gemisi, sürünüzün etrafında daire çiziyor.
 
@@ -14,7 +14,7 @@
 
 [serious] Seni gemiye çekmiyorlar. Ağın yanına bir kafes getiriliyor ve sen, canlı olarak içine geçiyorsun.
 
-[calm] Her an kameraya kaydediliyor. Gemide uluslararası bir gözlemci var.
+[calm] Bu geçiş kameraya kaydediliyor. Gemide uluslararası bir gözlemci var.
 
 [warm] Bunu bilmiyorduysan, bir beğeni bırak.
 
@@ -22,7 +22,7 @@
 
 [mysterious] Bir tekne onu arkasına bağlıyor ve denizin ortasında, günlerce çekiyor.
 
-[serious] Varışta kapıda özel bir stereo kamera seni tek tek sayıyor. Çünkü her balık, ülkenin kotasından düşülüyor.
+[serious] Varışta kapıda özel bir stereo kamera seni tek tek sayıyor. Çünkü avlanan her kilo, ülkenin kotasından düşülüyor.
 
 [calm] Türkiye'nin kotası yılda yaklaşık üç bin ton.
 
