@@ -28,3 +28,7 @@ Panelde satın alma sayısı düşecek — gerçek sayı. Bu düşüşe göre re
 ## Kontrol kayıtları
 | Tarih | Siparişler | Meta tarayıcı | Meta sunucu | Sonuç |
 |---|---|---|---|---|
+| 16 Ara 16:00 TR | 0 | 1 | 1 | Siparişsiz saat; düzeltme anına (16:10) denk, geçiş |
+| 16 Ara 17:00 TR | 1 (#1515) | 4 | 1 | Sunucu düzeldi; tarayıcı fazla |
+| 16 Ara 18:00 TR | 0 | 1 | 0 | Tarayıcıda 1 hayalet |
+| 16 Ara 19:00 TR | 3 (#1516-1518) | — | — | Meta verisi henüz düşmedi (19:36'da bakıldı) |
