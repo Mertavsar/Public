@@ -31,4 +31,7 @@ Panelde satın alma sayısı düşecek — gerçek sayı. Bu düşüşe göre re
 | 16 Ara 16:00 TR | 0 | 1 | 1 | Siparişsiz saat; düzeltme anına (16:10) denk, geçiş |
 | 16 Ara 17:00 TR | 1 (#1515) | 4 | 1 | Sunucu düzeldi; tarayıcı fazla |
 | 16 Ara 18:00 TR | 0 | 1 | 0 | Tarayıcıda 1 hayalet |
-| 16 Ara 19:00 TR | 3 (#1516-1518) | — | — | Meta verisi henüz düşmedi (19:36'da bakıldı) |
+| 16 Ara 19:00 TR | 3 (#1516-1518) | 6 | 3 | Sunucu tam 1/sipariş; tarayıcı 2x |
+| 16 Ara 20:00 TR | 1 (#1519) | — | — | Meta verisi henüz düşmedi (20:42'de bakıldı) |
+
+16 Ara hesap geneli (bugün, düzeltme öncesi dahil): Meta 24 satın alma / 13.325 TL; Shopify 11 sipariş / 14.605 TL. Temiz test = 17 Ara tam gün.
