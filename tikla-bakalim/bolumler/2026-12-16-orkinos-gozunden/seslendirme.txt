@@ -16,7 +16,7 @@
 
 [calm] Bu geçiş kameraya kaydediliyor. Gemide uluslararası bir gözlemci var.
 
-[warm] Bunu bilmiyorduysan, bir beğeni bırak.
+[warm] Bunu yeni duyduysan, bir beğeni bırak.
 
 [curious] Peki kafes nereye gidiyor?
 
