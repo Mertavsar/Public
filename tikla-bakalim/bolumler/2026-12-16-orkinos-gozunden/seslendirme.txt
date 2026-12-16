@@ -1,37 +1,35 @@
-[mysterious] Sen bir orkinossun. Ve birazdan, hayatının en uzun yolculuğu başlayacak.
+[serious] Sen bir orkinossun. Ve şu an, etrafında dev bir ağ kapanıyor.
 
-[curious] Ama bu yolculuk, sandığın gibi bitmiyor. [warm] Sonunu sona sakladım.
+[mysterious] Ama kimse acele etmiyor. Çünkü seni canlı istiyorlar.
 
-[warm] Bu videoyu bir balıkçıya gönder, kanala da abone ol.
+[warm] Paylaş ve abone ol, çünkü birazdan yüzlerce kilometre yol gideceksin.
 
-[calm] Mayıs ortası. Akdeniz'in ılık suları. Sürünle birlikte yüzüyorsun.
+[calm] Mayıs. Akdeniz. Binlerce orkinosla aynı sürüdesin.
 
-[serious] Yukarıda, izinli bir gırgır gemisi sürünüzü çoktan fark etti.
+[serious] Yukarıda bir gırgır gemisi, sürünüzün etrafında daire çiziyor.
 
-[excited] Ağ suya iniyor. Etrafınızda dev bir duvar örülüyor.
+[excited] Ağ, denizin içinde bir duvar gibi yükseliyor. Sonra altı büzülüyor.
 
-[mysterious] Şimdi dikkat et, çünkü işler burada değişiyor.
+[mysterious] Şimdi asıl garip kısım başlıyor.
 
-[serious] Ağın altı büzülüyor. Kaçacak yer kalmıyor.
+[serious] Seni gemiye çekmiyorlar. Ağın yanına bir kafes getiriliyor ve sen, canlı olarak içine geçiyorsun.
 
-[curious] Peki seni gemiye mi alıyorlar? [excited] Hayır.
+[calm] Her an kameraya kaydediliyor. Gemide uluslararası bir gözlemci var.
 
-[calm] Ağdan, yanına getirilen bir kafese canlı olarak geçiyorsun.
+[warm] Bunu bilmiyorduysan, bir beğeni bırak.
 
-[serious] Bu sırada her şey kameraya kaydediliyor. Gemideki uluslararası gözlemci, her geçişi izliyor.
+[curious] Peki kafes nereye gidiyor?
 
-[warm] Buraya kadar ilginç geldiyse bir beğeni bırak, çünkü asıl sürpriz şimdi geliyor.
+[mysterious] Bir tekne onu arkasına bağlıyor ve denizin ortasında, günlerce çekiyor.
 
-[mysterious] Kafes bir teknenin arkasına bağlanıyor ve denizde çekilmeye başlıyor. Günlerce.
+[serious] Varışta kapıda özel bir stereo kamera seni tek tek sayıyor. Çünkü her balık, ülkenin kotasından düşülüyor.
 
-[calm] Kafesin kapısında özel bir stereo kamera seni sayıyor ve boyunu ölçüyor.
+[calm] Türkiye'nin kotası yılda yaklaşık üç bin ton.
 
-[curious] Neden mi? [serious] Çünkü her ülkenin bir kotası var. Türkiye'ninki yılda yaklaşık üç bin ton.
+[warm] Sonra İzmir açıklarında bir çiftlik. Yaklaşık yedi ay boyunca sardalya, hamsi ve uskumruyla besleniyorsun.
 
-[calm] Sonunda İzmir açıklarındaki bir çiftliğe varıyorsun. Burada yaklaşık yedi ay boyunca sardalya, hamsi ve uskumruyla besleniyorsun.
+[curious] Ve aralık geldiğinde, son yolculuğun başlıyor.
 
-[mysterious] Ve işte sona sakladığım kısım.
+[excited] Büyük ihtimalle, binlerce kilometre ötede, Japonya'da bir sofraya.
 
-[excited] Aralık ve ocakta hasat başlıyor. Ve yolculuğun büyük ihtimalle, binlerce kilometre ötede, Japonya'da bitiyor.
-
-[warm] Sen hiç orkinos yedin mi? Yorumlara yaz.
+[warm] Sen orkinosu nasıl yerdin? Yorumlara yaz.
