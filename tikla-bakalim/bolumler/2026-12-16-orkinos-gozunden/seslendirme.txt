@@ -1,6 +1,6 @@
-[serious] Sen bir orkinossun. Ve şu an, etrafında dev bir ağ kapanıyor.
+[mysterious] Şimdi kendini bir orkinos olarak hayal et. [serious] Ve sonuna kadar izle.
 
-[mysterious] Ama kimse acele etmiyor. Çünkü seni canlı istiyorlar.
+[excited] Çünkü birazdan etrafında dev bir ağ kapanacak. [mysterious] Ama kimse acele etmeyecek. Çünkü seni canlı istiyorlar.
 
 [warm] Paylaş ve abone ol, çünkü birazdan yüzlerce kilometre yol gideceksin.
 
