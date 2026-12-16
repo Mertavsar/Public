@@ -20,15 +20,15 @@
 
 [curious] Peki kafes nereye gidiyor?
 
-[mysterious] Bir tekne onu arkasına bağlıyor ve denizin ortasında, günlerce çekiyor.
+[mysterious] Bir tekne onu arkasına bağlıyor. Saatte yaklaşık iki kilometre hızla, günlerce çekiyor.
 
 [serious] Varışta kapıda özel bir stereo kamera seni tek tek sayıyor. Çünkü avlanan her kilo, ülkenin kotasından düşülüyor.
 
 [calm] Türkiye'nin kotası yılda yaklaşık üç bin ton.
 
-[warm] Sonra İzmir açıklarında bir çiftlik. Yaklaşık yedi ay boyunca sardalya, hamsi ve uskumruyla besleniyorsun.
+[warm] Sonra İzmir açıklarında bir çiftlik. Aylarca sardalya, hamsi ve uskumruyla besleniyorsun.
 
-[curious] Ve aralık geldiğinde, son yolculuğun başlıyor.
+[curious] Ve kış geldiğinde, son yolculuğun başlıyor.
 
 [excited] Büyük ihtimalle, binlerce kilometre ötede, Japonya'da bir sofraya.
 
