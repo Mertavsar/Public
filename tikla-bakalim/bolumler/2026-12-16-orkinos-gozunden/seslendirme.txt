@@ -2,7 +2,7 @@
 
 [excited] Çünkü birazdan etrafında dev bir ağ kapanacak. [mysterious] Ama kimse acele etmeyecek. Çünkü seni canlı istiyorlar.
 
-[warm] Paylaş ve abone ol, çünkü birazdan yüzlerce kilometre yol gideceksin.
+[warm] Paylaş ve abone ol, çünkü önünde uzun bir yolculuk var.
 
 [calm] Mayıs. Akdeniz. Kocaman bir orkinos sürüsünün içindesin.
 
@@ -20,16 +20,14 @@
 
 [curious] Peki kafes nereye gidiyor?
 
-[mysterious] Bir tekne onu arkasına bağlıyor. Saatte yaklaşık iki kilometre hızla, günlerce çekiyor.
+[mysterious] Bir tekne onu arkasına bağlıyor ve denizin ortasında, ağır ağır, günlerce çekiyor.
 
-[serious] Varışta kapıda özel bir stereo kamera seni tek tek sayıyor. Çünkü avlanan her kilo, ülkenin kotasından düşülüyor.
-
-[calm] Türkiye'nin kotası yılda yaklaşık üç bin ton.
+[serious] Varışta kapıda özel bir stereo kamera seni tek tek sayıyor ve ağırlığını tahmin ediyor. Çünkü her ülkenin bir kotası var, ve avlanan her balık bu kotadan düşülüyor.
 
 [warm] Sonra İzmir açıklarında bir çiftlik. Aylarca sardalya, hamsi ve uskumruyla besleniyorsun.
 
 [curious] Ve kış geldiğinde, son yolculuğun başlıyor.
 
-[excited] Büyük ihtimalle, binlerce kilometre ötede, Japonya'da bir sofraya.
+[excited] Büyük ihtimalle, çok uzaklarda, Japonya'da bir sofraya.
 
 [warm] Sen orkinosu nasıl yerdin? Yorumlara yaz.
