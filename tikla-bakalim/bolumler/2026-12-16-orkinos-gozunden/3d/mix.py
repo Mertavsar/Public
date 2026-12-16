@@ -20,7 +20,7 @@ def place(buf,a,b,gain_db,fade=.4):
     if f*2<n:
         ramp=np.linspace(0,1,f)[:,None]; x[:f]*=ramp; x[-f:]*=ramp[::-1]
     out[a:b]+=x*db(gain_db)
-surface={"gozlemci","cekme","izmir"}; mapset={"japon"}
+surface={"gozlemci","cekme","izmir","cta","cekmiyor","kis"}; mapset={"japon"}
 uw=norm(lp(rd("med_uw.wav"),3000),-20); bub=norm(rd("bub_loop.wav"),-20); surf=norm(rd("surf_engine.wav"),-20)
 eng=norm(lp(rd("engine.wav"),500),-20); rope=norm(lp(rd("rope.wav"),1800),-20)
 # ortam yatağı sahneye göre

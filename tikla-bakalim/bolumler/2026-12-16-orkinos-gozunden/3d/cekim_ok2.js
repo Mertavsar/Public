@@ -15,7 +15,7 @@ const ceilT = (() => { const c = document.createElement("canvas"); c.width = c.h
   r.addColorStop(0, "#c8f4ff"); r.addColorStop(.35, "#6fd2f0"); r.addColorStop(1, "#1d8fc0"); g.fillStyle = r; g.fillRect(0, 0, 512, 512);
   g.globalAlpha = .18; g.strokeStyle = "#ffffff"; g.lineWidth = 3; for (let i = 0; i < 90; i++) { g.beginPath(); const x = Math.random() * 512, y = Math.random() * 512; g.ellipse(x, y, 20 + Math.random() * 40, 8 + Math.random() * 14, Math.random() * 3, 0, 7); g.stroke(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-const ceil = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.MeshBasicMaterial({ map: ceilT, side: THREE.DoubleSide, fog: false })); ceil.rotation.x = Math.PI / 2; ceil.position.set(UW0.x, SURF, UW0.z); scene.add(ceil);
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.MeshBasicMaterial({ map: ceilT, side: THREE.DoubleSide, fog: true })); ceil.rotation.x = Math.PI / 2; ceil.position.set(UW0.x, SURF, UW0.z); scene.add(ceil);
 // güneş huzmeleri
 const rayM = new THREE.MeshBasicMaterial({ color: 0xcff6ff, transparent: true, opacity: .07, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
 const GOD = new THREE.Group(); scene.add(GOD); for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3 + PR[i][0] * 6, 90), rayM); m.position.set(UW0.x - 60 + PR[i][1] * 120, -45, UW0.z - 40 + PR[i][2] * 60); m.rotation.set(0, PR[i][3] * 3, .18); GOD.add(m); }
@@ -59,7 +59,7 @@ function apply3(st, T) {
     const p = PLK.geometry.attributes.position; for (let i = 0; i < 2600; i++) { const r = PR[i + 100]; p.setXYZ(i, UW0.x + (r[0] - .5) * 120 + Math.sin(T * .3 + i) * .5, UW0.y - 28 + r[1] * 66, UW0.z + (r[2] - .5) * 90); } p.needsUpdate = true;
     const b = BUB.geometry.attributes.position; for (let i = 0; i < 300; i++) { const r = PR[i + 3000], k = (r[0] + T * .15 * (.5 + r[1])) % 1; b.setXYZ(i, UW0.x + (r[2] - .5) * 60, UW0.y - 20 + k * 58, UW0.z + (r[3] - .5) * 50); } b.needsUpdate = true;
     if (st.netC) placeNet(UW0.clone().add(st.netAt || V(0, 0, 0)), st.close ?? .5, T);
-    if (st.cageAt) { const c = UW0.clone().add(st.cageAt); cageNet.visible = cageRing.visible = true; cageNet.position.set(c.x, SURF - 11.5, c.z); cageRing.position.set(c.x, SURF, c.z); }
+    if (st.cageAt) { const c = UW0.clone().add(st.cageAt); cageNet.visible = cageRing.visible = true; cageNet.position.set(c.x, SURF - 11.5, c.z); cageRing.position.set(c.x, SURF, c.z); cageNet.material.color.set(0xffffff); }
     if (st.scamAt) { SCAM.visible = true; SCAM.position.copy(UW0).add(st.scamAt); SCAM.rotation.y = Math.PI; SCAM.scale.setScalar(.6); SCAM.userData.led.visible = (T * 2) % 1 < .5; }
     if (st.hull) { hullB.visible = true; const h = UW0.clone().add(st.hull); hullB.position.set(h.x, SURF - 1.2, h.z); hullB.rotation.set(0, .5, 0); }
   } else { scene.background = null; }
@@ -69,7 +69,7 @@ const _rr = renderer.render.bind(renderer);
 renderer.render = (sc, cam) => { if (!SPLITST) return _rr(sc, cam); const { st, T } = SPLITST; SPLITST = null;
   renderer.setScissorTest(true); renderer.setScissor(0, 960, 1080, 960); _rr(sc, cam);
   const top = document.createElement("canvas"); top.width = 1080; top.height = 1920; top.getContext("2d").drawImage(LN.canvas, 0, 0);
-  camSet(...st.camB); _apply3(st.splitB, T); apply3(st.splitB, T); renderer.setScissor(0, 0, 1080, 960); _rr(sc, cam); renderer.setScissorTest(false);
+  camSet(...st.camB); apply(st.splitB, T); renderer.setScissor(0, 0, 1080, 960); _rr(sc, cam); renderer.setScissorTest(false);
   LN.save(); LN.beginPath(); LN.rect(0, 0, 1080, 960); LN.clip(); LN.drawImage(top, 0, 0); LN.restore();
   const g = LN.createLinearGradient(0, 930, 0, 1000); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(.5, "rgba(210,245,255,.35)"); g.addColorStop(1, "rgba(20,90,130,0)"); LN.fillStyle = g; LN.fillRect(0, 930, 1080, 70);
   LN.save(); LN.strokeStyle = "rgba(255,255,255,.9)"; LN.lineWidth = 5; LN.beginPath(); for (let x = 0; x <= 1080; x += 12) { const y = 960 + Math.sin(x * .02 + T * 2.2) * 6; x ? LN.lineTo(x, y) : LN.moveTo(x, y); } LN.stroke(); LN.restore(); };
