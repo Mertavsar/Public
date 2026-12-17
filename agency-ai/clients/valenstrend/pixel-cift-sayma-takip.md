@@ -37,3 +37,16 @@ Panelde satın alma sayısı düşecek — gerçek sayı. Bu düşüşe göre re
 | 16 Ara 20:00 TR | 1 (#1519) | — | — | Meta verisi henüz düşmedi (20:42'de bakıldı) |
 
 16 Ara hesap geneli (bugün, düzeltme öncesi dahil): Meta 24 satın alma / 13.325 TL; Shopify 11 sipariş / 14.605 TL. Temiz test = 17 Ara tam gün.
+
+## Sonuç — 17 Ara 2026 15:39 TR kontrolü: DÜZELDİ
+Otomatik Purchase butonları silindikten (16 Ara 20:50) sonra:
+
+| Sipariş | Saat (TR) | Tutar | Meta reklam paneli | Veri seti tarayıcı / sunucu |
+|---|---|---|---|---|
+| #1520 | 17 Ara 07:05 | 1.370 TL | 1 / 1.370 TL | 1 / 1 |
+| #1521 | 17 Ara 14:54 | 1.280 TL | 1 / 1.280 TL | 1 / 1 |
+| #1522 | 17 Ara 15:00 | 1.630 TL (ödeme bekliyor) | 1 / 1.630 TL | henüz düşmedi |
+
+- Siparişsiz saatlerde Purchase = 0 (16 Ara 21:00 → 17 Ara 15:39). Hayalet satın alma yok.
+- Panel 17 Ara: 3 satın alma / 4.280 TL = Shopify 3 sipariş / 4.280 TL. Birebir.
+- #1522 "ödeme bekliyor" ama Meta satın alma saydı (Shopify teşekkür sayfasında tetikleniyor); ödeme gelmezse panelde 1 fazla kalır.
