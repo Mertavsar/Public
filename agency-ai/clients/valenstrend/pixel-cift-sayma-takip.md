@@ -22,9 +22,18 @@ Hesap: valenstrendonline 1251147858925019 · Piksel/veri seti: 1305259216806142 
 5. "Meta ile Dönüşümler API'si" → Bağlantı beklemede. **"Şimdi bağla"ya basılmayacak.**
 6. Kontrol edildi, temiz: Shopify F&IG veri paylaşımı = 1305259216806142; Müşteri etkinliklerinde yalnız F&IG; satış kanallarında başka Meta uygulaması yok; temada piksel kodu yok; erişim jetonu listesi yok.
 
+7. **ASIL SEBEP (16 Ara 20:50):** Meta "Otomatik olaylar" (yapay zeka) 11 Ara 13:18'de 20 buton olayı eklemiş. İkisi Purchase: "Şimdi öde 825,00 TL" ve "Siparişi tamamla 1.460,00 TL" (ödeme sayfası butonları). Her tıklama, ödeme geçmese bile, `cs_est:true` değersiz Purchase üretiyordu. Anahtarı kapatmak eklenenleri silmedi. İki Purchase olayı silindi (Ayarlar > Otomatik olaylar > Etkinlikleri yönet). Kalan 18 olay (InitiateCheckout, Search, Contact vb.) henüz değerlendirilmedi.
+
 ## Not
 Panelde satın alma sayısı düşecek — gerçek sayı. Bu düşüşe göre reklam/bütçe kararı verilmeyecek.
 
 ## Kontrol kayıtları
 | Tarih | Siparişler | Meta tarayıcı | Meta sunucu | Sonuç |
 |---|---|---|---|---|
+| 16 Ara 16:00 TR | 0 | 1 | 1 | Siparişsiz saat; düzeltme anına (16:10) denk, geçiş |
+| 16 Ara 17:00 TR | 1 (#1515) | 4 | 1 | Sunucu düzeldi; tarayıcı fazla |
+| 16 Ara 18:00 TR | 0 | 1 | 0 | Tarayıcıda 1 hayalet |
+| 16 Ara 19:00 TR | 3 (#1516-1518) | 6 | 3 | Sunucu tam 1/sipariş; tarayıcı 2x |
+| 16 Ara 20:00 TR | 1 (#1519) | — | — | Meta verisi henüz düşmedi (20:42'de bakıldı) |
+
+16 Ara hesap geneli (bugün, düzeltme öncesi dahil): Meta 24 satın alma / 13.325 TL; Shopify 11 sipariş / 14.605 TL. Temiz test = 17 Ara tam gün.
