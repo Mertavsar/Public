@@ -345,3 +345,14 @@ Her GraphQL işleminden önce `validate_graphql_codeblocks` çalıştır.
   (`themeDuplicate`) → kullanıcı yayınlar.
 - Mağaza planı Plus değil: ödeme sayfası (checkout) özelleştirilemez.
 - Meta / Google reklam hesaplarında onaysız işlem yapılmaz (`agency-ai/CLAUDE.md`).
+
+## Mobil banner görselleri (17 Aralık 2026)
+
+- vt-banner-grid.liquid: Banner bloğuna "Mobil görsel" (image_mobile) alanı eklendi; ≤749px'te <picture> ile
+  mobil görsel, boşsa masaüstü görsel. Kullanıcı onayıyla Güncelleme 8 (168030339158) yayına alındı; telefonda site değişmedi.
+- Hazırlanan 1080×1350 mobil görseller (kullanıcıya gönderildi, siteye yükleme kullanıcıda): premium-esarp-mobil,
+  koton-esarp-mobil, organik-soft-esarp-mobil, organik-soft-sal-mobil, kampanya-hediye-mobil.
+- Üstteki hero (banner_fresh_sal): custom_mobile_media=false, yani image_1_mobile kullanılmıyor. Kullanıcı açıp
+  kampanya-hediye-mobil.jpg seçecek.
+- Kampanyalar doğrulandı (17 Ara): "Her 1250 TL Alışverişe 1 Koton Eşarp Hediye" (otomatik BXGY, aktif),
+  1000 TL üzeri ücretsiz kargo (altı 125 TL). 20 Kasım'daki "vaadin karşılığı yok" notu artık geçersiz.
