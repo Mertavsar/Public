@@ -1,6 +1,6 @@
 const { chromium } = require("playwright"); const fs=require("fs"), path=require("path"); const W=__dirname;
 (async()=>{const br=await chromium.launch(); const pg=await br.newPage({viewport:{width:1080,height:1920}}); pg.on("pageerror",e=>console.log("ERR",e.message)); pg.on("console",m=>m.type()=="error"&&console.log("CON",m.text()));
-await pg.route("http://s.local/**",r=>{const p=path.join(W,decodeURIComponent(new URL(r.request().url()).pathname)); if(!fs.existsSync(p)) return r.fulfill({status:404,body:""}); r.fulfill({status:200,body:fs.readFileSync(p),contentType:{html:"text/html",woff2:"font/woff2",js:"text/javascript"}[p.split(".").pop()]||"application/octet-stream"});});
+await pg.route("http://s.local/**",r=>{const p=path.join(W,decodeURIComponent(new URL(r.request().url()).pathname)); if(!fs.existsSync(p)) return r.fulfill({status:404,body:""}); r.fulfill({status:200,body:fs.readFileSync(p),contentType:{html:"text/html",woff2:"font/woff2",js:"text/javascript",jpg:"image/jpeg"}[p.split(".").pop()]||"application/octet-stream"});});
 await pg.goto("http://s.local/film.html"); await pg.waitForFunction(()=>window.ready===true);
 const save=async(f)=>{const u=await pg.evaluate(()=>document.getElementById("c").toDataURL("image/jpeg",.9)); fs.writeFileSync(f,Buffer.from(u.split(",")[1],"base64"));};
 const m=process.argv[2];
