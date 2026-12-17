@@ -1,7 +1,13 @@
 [mysterious] Türkiye'de denizden en çok çıkan beş balığı say desem, kaçını bilirsin? [serious] İkinci sıradakini çoğu kişi tahmin edemiyor. [warm] İki bin yirmi beş yılının resmî verileriyle, adım adım beşten bire sayıyoruz. Videolarımızı paylaşarak ve abone olarak bize destek verebilirsiniz.
 
-[curious] Beşinci sırada mezgit var. Bir yılda dokuz bin tondan fazla. [curious] Dördüncü, istavrit. Dokuz bin yedi yüz ton. [excited] Üçüncü, sardalya. Yaklaşık yirmi bin ton. [warm] Bunu yeni duyduysan, bir beğeni bırak.
+[curious] Beşinci sırada mezgit var. Mezgit bir dip balığıdır, deniz tabanına yakın yaşar. Karadeniz'de yılın her ayı avlanır. Bir yılda dokuz bin tondan fazla.
 
-[mysterious] İkinci sırada küçük bir balık var. Adı çaça. Yirmi sekiz bin ton. [serious] Bir de sürpriz var. İki bin yirmi dörtte ikinci sırada palamut vardı. İki bin yirmi beşte ilk beşte yok.
+[curious] Dördüncü, istavrit. Sürüler hâlinde gezen bir balık. Dokuz bin yedi yüz ton.
 
-[excited] Ve birinci, hamsi. İki yüz kırk beş bin ton. [serious] Öbür dördünün toplamının üç katından fazla. Denizden çıkan her on kilo balığın yedi kilosu hamsi. [warm] Sence bu beş balığın en lezzetlisi hangisi? Yoruma yaz.
+[excited] Üçüncü, sardalya. En çok Ege'de, gırgır ağlarıyla avlanır. Yaklaşık yirmi bin ton. [warm] Bunu yeni duyduysan, bir beğeni bırak.
+
+[mysterious] İkinci sırada küçük bir balık var. Adı çaça. Yirmi sekiz bin ton. [curious] Peki neden tanımıyoruz? [serious] Çünkü çaça balık unu, balık yağı ve balık yemi yapımında kullanılıyor.
+
+[serious] Bir de sürpriz var. İki bin yirmi dörtte ikinci sırada palamut vardı. İki bin yirmi beşte ilk beşte yok.
+
+[excited] Ve birinci, hamsi. Kışın Karadeniz'de dev sürüler oluşturur, gırgır ağlarıyla avlanır. İki yüz kırk beş bin ton. [serious] Öbür dördünün toplamının üç katından fazla. Denizden çıkan her on kilo balığın yedi kilosu hamsi. [warm] Sence bu beş balığın en lezzetlisi hangisi? Yoruma yaz.

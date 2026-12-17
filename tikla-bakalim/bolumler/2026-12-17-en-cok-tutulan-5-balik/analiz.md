@@ -29,3 +29,10 @@ yayından önce resmi tablodan kontrol edilmeli.
 ## Metne alınmayanlar
 - Hamsinin balık unu/yağına giden payı (balıkçılık hakkında olumsuz okunabilir).
 - Palamut ve lüferdeki değişimin nedeni (TÜİK açıklama vermiyor).
+
+## Açıklama cümlelerinin kaynakları
+- Mezgit dip (demersal) balığı; Doğu Karadeniz'de yıl boyu avlanıyor — dergipark.org.tr/en/pub/jaes/article/1628391 ; aj.tubitak.gov.tr/veterinary/issues/vet-01-25-6/vet-25-6-4-9907-3.pdf
+- İstavrit yarı pelajik, sürü balığı — dergipark.org.tr/en/pub/jaes/article/1218067 (yalnızca özet görüldü)
+- Sardalya avında ilk sıra Ege; gırgırın hedef türü — dergipark.org.tr/tr/download/article-file/5326290
+- Çaça ortasu trolüyle avlanır; balık unu, yağı ve yem sanayisinde kullanılır — dergipark.org.tr/en/pub/menba/article/641351 ; ntv.com.tr (Karadeniz'de çaça avı)
+- Hamsi gırgır ve ortasu trolüyle avlanır — aynı Menba makalesi; kış sürüleri: 2026-12-13-kis-hamsisi/analiz.md
