@@ -34,7 +34,10 @@ Kullanıcının istediği akış (2026-12-20): **her sabah konu başlıkları ge
    Kapanış: "Merak ettiysen, tıkla bakalım." Yasak kalıplar: kimlik.md.
    Metni kullanıcıya göster; **onay beklemeden** sese geç (kullanıcı böyle istedi),
    ama balıkçıyı/yöntemi kötüleyen tek cümle varsa dur ve sor.
-3. **Ses (kullanıcı kuralı, 2026-12-20):** ElevenLabs, ses **Tarık Ali**, model **v4**.
+3. **Ses (kullanıcı kuralı, 2026-12-20):** ElevenLabs, ses **Tarık Ali** (voice_id `pVqQxfmpLLPAEOZjhaFJ`, kütüphane sesi), model **v4**.
+   Durum 2026-12-20: anahtar ortamda kayıtlı ve çalışıyor; hesap ücretsiz planda olduğu için
+   kütüphane sesi API'de 402 `paid_plan_required` veriyor; anahtarda `models_read` izni yok
+   (v4 model kimliği doğrulanamadı). 402 gelirse kullanıcıya söyle, başka sese geçme.
    Metin etiketli yazılır: dalyan `seslendirme.txt` gibi `[excited]`, `[curious]`,
    `[warm]` vb. duygu etiketleri her paragrafta, kancada ve sürprizlerde `[excited]`.
    Kullanıcı ayrıca ElevenLabs ayar/komutlarını verirse onlar birebir uygulanır.
