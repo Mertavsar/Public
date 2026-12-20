@@ -7,3 +7,11 @@ __pycache__/
 
 # Tıkla Bakalım render çıktıları (video, kare) — büyük, her seferinde yeniden üretilir
 tikla-bakalim/bolumler/*/cikti/
+# 3d-kit bağlantıları (kur.sh üretir) ve üretilen sesler
+tikla-bakalim/bolumler/*/3d/node_modules
+tikla-bakalim/bolumler/*/3d/harita.json
+tikla-bakalim/bolumler/*/3d/logo.jpg
+tikla-bakalim/bolumler/*/3d/sfx
+tikla-bakalim/bolumler/*/3d/fr/
+tikla-bakalim/bolumler/*/ses/
+*.mp4

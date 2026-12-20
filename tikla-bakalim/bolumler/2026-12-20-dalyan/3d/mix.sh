@@ -1,7 +1,7 @@
 #!/bin/bash
 # kullanım: mix.sh <geri sarma seviyesi, örn -11dB>
-S=/tmp/claude-0/s/510698787592/scratchpad; X=$S/sfx
-ffmpeg -loglevel error -y -i ../dalyan/vo.mp3 -stream_loop -1 -i $X/muz.wav -stream_loop -1 -i $X/lake.wav -stream_loop -1 -i $X/uw.wav -i $X/gate.wav -i $X/splash.wav -i $X/pop.wav -i $S/rw/r5.wav -filter_complex "
+X=sfx   # kur.sh bağlar; ses: ../ses/vo.mp3
+ffmpeg -loglevel error -y -i ../ses/vo.mp3 -stream_loop -1 -i $X/muz.mp3 -stream_loop -1 -i $X/lake.mp3 -stream_loop -1 -i $X/uw.mp3 -i $X/gate.mp3 -i $X/splash.mp3 -i $X/pop.mp3 -i $X/gerisar.mp3 -filter_complex "
 [0:a]aresample=48000,asplit=2[vo][sc];
 [1:a]atrim=0:76.93,volume='if(between(t,6.8,7.95),0.05,0.16)':eval=frame,afade=t=in:d=1,afade=t=out:st=75.9:d=1[m0];[m0][sc]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[mus];
 [2:a]atrim=0:76.93,volume='if(between(t,24.57,27.06)+between(t,35.58,38.76)+between(t,6.8,7.95),0,0.22)':eval=frame[lake];

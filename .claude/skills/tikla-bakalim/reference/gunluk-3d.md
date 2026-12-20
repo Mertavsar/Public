@@ -1,0 +1,48 @@
+# Günlük 3D video sistemi (balıkçılık / deniz) — konu → seçim → ses → video
+
+Kullanıcının istediği akış (2026-12-20): **her sabah konu başlıkları gelir, kullanıcı
+"şunu yap" der, gerisi otomatik.** Her sahne konuya özel çizilir (kalıp sahne yok).
+Örnek bölüm: `tikla-bakalim/bolumler/2026-12-20-dalyan/` (film.html = tam film).
+
+## A. Sabah (zamanlanmış görev) — sadece konu listesi
+1. `git fetch origin claude/viral-video-editing-n4kvkh && git checkout` o dal.
+2. `reference/dersler.md` ve `reference/kimlik.md` oku. `tikla-bakalim/bolumler/` altında
+   işlenmiş konuları listele; tekrar önerme.
+3. 5 konu bul: balıkçılık, deniz, av yöntemi, balık davranışı, mevsim. WebSearch +
+   (kredi varsa) vidIQ outlier. Ölçüt: merak boşluğu, görsellik (3D'de gösterilecek bir
+   mekanizma), mevsime uygunluk, kimseyi kötülemeden anlatılabilmesi.
+4. Tek mesaj: her konu için **hook başlığı + neden tutar (tek satır) + ana kaynak**.
+   En güçlüsünü işaretle. Video üretme, kullanıcının seçimini bekle.
+
+## B. Kullanıcı konu seçince
+1. **Araştırma:** kaynak tablosu (K1…) → `analiz.md`. Kaynaksız bilgi yok; görselle
+   doğrulanamayan şekil "varsayım" diye not edilir ve teslimde söylenir.
+2. **Metin:** ElevenLabs v3 etiketli paragraflar, sayılar yazıyla, `seslendirme.txt`.
+   Kanca düzeni: iki kısa cümle → "Baştan anlatayım." (geri sarma) → merak soruları →
+   cevap sonda → döngü. Paylaş+abone kancadan sonra, beğeni ortada, yorum sonda.
+   Kapanış: "Merak ettiysen, tıkla bakalım." Yasak kalıplar: kimlik.md.
+   Metni kullanıcıya göster; **onay beklemeden** sese geç (kullanıcı böyle istedi),
+   ama balıkçıyı/yöntemi kötüleyen tek cümle varsa dur ve sor.
+3. **Ses:** `python3 tikla-bakalim/3d-kit/ses.py seslendirme.txt <bölüm>/ses "Tarık Ali"`
+   → `ses/vo.mp3` + `ses/words.json` (kelime zamanları → altyazı). 401/403 veya ağ reddi
+   gelirse: ElevenLabs anahtarı ortamda yok demektir → kullanıcıdan ses dosyasını iste,
+   gelince `viral-edit/scripts/sentalign.py` ile hizala.
+4. **Kalıp:** `bash tikla-bakalim/3d-kit/kur.sh <bölüm>/3d` (three.js, font, harita, logo,
+   sesler bağlanır). `film.html`i dalyan bölümünden kopyalayıp **dünyayı ve sahneleri
+   yeniden yaz**; ortak kısımlar (altyazı, abone kartı, beğeni, geri sarma, harita,
+   yorum balonu, logo, geçişler) kalır. `tl.json` = `{END, ch:[altyazı parçaları]}`.
+5. **Sahne kuralları:** her cümlenin kendi sahnesi; aynı açı üst üste gelmez; her şey
+   kadrajda; altyazı y=1420, üstüne etiket binmez; renkler karışmaz (balık sudan sonra
+   çizilir); son kare = ilk kare.
+6. **Kontrol:** `node cap.cjs at t1,t2,… k/` ile sahne başına 1 kare → tek kontak
+   sayfası → bak, düzelt. Sonra `node cap.cjs frames A B fr/` (4 parça paralel), ffmpeg 30 fps.
+7. **Ses miksi:** dalyan `mix.sh` örnek. Müzik kısık + ortam sesi + olay sesleri,
+   geri sarma sesi `sfx/gerisar.mp3` **−11 dB, ≤1,05 sn**. Hedef −14 LUFS; ölç ve yaz.
+   Yeni ses gerekiyorsa Freesound CC0, kaynağı `SESLER.md`'ye.
+8. **Teslim (tek mesaj):** video + başlık + kapak promptu (bizim format: başlık, kırmızı
+   eğik bant iki satır, %65 genişlik, %58–82 yükseklik) + anket metni + doğrulanamayan
+   noktalar. Video dosyası commit edilmez; kod ve metin commit + push.
+
+## Sınırlar
+- Video izlenemiyor, ses dinlenemiyor: sadece kare ve seviye ölçümü. Bunu teslimde söyle.
+- Yeni dünya çizimi + render tek oturumda ~1–2 saat sürer.
