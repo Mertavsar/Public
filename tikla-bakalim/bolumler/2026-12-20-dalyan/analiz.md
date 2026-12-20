@@ -15,3 +15,9 @@
 - Dalyan sayısı (6, 25, 72): kaynağa ve yıla göre değişiyor.
 - Hektar rakamları: su yüzeyi ile toplam sulak alan karışıyor.
 - "Balıkçı kepçeyle alıyor": kaynaklarda açık geçmiyor, yayından önce doğrulanmalı.
+
+## Kuzuluk çizimi için kaynak (örnek sahne, 3d/)
+- K8 Balık lagüne şubat–haziran arası açık kuzuluk ve kanallardan girer; kuzuluk, lagün ağzına kurulur ve balığı **lagünden denize giderken** yakalar — Tosunoğlu vd., TrJFAS (trjfas.org/pdf.php?id=1167); MedFAR 2018 (dergipark.org.tr/tr/download/article-file/480267).
+- K9 Kuzuluk çubukları genelde kamış; Akyatan ve Ağyatan'da (Adana) demir çubuk — MedFAR 2018.
+- K10 Hazneye giriş derin V biçimli — tek kaynak (arama özeti, "Mediterranean coastal lagoons" 11.5); çizim/fotoğrafla teyit edilemedi.
+- Çizimde varsayım (kaynak yok): haznenin dikdörtgen oluşu, ölçüler, çitin üst kuşakları.
