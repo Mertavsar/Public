@@ -224,7 +224,7 @@ const GATE = V(7.9, 0, 0), MANX = -14.2;
 const SC = [
   ["hook", 0, (lt, d, T, st) => { camSet(HOOKP(T), HOOKT); st.tk = 9 + T; st.man = MANX; st.au = 1; }],
   ["secret", 3.83, (lt, d, T, st) => { const u = sm(lt / d * 1.1); camSet(mix3(HOOKP(3.83), V(0, 17, 8), u), mix3(HOOKT, V(0, 0, -6.2), u)); st.tk = 9 + T; st.man = MANX; st.au = 1; }],
-  ["rewind", 6.89, (lt, d, T, st) => { const u = lt / d, e = u * u * (3 - 2 * u); camSet(mix3(V(0, 17, 8), AERP, e * e), mix3(V(0, 0, -6.2), AERT, e)); st.tk = lerp(15.9, -14, e); st.man = MANX - e * 30; st.au = 1 - e; st.rw = 1; }],
+  ["rewind", 6.89, (lt, d, T, st) => { const u = clamp((lt - .55) / (d - .55)), e = u * u * (3 - 2 * u); camSet(mix3(HOOKP(0), AERP, e * e), mix3(HOOKT, AERT, e)); st.tk = lerp(9, -14, e); st.man = MANX - e * 30; st.au = 1 - e; st.rw = 1; }],
   ["cta", 8.15, (lt, d, T, st) => { camSet(V(0, 365 - lt * 2.2, 150), AERT); }],
   ["lagun", 12.35, (lt, d, T, st) => { camSet(V(0, 355.8 - lt * 2.2, 150), AERT); }],
   ["kanal", 16.87, (lt, d, T, st) => { const u = sm(lt / d); camSet(mix3(V(0, 345.8, 150), V(5, 150, 72), u), mix3(AERT, V(0, 0, 2), u)); }],
@@ -296,12 +296,21 @@ function ctaCard(lt) { const s = pop(lt, .25) * (1 - sm((lt - 3.9) / .3)); if (s
   ox.translate(kx, ky); ox.scale(.8, .8); ox.fillStyle = "#fff"; ox.strokeStyle = "#111"; ox.lineWidth = 8; ox.lineJoin = "round"; ox.beginPath(); [[0, 0], [0, 98], [24, 76], [40, 112], [60, 103], [44, 68], [78, 68]].forEach((p, i) => i ? ox.lineTo(...p) : ox.moveTo(...p)); ox.closePath(); ox.stroke(); ox.fill(); ox.restore(); }
 
 function overlay(id, lt, d, T, st) {
-  ox.clearRect(0, 0, W, H); cv.style.filter = st.sep ? `sepia(${st.sep * .75}) contrast(${1 + st.sep * .1}) brightness(${1 - st.sep * .12})` : "none";
+  ox.clearRect(0, 0, W, H); cv.style.filter = st.rw ? "saturate(.6) contrast(1.15)" : st.sep ? `sepia(${st.sep * .75}) contrast(${1 + st.sep * .1}) brightness(${1 - st.sep * .12})` : "none";
   if (st.sep) { const g = ox.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1250); g.addColorStop(0, "rgba(60,35,10,0)"); g.addColorStop(1, `rgba(60,35,10,${st.sep * .6})`); ox.fillStyle = g; ox.fillRect(0, 0, W, H); }
   if (id === "secret") arrow([[-1.6, .3, 4.5], [-.6, .3, 0], [0, .3, -4], [0, .3, -8.4]], (lt - 1.2) / .9, io(lt, 1.2, d, .3), "#ffd54a");
-  if (id === "rewind") { ox.fillStyle = "rgba(255,255,255,.10)"; for (let i = 0; i < 9; i++) { const y = ((i * 263 + T * 2600) % (H + 80)) - 40; ox.fillRect(0, y, W, 10 + (i % 3) * 14); }
-    ox.fillStyle = "rgba(12,26,38,.25)"; ox.fillRect(0, 0, W, H); const s = pop(lt, 0) * (1 - sm((lt - d + .2) / .2)); if (s > 0) { ox.save(); ox.translate(W / 2, 760); ox.scale(s, s); ox.fillStyle = "#fff"; ox.strokeStyle = "#0c1a26"; ox.lineWidth = 14; ox.lineJoin = "round";
-    for (const dx of [-20, 150]) { ox.beginPath(); ox.moveTo(dx, -110); ox.lineTo(dx - 170, 0); ox.lineTo(dx, 110); ox.closePath(); ox.stroke(); ox.fill(); } ox.restore(); } }
+  if (id === "rewind") { const f = Math.floor(T * 30), R = (k) => { const x = Math.sin(f * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }, en = 1 - sm((lt - d + .18) / .18);
+    ox.globalAlpha = .3 * en; ox.drawImage(cv, 16, 0); ox.drawImage(cv, -16, 0); ox.globalAlpha = 1;                         // renk kayması / hayalet
+    for (let k = 0; k < 9; k++) { const y = Math.floor(R(k) * H), h = 14 + Math.floor(R(k + 20) * 90), dx = (R(k + 40) - .5) * 190 * en; ox.drawImage(cv, 0, y, W, h, dx, y, W, h); }   // yatay yırtılma
+    const by = H - ((T * 2300) % (H + 300)); for (const [yy, hh] of [[by, 120], [by + 620, 60], [by - 700, 90]]) { ox.fillStyle = `rgba(255,255,255,${.16 * en})`; ox.fillRect(0, yy, W, hh);
+      ox.fillStyle = `rgba(255,255,255,${.75 * en})`; for (let k = 0; k < 70; k++) ox.fillRect(R(k + yy) * W, yy + R(k + 7 + yy) * hh, 6 + R(k + 3) * 60, 3); }                                  // gürültü bantları
+    ox.fillStyle = `rgba(0,0,0,${.13 * en})`; for (let y = 0; y < H; y += 6) ox.fillRect(0, y, W, 2);                             // tarama çizgileri
+    ox.fillStyle = `rgba(20,40,80,${.14 * en})`; ox.fillRect(0, 0, W, H);
+    const blink = (f % 6) < 4; ox.font = "64px PS"; ox.textBaseline = "middle"; ox.lineJoin = "round"; ox.lineWidth = 12; ox.strokeStyle = "#0c1a26"; ox.globalAlpha = en;
+    if (blink) { ox.textAlign = "left"; ox.strokeText("◀◀ GERİ SAR", 70, 300); ox.fillStyle = "#fff"; ox.fillText("◀◀ GERİ SAR", 70, 300); }
+    const sec = Math.max(0, st.vt !== undefined ? st.vt : 0), tc = "00:0" + Math.floor(sec) + ":" + String(Math.floor((sec % 1) * 30)).padStart(2, "0"); ox.textAlign = "right"; ox.strokeText(tc, W - 70, 300); ox.fillStyle = "#fff"; ox.fillText(tc, W - 70, 300); ox.globalAlpha = 1;
+    const s = (1 + .08 * Math.sin(T * 40)) * pop(lt, 0) * en; if (s > 0) { ox.save(); ox.translate(W / 2 + 50, 780); ox.scale(s, s); ox.fillStyle = "#fff"; ox.strokeStyle = "#0c1a26"; ox.lineWidth = 14;
+      for (const dx of [-20, 150]) { ox.beginPath(); ox.moveTo(dx, -110); ox.lineTo(dx - 170, 0); ox.lineTo(dx, 110); ox.closePath(); ox.stroke(); ox.fill(); } ox.restore(); } }
   if (id === "cta") ctaCard(lt);
   if (id === "lagun" || id === "kanal") { const a = id === "lagun" ? 1 : 1 - sm(lt / .5), L = id === "lagun";
     const p = proj(0, 0, LZ - 24); pill("LAGÜN", p[0], p[1], a, "rgba(10,96,100,.92)", 64, L ? pop(lt, .35) : 1);
@@ -336,7 +345,9 @@ function overlay(id, lt, d, T, st) {
 
 window.seek = (T) => {
   T = clamp(T, 0, END); let i = SC.length - 1; while (i > 0 && T < SC[i][1]) i--; const [id, s, fn] = SC[i], d = (SC[i + 1] ? SC[i + 1][1] : END) - s, lt = T - s;
-  const st = { gate: 0, au: 0 }; fn(lt, d, T, st);
+  const st = { gate: 0, au: 0 };
+  if (id === "rewind" && lt < .55) { const Tv = lerp(6.88, 0, lt / .55); let j = 0; while (SC[j + 1][1] <= Tv) j++; SC[j][2](Tv - SC[j][1], SC[j + 1][1] - SC[j][1], Tv, st); st.rw = 1; st.vt = Tv; }   // izlenen kısım tersten
+  else fn(lt, d, T, st);
   U.uT.value = (st.rw ? 20 - lt * 6 : T >= 70.87 ? T - END + 100 : T + 100); U.uUn.value = st.un ? 1 : 0;
   scene.fog = st.un ? FOG : null; scene.background.copy(st.un ? BG_UN : BG_AIR); water.visible = !st.un; ceil.visible = !!st.un;
   FOOD.forEach(f => { f.visible = !!st.un; const u = f.userData; f.position.set(u[0] + Math.sin(T * .5 + u[3]) * .4, u[1] + Math.sin(T * .8 + u[3] * 2) * .15, u[2]); });
