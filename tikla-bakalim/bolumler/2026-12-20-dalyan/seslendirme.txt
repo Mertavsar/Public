@@ -1,9 +1,12 @@
-[mysterious] Bu tuzağa balık kendi giriyor. [serious] Peşinden koşan bir tekne yok. [curious] Üstelik aylarca içeride, rahat rahat besleniyor. Peki sonunda neden çıkamıyor? [warm] Adım adım anlatıyorum. Videolarımızı paylaşarak ve abone olarak bize destek verebilirsiniz.
+DALYAN (lagün dalyanı) — SESLENDİRME v2 (gırgır formatı: sonuç + sır + geri sarma, merak zinciri, döngü)
+ElevenLabs: dil Turkish, model Eleven v3. Etiketler dışında metni değiştirme.
 
-[curious] Burası bir lagün. Denizin hemen yanında, sığ ve sakin bir göl. Denize dar bir kanalla bağlanıyor. [warm] İşte bu kanala kurulan sisteme dalyan deniyor.
+[excited] Dalyan balıkçıları balığı, peşinden hiç koşmadan yakalıyor. [mysterious] Ama asıl sır, balığın dönüş yolunda. [short pause] Baştan anlatayım. Videolarımızı paylaşarak ve abone olarak bize destek verebilirsiniz.
 
-[mysterious] İlkbaharda kapılar açılıyor. Kefal, levrek ve çipura, beslenmek için denizden lagüne kendi isteğiyle giriyor. [calm] Sonra kapılar kapanıyor. Balıklar aylarca burada besleniyor ve büyüyor. [warm] Bunu yeni duyduysan, bir beğeni bırak.
+[curious] Burası bir lagün. Denizin hemen yanında, sığ ve sakin bir göl. Denize dar bir kanalla bağlanıyor. [excited] İşte bu kanala kurulan sisteme dalyan deniyor. [curious] Peki balık bu göle neden kendi giriyor?
 
-[serious] Sonbahar gelince, üremek için denize dönmek istiyorlar. [mysterious] Ama çıkış yolunda onları kuzuluk bekliyor. Kuzuluk, tek yönlü bir bölme. İçeri girmek kolay. Geri dönmek ise mümkün değil. [warm] Balıkçı da balığı buradan, kepçeyle alıyor.
+[warm] Çünkü lagün, balık için hem barınak hem sofra. İlkbaharda kapılar açılıyor. Kefal, levrek ve çipura, beslenmek için denizden içeri giriyor. [calm] Sonra kapılar kapanıyor. Balıklar aylarca burada besleniyor ve büyüyor. [excited] Asıl zekice kısım şimdi geliyor. Bunu yeni duyduysan, bir beğeni bırak.
 
-[warm] Bu yöntem çok eski çağlardan beri kullanılıyor. Türkiye'nin en büyüklerinden sayılan dalyan ise Adana'da, Karataş'taki Akyatan Lagünü'nde. [curious] Sen hiç dalyan gördün mü? Yoruma yaz.
+[curious] Ama kapılar kapalıysa, balık denize nasıl dönecek? [mysterious] İşte sır burada. Sonbahar gelince balıklar üremek için denize yöneliyor. Çıkış yolunda onları kuzuluk bekliyor. [suspenseful] Kuzuluk, tek yönlü bir bölme. İçeri girmek kolay. Geri dönmek ise mümkün değil. [amazed] Balık, kendi yolculuğunun sonunda balıkçıya geliyor.
+
+[warm] Bu yöntem çok eski çağlardan beri kullanılıyor. Türkiye'nin en büyüklerinden sayılan dalyan ise Adana'da, Karataş'taki Akyatan Lagünü'nde. [excited] Sen hiç dalyan gördün mü? Yorumlara yaz. Merak ettiysen, tıkla bakalım. [mysterious] Çünkü bugün hâlâ,
