@@ -224,8 +224,8 @@ const GATE = V(7.9, 0, 0), MANX = -14.2;
 const SC = [
   ["hook", 0, (lt, d, T, st) => { camSet(HOOKP(T), HOOKT); st.tk = 9 + T; st.man = MANX; st.au = 1; }],
   ["secret", 3.83, (lt, d, T, st) => { const u = sm(lt / d * 1.1); camSet(mix3(HOOKP(3.83), V(0, 17, 8), u), mix3(HOOKT, V(0, 0, -6.2), u)); st.tk = 9 + T; st.man = MANX; st.au = 1; }],
-  ["rewind", 6.89, (lt, d, T, st) => { const u = clamp((lt - .8) / (d - .8)), e = sm((u - .55) / .45), b = sm(u / .55); camSet(mix3(HOOKP(0).add(V(0, 12 * b, 10 * b)), AERP, e * e), mix3(HOOKT, AERT, e)); st.tk = lerp(9, -15, u); st.man = MANX - sm(u / .4) * 30; st.au = 1 - sm(u / .6); st.rw = 1; st.ru = u; }],
-  ["cta", 8.75, (lt, d, T, st) => { camSet(V(0, 365 - (T - 8.15) * 2.2, 150), AERT); }],
+  ["rewind", 6.89, (lt, d, T, st) => { const u = clamp((lt - .45) / (d - .45)), e = sm((u - .55) / .45), b = sm(u / .55); camSet(mix3(HOOKP(0).add(V(0, 12 * b, 10 * b)), AERP, e * e), mix3(HOOKT, AERT, e)); st.tk = lerp(9, -15, u); st.man = MANX - sm(u / .4) * 30; st.au = 1 - sm(u / .6); st.rw = 1; st.ru = u; }],
+  ["cta", 7.95, (lt, d, T, st) => { camSet(V(0, 365 - (T - 7.95) * 2.2, 150), AERT); }],
   ["lagun", 12.35, (lt, d, T, st) => { camSet(V(0, 355.8 - lt * 2.2, 150), AERT); }],
   ["kanal", 16.87, (lt, d, T, st) => { const u = sm(lt / d); camSet(mix3(V(0, 345.8, 150), V(5, 150, 72), u), mix3(AERT, V(0, 0, 2), u)); }],
   ["dalyan", 18.99, (lt, d, T, st) => { const u = sm(lt / 2.2); camSet(mix3(V(5, 150, 72), V(3, 66 - lt, 50 - lt * .6), u), mix3(V(0, 0, 2), V(0, 0, -3), u)); }],
@@ -286,7 +286,7 @@ function drawMap(lt, d) { const zu = sm((lt - 1.2) / 1.8), LO = 35.27, LA = 36.6
     ox.save(); ox.translate(q[0], q[1]); ox.scale(dp, dp); ox.fillStyle = "#e3141b"; ox.strokeStyle = "#fff"; ox.lineWidth = 7; ox.beginPath(); ox.moveTo(0, 0); ox.bezierCurveTo(-58, -70, -52, -150, 0, -150); ox.bezierCurveTo(52, -150, 58, -70, 0, 0); ox.fill(); ox.stroke(); ox.fillStyle = "#fff"; ox.beginPath(); ox.arc(0, -98, 20, 0, 7); ox.fill(); ox.restore(); }
   pill("ADANA · KARATAŞ", W / 2, 470, 1, "rgba(8,48,96,.92)", 50, pop(lt, 1.9));
   pill("AKYATAN LAGÜNÜ", W / 2, 1160, 1, "#e3141b", 64, pop(lt, 2.9)); }
-function ctaCard(lt) { const s = pop(lt, .25) * (1 - sm((lt - 3.3) / .3)); if (s <= 0) return; ox.save(); ox.translate(W / 2, 800); ox.scale(s, s);
+function ctaCard(lt) { const s = pop(lt, .25) * (1 - sm((lt - 4.0) / .3)); if (s <= 0) return; ox.save(); ox.translate(W / 2, 800); ox.scale(s, s);
   ox.shadowColor = "rgba(0,0,0,.4)"; ox.shadowBlur = 50; ox.shadowOffsetY = 18; ox.fillStyle = "#fff"; ox.beginPath(); ox.roundRect(-450, -165, 900, 330, 40); ox.fill(); ox.shadowColor = "transparent"; ox.shadowBlur = 0; ox.shadowOffsetY = 0;
   circImg(-330, 0, 95); ox.fillStyle = "#111"; ox.font = "62px PS"; ox.textAlign = "left"; ox.textBaseline = "middle"; ox.fillText("Tıkla Bakalım", -205, -70);
   const sub = lt > 2.1, shr = lt > 1.25;
@@ -348,7 +348,7 @@ function overlay(id, lt, d, T, st) {
 window.seek = (T) => {
   T = clamp(T, 0, END); let i = SC.length - 1; while (i > 0 && T < SC[i][1]) i--; const [id, s, fn] = SC[i], d = (SC[i + 1] ? SC[i + 1][1] : END) - s, lt = T - s;
   const st = { gate: 0, au: 0 };
-  if (id === "rewind" && lt < .8) { const Tv = lerp(6.88, 0, lt / .8); let j = 0; while (SC[j + 1][1] <= Tv) j++; SC[j][2](Tv - SC[j][1], SC[j + 1][1] - SC[j][1], Tv, st); st.rw = 1; st.vt = Tv; }   // izlenen kısım tersten
+  if (id === "rewind" && lt < .45) { const Tv = lerp(6.88, 0, lt / .45); let j = 0; while (SC[j + 1][1] <= Tv) j++; SC[j][2](Tv - SC[j][1], SC[j + 1][1] - SC[j][1], Tv, st); st.rw = 1; st.vt = Tv; }   // izlenen kısım tersten
   else fn(lt, d, T, st);
   U.uT.value = (st.rw ? 20 - lt * 6 : T >= 70.87 ? T - END + 100 : T + 100); U.uUn.value = st.un ? 1 : 0;
   scene.fog = st.un ? FOG : null; scene.background.copy(st.un ? BG_UN : BG_AIR); water.visible = !st.un; ceil.visible = !!st.un;
