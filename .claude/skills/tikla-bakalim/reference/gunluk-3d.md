@@ -32,20 +32,16 @@ Kullanıcının istediği akış (2026-12-20): **her sabah konu başlıkları ge
    Kanca düzeni: iki kısa cümle → "Baştan anlatayım." (geri sarma) → merak soruları →
    cevap sonda → döngü. Paylaş+abone kancadan sonra, beğeni ortada, yorum sonda.
    Kapanış: "Merak ettiysen, tıkla bakalım." Yasak kalıplar: kimlik.md.
-   Metni kullanıcıya göster; **onay beklemeden** sese geç (kullanıcı böyle istedi),
+   Metni kullanıcıya göster; sesi beklerken sahnelere başla,
    ama balıkçıyı/yöntemi kötüleyen tek cümle varsa dur ve sor.
-3. **Ses (kullanıcı kuralı, 2026-12-20):** ElevenLabs, ses **Tarık Ali** (voice_id `pVqQxfmpLLPAEOZjhaFJ`, kütüphane sesi), model **v4**.
-   Durum 2026-12-20: anahtar ortamda kayıtlı ve çalışıyor; hesap ücretsiz planda olduğu için
-   kütüphane sesi API'de 402 `paid_plan_required` veriyor; anahtarda `models_read` izni yok
-   (v4 model kimliği doğrulanamadı). 402 gelirse kullanıcıya söyle, başka sese geçme.
-   Metin etiketli yazılır: dalyan `seslendirme.txt` gibi `[excited]`, `[curious]`,
-   `[warm]` vb. duygu etiketleri her paragrafta, kancada ve sürprizlerde `[excited]`.
-   Kullanıcı ayrıca ElevenLabs ayar/komutlarını verirse onlar birebir uygulanır.
-   `python3 tikla-bakalim/3d-kit/ses.py seslendirme.txt <bölüm>/ses "Tarık Ali"`
-   → `ses/vo.mp3` + `ses/words.json` (kelime zamanları → altyazı). Betik v4'ü hesabın
-   model listesinden bulur; yoksa durur ve listeyi basar → **kendiliğinden başka modele
-   düşme, kullanıcıya sor.** 401/403 veya ağ reddi: anahtar ortamda yok → kullanıcıdan
-   ses dosyasını iste, gelince `viral-edit/scripts/sentalign.py` ile hizala.
+3. **Ses — kullanıcıdan gelir (karar 2026-12-20):** "Sesi ben sana atarım." Metni
+   ElevenLabs'e yapıştırmaya hazır ver (Tarık Ali, v4, etiketli: `[excited]`, `[curious]`,
+   `[warm]`; kancada ve sürprizlerde `[excited]`) ve **ses dosyasını bekle; kendin ses
+   üretme.** Ses gelince `ses/vo.mp3` → `viral-edit/scripts/sentalign.py` ile kelime
+   zamanları → altyazı. Beklerken dünya ve sahneleri tahmini zamanla çizmeye başla.
+   (Otomatik yol hazır ama kapalı: `3d-kit/ses.py`, voice_id `pVqQxfmpLLPAEOZjhaFJ`.
+   Ücretsiz planda kütüphane sesi API'de 402 veriyor; kullanıcı ücretli plana geçip
+   "otomatik yap" derse açılır.)
 4. **Kalıp:** `bash tikla-bakalim/3d-kit/kur.sh <bölüm>/3d` (three.js, font, harita, logo,
    sesler bağlanır). `film.html`i dalyan bölümünden kopyalayıp **dünyayı ve sahneleri
    yeniden yaz**; ortak kısımlar (altyazı, abone kartı, beğeni, geri sarma, harita,
