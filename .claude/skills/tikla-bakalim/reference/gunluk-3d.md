@@ -39,9 +39,7 @@ Kullanıcının istediği akış (2026-12-20): **her sabah konu başlıkları ge
    `[warm]`; kancada ve sürprizlerde `[excited]`) ve **ses dosyasını bekle; kendin ses
    üretme.** Ses gelince `ses/vo.mp3` → `viral-edit/scripts/sentalign.py` ile kelime
    zamanları → altyazı. Beklerken dünya ve sahneleri tahmini zamanla çizmeye başla.
-   (Otomatik yol hazır ama kapalı: `3d-kit/ses.py`, voice_id `pVqQxfmpLLPAEOZjhaFJ`.
-   Ücretsiz planda kütüphane sesi API'de 402 veriyor; kullanıcı ücretli plana geçip
-   "otomatik yap" derse açılır.)
+   ElevenLabs API bağlantısı kullanıcı isteğiyle iptal edildi (2026-12-20); kurma, önerme.
 4. **Kalıp:** `bash tikla-bakalim/3d-kit/kur.sh <bölüm>/3d` (three.js, font, harita, logo,
    sesler bağlanır). `film.html`i dalyan bölümünden kopyalayıp **dünyayı ve sahneleri
    yeniden yaz**; ortak kısımlar (altyazı, abone kartı, beğeni, geri sarma, harita,
