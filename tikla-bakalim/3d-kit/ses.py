@@ -16,7 +16,15 @@ if not re.fullmatch(r"[A-Za-z0-9]{20}", voice):
     m = [v for v in vs if voice.lower() in v["name"].lower()]
     if not m: sys.exit("ses bulunamadı: %s — mevcut: %s" % (voice, ", ".join(v["name"] for v in vs)))
     voice = m[0]["voice_id"]
-d = call("/text-to-speech/%s/with-timestamps" % voice, {"text": text, "model_id": "eleven_v3"})
+# Model: kullanıcı v4 istedi. Kimliği ezbere yazma; hesabın model listesinden bul.
+want = os.environ.get("ELEVEN_MODEL", "v4")
+ms = [m for m in call("/models") if m.get("can_do_text_to_speech", True)]
+pick = [m["model_id"] for m in ms if want.lower() in (m["model_id"] + " " + m.get("name", "")).lower()]
+if not pick:
+    sys.exit("'%s' modeli hesapta yok — mevcut: %s. Kullanıcıya sor; ELEVEN_MODEL=... ile seçilir."
+             % (want, ", ".join(m["model_id"] for m in ms)))
+print("model:", pick[0])
+d = call("/text-to-speech/%s/with-timestamps" % voice, {"text": text, "model_id": pick[0]})
 os.makedirs(out, exist_ok=True)
 open(os.path.join(out, "vo.mp3"), "wb").write(base64.b64decode(d["audio_base64"]))
 al = d.get("normalized_alignment") or d["alignment"]

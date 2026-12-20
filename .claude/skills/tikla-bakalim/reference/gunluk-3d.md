@@ -19,7 +19,9 @@ Kullanıcının istediği akış (2026-12-20): **her sabah konu başlıkları ge
      kooperatif, belediye/turizm, dalış, outdoor giyim). Marka adı verme, reklam gibi
      yazma; sadece hangi sektörün ilgisini çekeceğini not et.
    - Kimseyi kötülemeden anlatılabilmesi (kimlik.md, en öncelikli) ve mevsime uygunluk.
-4. Tek mesaj: her konu için **hook başlığı (en etkili hali) + neden tutar (tek satır) +
+4. Listede **en az bir konu şaşırtıcı** olmalı: kullanıcı "hayretler içinde kalacağım"
+   dedi. Sıradan beş konu gönderme; bulamadıysan aramaya devam et.
+5. Tek mesaj: her konu için **hook başlığı (en etkili hali) + neden tutar (tek satır) +
    sponsor olabilecek sektör + ana kaynak**. En güçlüsünü işaretle. Video üretme,
    kullanıcının seçimini bekle.
 
@@ -32,10 +34,15 @@ Kullanıcının istediği akış (2026-12-20): **her sabah konu başlıkları ge
    Kapanış: "Merak ettiysen, tıkla bakalım." Yasak kalıplar: kimlik.md.
    Metni kullanıcıya göster; **onay beklemeden** sese geç (kullanıcı böyle istedi),
    ama balıkçıyı/yöntemi kötüleyen tek cümle varsa dur ve sor.
-3. **Ses:** `python3 tikla-bakalim/3d-kit/ses.py seslendirme.txt <bölüm>/ses "Tarık Ali"`
-   → `ses/vo.mp3` + `ses/words.json` (kelime zamanları → altyazı). 401/403 veya ağ reddi
-   gelirse: ElevenLabs anahtarı ortamda yok demektir → kullanıcıdan ses dosyasını iste,
-   gelince `viral-edit/scripts/sentalign.py` ile hizala.
+3. **Ses (kullanıcı kuralı, 2026-12-20):** ElevenLabs, ses **Tarık Ali**, model **v4**.
+   Metin etiketli yazılır: dalyan `seslendirme.txt` gibi `[excited]`, `[curious]`,
+   `[warm]` vb. duygu etiketleri her paragrafta, kancada ve sürprizlerde `[excited]`.
+   Kullanıcı ayrıca ElevenLabs ayar/komutlarını verirse onlar birebir uygulanır.
+   `python3 tikla-bakalim/3d-kit/ses.py seslendirme.txt <bölüm>/ses "Tarık Ali"`
+   → `ses/vo.mp3` + `ses/words.json` (kelime zamanları → altyazı). Betik v4'ü hesabın
+   model listesinden bulur; yoksa durur ve listeyi basar → **kendiliğinden başka modele
+   düşme, kullanıcıya sor.** 401/403 veya ağ reddi: anahtar ortamda yok → kullanıcıdan
+   ses dosyasını iste, gelince `viral-edit/scripts/sentalign.py` ile hizala.
 4. **Kalıp:** `bash tikla-bakalim/3d-kit/kur.sh <bölüm>/3d` (three.js, font, harita, logo,
    sesler bağlanır). `film.html`i dalyan bölümünden kopyalayıp **dünyayı ve sahneleri
    yeniden yaz**; ortak kısımlar (altyazı, abone kartı, beğeni, geri sarma, harita,
