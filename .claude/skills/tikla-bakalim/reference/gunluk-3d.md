@@ -9,10 +9,19 @@ Kullanıcının istediği akış (2026-12-20): **her sabah konu başlıkları ge
 2. `reference/dersler.md` ve `reference/kimlik.md` oku. `tikla-bakalim/bolumler/` altında
    işlenmiş konuları listele; tekrar önerme.
 3. 5 konu bul: balıkçılık, deniz, av yöntemi, balık davranışı, mevsim. WebSearch +
-   (kredi varsa) vidIQ outlier. Ölçüt: merak boşluğu, görsellik (3D'de gösterilecek bir
-   mekanizma), mevsime uygunluk, kimseyi kötülemeden anlatılabilmesi.
-4. Tek mesaj: her konu için **hook başlığı + neden tutar (tek satır) + ana kaynak**.
-   En güçlüsünü işaretle. Video üretme, kullanıcının seçimini bekle.
+   (kredi varsa) vidIQ outlier. Kullanıcının ölçütleri (2026-12-20):
+   - **Türkiye'de ilgi çekecek:** Türkiye'den yer, balık, gelenek veya herkesin sofrasına
+     dokunan bir şey. "Bunu bilmiyordum" dedirten ilginç bilgi; sıradan ansiklopedi konusu değil.
+   - **Dalyan videosu tarzı:** "nasıl çalışıyor / neden böyle" sorusu, 3D'de gösterilecek
+     bir mekanizma, geri sarmalı kanca düzenine oturan konu.
+   - **Sponsorluk/ortaklık potansiyeli:** konunun doğal bir sektörü olsun (olta-av
+     malzemesi, tekne/motor/elektronik, balık restoranı ve balıkçı, su ürünleri markası,
+     kooperatif, belediye/turizm, dalış, outdoor giyim). Marka adı verme, reklam gibi
+     yazma; sadece hangi sektörün ilgisini çekeceğini not et.
+   - Kimseyi kötülemeden anlatılabilmesi (kimlik.md, en öncelikli) ve mevsime uygunluk.
+4. Tek mesaj: her konu için **hook başlığı (en etkili hali) + neden tutar (tek satır) +
+   sponsor olabilecek sektör + ana kaynak**. En güçlüsünü işaretle. Video üretme,
+   kullanıcının seçimini bekle.
 
 ## B. Kullanıcı konu seçince
 1. **Araştırma:** kaynak tablosu (K1…) → `analiz.md`. Kaynaksız bilgi yok; görselle
