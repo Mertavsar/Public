@@ -54,7 +54,9 @@ Kullanıcının istediği akış (2026-12-20): **her sabah konu başlıkları ge
    Yeni ses gerekiyorsa Freesound CC0, kaynağı `SESLER.md`'ye.
 8. **Teslim (tek mesaj):** video + başlık + kapak promptu (bizim format: başlık, kırmızı
    eğik bant iki satır, %65 genişlik, %58–82 yükseklik) + anket metni + doğrulanamayan
-   noktalar. Video dosyası commit edilmez; kod ve metin commit + push.
+   noktalar. Video dosyası commit edilmez. **Ses gelir gelmez** `ses/vo.mp3` + kelime zamanları, metin,
+   analiz ve `3d/` kodu commit + push edilir (2026-12-21: push edilmeyen bölüm başka
+   oturumdan alınamadı). Teslimden önce son hali tekrar push et.
 
 ## Sınırlar
 - Video izlenemiyor, ses dinlenemiyor: sadece kare ve seviye ölçümü. Bunu teslimde söyle.
