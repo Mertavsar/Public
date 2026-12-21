@@ -34,6 +34,15 @@ Kullanıcının istediği akış (2026-12-20): **her sabah konu başlıkları ge
    Kapanış: "Merak ettiysen, tıkla bakalım." Yasak kalıplar: kimlik.md.
    Metni kullanıcıya göster; sesi beklerken sahnelere başla,
    ama balıkçıyı/yöntemi kötüleyen tek cümle varsa dur ve sor.
+   **Anlatım omurgası (kullanıcı kararı 2026-12-21, KESİN):** metin profesyonel bir anlatıcı gibi
+   giriş → gelişme → sonuç sırasıyla ilerler. Giriş: kim/ne, nerede, başlangıç durumu tek cümlede
+   ("Balık denizde yaşıyor."). Gelişme: olaylar zaman sırasıyla, her cümlede **özne açık** (kim
+   yapıyor: balık mı, balıkçı mı), her adım bir öncekine "sonra / bu yüzden" ile bağlı; atlanan
+   adım yok. Sonuç: baştaki soru tek net cümleyle cevaplanır. Yazdıktan sonra kontrol: konuyu hiç
+   bilmeyen biri "kim, nereden, nereye, neden" sorularını metinden cevaplayabiliyor mu? Bir coğrafi
+   ya da fiziksel bağlantı (göl–nehir–deniz, kanal, kapak) varsa adıyla söylenir.
+   Sebep: dalyan videosunda "balığı kim denize bırakıyor?" ve Bafa videosunda "göl kapalı, nasıl
+   denize gidiyor?" yorumları geldi; ikisi de metinde atlanan bir adımdı.
 3. **Ses — kullanıcıdan gelir (karar 2026-12-20):** "Sesi ben sana atarım." Metni
    ElevenLabs'e yapıştırmaya hazır ver (Tarık Ali, v4, etiketli: `[excited]`, `[curious]`,
    `[warm]`; kancada ve sürprizlerde `[excited]`) ve **ses dosyasını bekle; kendin ses

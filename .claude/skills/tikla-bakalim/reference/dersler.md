@@ -92,3 +92,7 @@ Düz satır satır liste verme — kullanıcı "elevenlabs tarzında yaz" diye k
   müzik istenirse önce 2–3 seçenek sun, tek parçayı dayatma.
 - **PDF Mind analitiği:** Atlanta'dan aynı anda gelen, kaynağı "Veri yok", reklamı hiç yüklenemeyen kullanıcılar = Google Play
   ön lansman test botları (Firebase Test Lab). Ayırmak için `firebase.test.lab` == "true" kontrolü.
+
+## Anlatım (kullanıcı kararı 2026-12-21)
+- Her metin giriş → gelişme → sonuç; özne her cümlede açık, adım atlanmaz, bağlantılar (göl–nehir–deniz) adıyla
+  söylenir. Ayrıntı: `gunluk-3d.md` B.2 "Anlatım omurgası". Sebep: dalyan ve Bafa videolarına "anlamadım" yorumları.
