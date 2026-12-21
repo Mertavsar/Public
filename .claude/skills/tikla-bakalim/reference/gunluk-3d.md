@@ -41,6 +41,9 @@ Kullanıcının istediği akış (2026-12-20): **her sabah konu başlıkları ge
    adım yok. Sonuç: baştaki soru tek net cümleyle cevaplanır. Yazdıktan sonra kontrol: konuyu hiç
    bilmeyen biri "kim, nereden, nereye, neden" sorularını metinden cevaplayabiliyor mu? Bir coğrafi
    ya da fiziksel bağlantı (göl–nehir–deniz, kanal, kapak) varsa adıyla söylenir.
+   Kullanıcının sözü: "her videonun hikayesi giriş, gelişme ve sonuç. Bağlantılı olsun. Hiçbir içerik
+   havada kalmasın." Açılan her soru ve verilen her bilgi videonun içinde bir yere bağlanır; cevapsız
+   soru, açıklanmayan terim, yarım kalan olay olmaz.
    Sebep: dalyan videosunda "balığı kim denize bırakıyor?" ve Bafa videosunda "göl kapalı, nasıl
    denize gidiyor?" yorumları geldi; ikisi de metinde atlanan bir adımdı.
 3. **Ses — kullanıcıdan gelir (karar 2026-12-20):** "Sesi ben sana atarım." Metni
