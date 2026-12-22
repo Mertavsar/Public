@@ -24,3 +24,8 @@ Not: haber siteleri bu ortamdan açılamadı; aşağıdakiler arama sonuçların
 ## v2 (kullanıcı kararı 2026-12-22: "gerçek olmayan bir bilgi sakın verme")
 - Sırığın ağı delikten deliğe taşıdığı çıkarımı, "yarım metre buz" ve "deliği yeniden açıyor" metinden çıkarıldı. Sahnelerde de ağın iki delik arasına gerilişi gösterilmez.
 - K3 doğrulama (2026-12-22): balıkçı sözü, birden çok haberde aynı: "Kazma ve kürek yardımıyla buzda açtığımız deliklerden 10 metre uzunluğundaki sırıkla ağları uzatıyoruz" (NTV, DHA, Hürriyet, Yeni Şafak). Rakım 1959 m, alan ~123 km² (Küre Ansiklopedi). Metinde fiil "uzatıyor" yapıldı.
+
+## Video v1 (2026-12-22) — görselde temsili olanlar
+- Ağın kazığa bağlı ipi, sırığın ağın üstünde buzun altında kalması, suyun derinliği, balık boyları ve tekne temsili.
+- Buz kalınlığı için rakam gösterilmedi. Ağın öteki deliğe bağlanışı çizilmedi (kaynak yok).
+- Ses: ses/vo.mp3 (kullanıcının gönderdiği iki dosya bayt bayt aynıydı).
