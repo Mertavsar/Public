@@ -96,3 +96,5 @@ Düz satır satır liste verme — kullanıcı "elevenlabs tarzında yaz" diye k
 ## Anlatım (kullanıcı kararı 2026-12-21)
 - Her metin giriş → gelişme → sonuç; özne her cümlede açık, adım atlanmaz, bağlantılar (göl–nehir–deniz) adıyla
   söylenir. Ayrıntı: `gunluk-3d.md` B.2 "Anlatım omurgası". Sebep: dalyan ve Bafa videolarına "anlamadım" yorumları.
+
+- **Ekranda etiket kutusu yok (2026-12-22, kullanıcı):** "üstteki yazıları sevmedim, profesyonel durmuyor". Renkli hap/etiket ("YAZ 2025", "İZTUZU KUMSALI", "NEFES ALIYOR" gibi) koyma; altyazı zaten söylüyor. Yalnız hook'taki büyük sayı, abone/beğen/yorum kartları ve logo kalır. Haritada yer adı kutusuz, sade beyaz yazı.
