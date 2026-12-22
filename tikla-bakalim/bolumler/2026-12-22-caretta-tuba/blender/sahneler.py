@@ -193,11 +193,11 @@ def s_asil():
     return fr
 def s_yuva():
     B = nightbeach((.4, 0), ((3.2, 0), (.9, 0))); T = Turtle(tag=False)
-    def fr(t, u): x = .75 - t * .24; crawler(T, t, x, 0, math.pi); a = .55 - .75 * u; c = (x + .2 + 2.6 * math.sin(a), -2.35 + .2 * u, 1.35); camera(c, (x + .35, .1, .18), 25); sea_tick(B, t)
+    def fr(t, u): x = .75 - t * .24; crawler(T, t, x, 0, math.pi); a = .55 - .75 * u; c = (x + .2 + 2.6 * math.sin(a), -2.35 + .2 * u, 1.35); camera(c, (x - .06, .1, .16), 23); sea_tick(B, t)
     return fr
 def s_kirik():
     B = nightbeach((0, 0), ((3.2, 0), (.2, 0))); T = Turtle(tag=False); L = spot((-.2, 1.7, 1.9), (0, 0, .3), 95, .42)
-    def fr(t, u): crawler(T, t * .3, 0, 0, math.pi, .3, .12); bpy.context.view_layer.update(); k = T.root.matrix_world @ Vector((-.31, -.33, .03)); q = sm((t - .4) / 1.4); tg = Vector((-.1, 0, .32)).lerp(k, q); L.rotation_euler = (tg - L.location).to_track_quat('-Z', 'Y').to_euler(); c = Vector((.75, 1.75, 1.35)).lerp(k + Vector((.30, .72, .50)), sm(t / 2.6)); camera(c, Vector((0, .1, .2)).lerp(k + Vector((-.03, -.04, 0)), sm(t / 2.2)), 32); sea_tick(B, t); mark('kirik', k)
+    def fr(t, u): crawler(T, t * .3, 0, 0, math.pi, .3, .12); bpy.context.view_layer.update(); k = T.root.matrix_world @ Vector((-.31, -.33, .03)); q = sm((t - .4) / 1.4); tg = Vector((-.1, 0, .32)).lerp(k, q); L.rotation_euler = (tg - L.location).to_track_quat('-Z', 'Y').to_euler(); c = Vector((.95, 2.35, 1.75)).lerp(k + Vector((.30, .72, .50)), sm(t / 2.6)); camera(c, Vector((0, .1, .2)).lerp(k + Vector((-.03, -.04, 0)), sm(t / 2.2)), 32); sea_tick(B, t); mark('kirik', k)
     return fr
 def s_yuz():
     B = nightbeach((0, 0)); T = Turtle(tag=False); spot((-1.9, -.9, 1.2), (-.7, 0, .3), 70, .7)
