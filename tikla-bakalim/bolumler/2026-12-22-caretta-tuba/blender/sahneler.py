@@ -263,7 +263,8 @@ if __name__ == '__main__':
         if th: S.render.threads_mode = 'FIXED'; S.render.threads = th
         import lib; lib.rng = rng; t0 = time.time(); fr = globals()['s_' + nm](); tb = time.time() - t0; F = range(math.ceil(a * FPS - 1e-6), math.ceil(b * FPS - 1e-6))
         S.cycles.denoising_prefilter = 'FAST'; S.cycles.denoising_quality = 'BALANCED'; 
-        if nm in ('cta', 'begen', 'final', 'koca'): S.cycles.samples = 6; S.cycles.denoising_quality = 'FAST'; S.cycles.transparent_max_bounces = 7; S.cycles.max_bounces = 3
+        if nm in ('cta', 'begen', 'final', 'koca'): S.cycles.samples = 5; S.cycles.denoising_quality = 'FAST'; S.cycles.transparent_max_bounces = 7
+        S.cycles.max_bounces = 3; S.cycles.diffuse_bounces = 1; S.cycles.glossy_bounces = 1; S.cycles.transmission_bounces = 1
         p, P = int(os.environ.get('P', 0)), int(os.environ.get('NP', 1)); st = int(os.environ.get('STEP', 1))
         for n in (F if mode == 'tam' else [F[int(len(F) * float(mode))] if mode != 'orta' else F[len(F) // 2]]):
             fp = os.path.join(HERE, 'out', f'g_{n:05d}.jpg' if mode == 'tam' else f'k_{nm}.jpg'); t = n / FPS - a
