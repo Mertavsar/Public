@@ -20,3 +20,6 @@ Not: haber siteleri bu ortamdan açılamadı; aşağıdakiler arama sonuçların
 - **Sırığın ağı bir delikten ötekine taşıması:** kaynaklar "delikler aralıklı" ve "tahta sırıkla ağ suya bırakılıyor" diyor; iki delik arasına nasıl gerildiğini adım adım yazan kaynak yok. Metindeki anlatım bu iki bilgiden çıkarım. 10 m sırık ile 15–20 m aralık da birebir örtüşmüyor.
 - Buz kalınlığı "yarım metre" tek haberde.
 - İp kullanımı yalnızca bir forum yazısında.
+
+## v2 (kullanıcı kararı 2026-12-22: "gerçek olmayan bir bilgi sakın verme")
+- Sırığın ağı delikten deliğe taşıdığı çıkarımı, "yarım metre buz" ve "deliği yeniden açıyor" metinden çıkarıldı. Sahnelerde de ağın iki delik arasına gerilişi gösterilmez.
