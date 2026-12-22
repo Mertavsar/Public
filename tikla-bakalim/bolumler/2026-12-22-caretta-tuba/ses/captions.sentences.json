@@ -1,0 +1,205 @@
+[
+ {
+  "s": 0.1,
+  "e": 3.2,
+  "text": "Bu kaplumbağa yaklaşık yirmi beş bin kilometre yüzdü.",
+  "syl": 18,
+  "rate": 5.81
+ },
+ {
+  "s": 3.71,
+  "e": 5.3,
+  "text": "Sonra sinyali kesildi.",
+  "syl": 8,
+  "rate": 5.03
+ },
+ {
+  "s": 6.19,
+  "e": 6.98,
+  "text": "Baştan anlatayım.",
+  "syl": 6,
+  "rate": 7.59
+ },
+ {
+  "s": 7.42,
+  "e": 11.28,
+  "text": "Videolarımızı paylaşarak ve abone olarak bize destek verebilirsiniz.",
+  "syl": 28,
+  "rate": 7.25
+ },
+ {
+  "s": 11.7,
+  "e": 14.11,
+  "text": "İki bin on dokuzda yaralı bir caretta bulundu.",
+  "syl": 17,
+  "rate": 7.05
+ },
+ {
+  "s": 14.44,
+  "e": 18.14,
+  "text": "Dalyan'daki merkezde tedavi edildi, adını Tuba koydular.",
+  "syl": 21,
+  "rate": 5.68
+ },
+ {
+  "s": 18.45,
+  "e": 22.95,
+  "text": "İyileşince sırtına bir uydu cihazı takıldı ve İztuzu'ndan denize bırakıldı.",
+  "syl": 29,
+  "rate": 6.44
+ },
+ {
+  "s": 23.4,
+  "e": 28.56,
+  "text": "Tuba nefes almak için yüzeye çıkınca anten sudan çıkıyor ve uyduya sinyal gidiyor.",
+  "syl": 30,
+  "rate": 5.81
+ },
+ {
+  "s": 29.02,
+  "e": 30.71,
+  "text": "Peki Tuba nereye gitti?",
+  "syl": 9,
+  "rate": 5.33
+ },
+ {
+  "s": 31.12,
+  "e": 32.56,
+  "text": "Adriyatik'e kadar yüzdü.",
+  "syl": 9,
+  "rate": 6.25
+ },
+ {
+  "s": 32.9,
+  "e": 36.69,
+  "text": "Türkiye'den Adriyatik'e kadar izlenen ilk deniz kaplumbağası oldu.",
+  "syl": 24,
+  "rate": 6.33
+ },
+ {
+  "s": 36.99,
+  "e": 40.67,
+  "text": "Yıllar içinde aldığı yol, dünyanın çevresinin yarısını geçti.",
+  "syl": 22,
+  "rate": 5.98
+ },
+ {
+  "s": 41.08,
+  "e": 43.83,
+  "text": "Ama iki bin yirmi dört nisanında sinyal kesildi.",
+  "syl": 17,
+  "rate": 6.18
+ },
+ {
+  "s": 44.22,
+  "e": 45.85,
+  "text": "Artık nerede olduğu bilinmiyordu.",
+  "syl": 13,
+  "rate": 7.98
+ },
+ {
+  "s": 46.28,
+  "e": 48.57,
+  "text": "Buraya kadar işine yaradıysa bir beğen bırak.",
+  "syl": 17,
+  "rate": 7.42
+ },
+ {
+  "s": 48.96,
+  "e": 50.91,
+  "text": "Asıl şaşırtıcı kısım şimdi geliyor.",
+  "syl": 13,
+  "rate": 6.67
+ },
+ {
+  "s": 51.24,
+  "e": 55.88,
+  "text": "İki bin yirmi beş yazında, İztuzu kumsalına yuva yapmak için bir kaplumbağa geldi.",
+  "syl": 29,
+  "rate": 6.25
+ },
+ {
+  "s": 56.17,
+  "e": 59.61,
+  "text": "Kabuğundaki kırıklara baktılar ve onu tanıdılar.",
+  "syl": 19,
+  "rate": 5.52
+ },
+ {
+  "s": 59.86,
+  "e": 60.57,
+  "text": "Bu, Tuba'ydı.",
+  "syl": 4,
+  "rate": 5.63
+ },
+ {
+  "s": 60.97,
+  "e": 63.57,
+  "text": "Peki koca denizde bu kumsalı nasıl buldu?",
+  "syl": 15,
+  "rate": 5.77
+ },
+ {
+  "s": 63.91,
+  "e": 70.22,
+  "text": "Bilim insanlarına göre deniz kaplumbağaları, doğdukları kıyının manyetik alanını yavruyken hafızasına alıyor.",
+  "syl": 42,
+  "rate": 6.66
+ },
+ {
+  "s": 70.46,
+  "e": 73.28,
+  "text": "Büyüyünce de bu izi takip edip o bölgeye dönüyor.",
+  "syl": 19,
+  "rate": 6.74
+ },
+ {
+  "s": 73.66,
+  "e": 75.45,
+  "text": "Tuba'ya yeni bir cihaz takıldı.",
+  "syl": 11,
+  "rate": 6.15
+ },
+ {
+  "s": 75.77,
+  "e": 78.57,
+  "text": "On altı ayda on beş bin kilometre daha yüzdü.",
+  "syl": 16,
+  "rate": 5.71
+ },
+ {
+  "s": 78.83,
+  "e": 80.87,
+  "text": "En son Yunanistan açıklarında görüldü.",
+  "syl": 14,
+  "rate": 6.86
+ },
+ {
+  "s": 81.13,
+  "e": 84.89,
+  "text": "Yani sinyal kesilmişti, ama Tuba yolunu kaybetmemişti.",
+  "syl": 20,
+  "rate": 5.32
+ },
+ {
+  "s": 85.28,
+  "e": 87.15,
+  "text": "Sence yine İztuzu'na döner mi?",
+  "syl": 11,
+  "rate": 5.88
+ },
+ {
+  "s": 87.49,
+  "e": 88.28,
+  "text": "Yorumlara yaz.",
+  "syl": 5,
+  "rate": 6.33
+ },
+ {
+  "s": 88.58,
+  "e": 90.27,
+  "text": "Merak ettiysen, tıkla bakalım.",
+  "syl": 10,
+  "rate": 5.92
+ }
+]

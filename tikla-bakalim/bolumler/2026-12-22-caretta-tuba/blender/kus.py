@@ -1,0 +1,2 @@
+import sys; sys.path.insert(0, '.'); from lib import *
+S = reset(420, 420, 24); S.render.threads_mode = 'FIXED'; S.render.threads = 1; S.render.film_transparent = True; S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGBA'; world_flat((.8, .9, 1), .7); sunlight(3, (.4, -.3, 0), .05); T = Turtle(); T.swim(.2); camera((.12, 0, 5), (.12, .0001, 0), 60); S.camera.rotation_euler = (0, 0, 0); S.render.filepath = os.path.join(HERE, '../kurgu/kus.png'); bpy.ops.render.render(write_still=True)
