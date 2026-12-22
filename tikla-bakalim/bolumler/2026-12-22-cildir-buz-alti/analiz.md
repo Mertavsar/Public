@@ -1,0 +1,22 @@
+# Çıldır Gölü: buzun altına ağ — kaynak tablosu (2026-12-22)
+
+Not: haber siteleri bu ortamdan açılamadı; aşağıdakiler arama sonuçlarındaki alıntılardan. Haberlerin tamamı okunmadı.
+
+| # | Bilgi | Kaynak |
+|---|---|---|
+| K1 | Balıkçılar buzu kazma/balta/kürekle kırıp delik açıyor, ağı buzun altına bırakıyor | NTV, TRT Haber, DHA (birden çok yıl) |
+| K2 | "Gölün üzerinde küçük delikler açan balıkçılar, tahta sırıkla ağlarını suya bıraktı" | AA/NTV alıntısı |
+| K3 | Sırık 10 metre; delikler 15–20 metre aralıklı | Hürriyet / Habertürk alıntısı |
+| K4 | Ağlar buz altında günlerce kalıyor (2 gün – 1 hafta/10 gün; bir haberde birkaç hafta) | DHA, NTV, AA |
+| K5 | Sıcaklık eksi 15–25; buz 5–50 cm arası bildirilmiş (haberler çelişiyor) | NTV, Sabah |
+| K6 | Türler: sarı balık (sazan), tatlı su kefali, kızılkanat, alabalık | NTV, Sabah |
+| K7 | Av marta/buzlar çözülene kadar; sonra tekneyle | AA "son ağlarını çekiyor" |
+| K8 | Balıkçı gölün ortasına yürüyerek ya da atlı kızakla gidiyor | AA |
+| K9 | Rakım: Sabah 1959 m; başka kaynak 1823 m → metinde "yaklaşık iki bin metre" | Sabah |
+| K10 | Balıkçılar buz kalınlığını kontrol ediyor | haberler.com başlığı |
+| K11 | Buz sudan hafif, üstte kalır ve alttaki suyu yalıtır | genel fizik bilgisi |
+
+## Doğrulanmamış / varsayım
+- **Sırığın ağı bir delikten ötekine taşıması:** kaynaklar "delikler aralıklı" ve "tahta sırıkla ağ suya bırakılıyor" diyor; iki delik arasına nasıl gerildiğini adım adım yazan kaynak yok. Metindeki anlatım bu iki bilgiden çıkarım. 10 m sırık ile 15–20 m aralık da birebir örtüşmüyor.
+- Buz kalınlığı "yarım metre" tek haberde.
+- İp kullanımı yalnızca bir forum yazısında.

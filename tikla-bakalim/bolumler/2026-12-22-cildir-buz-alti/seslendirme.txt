@@ -1,0 +1,16 @@
+ÇILDIR GÖLÜ: BUZUN ALTINA AĞ — SESLENDİRME v1 (giriş → gelişme → sonuç; kanca + geri sarma + döngü)
+ElevenLabs: dil Turkish, model Eleven v3 (Tarık Ali). Etiketler dışında metni değiştirme.
+
+====
+[excited] Bu gölün üstü yarım metre buz. Balıkçılar ağı yine de suyun altına seriyor. [short pause] Baştan anlatayım. Videolarımızı paylaşarak ve abone olarak bize destek verebilirsiniz.
+
+[curious] Burası Çıldır Gölü. Ardahan ile Kars arasında, yaklaşık iki bin metre yüksekte. Kışın hava eksi yirmi beş dereceye iniyor ve gölün yüzeyi donuyor. [calm] Ama göl dibine kadar donmuyor. Çünkü buz sudan hafif, üstte kalıyor ve alttaki suyu soğuktan koruyor. Balıklar da bu buzun altında yaşamaya devam ediyor. [curious] Peki balıkçı, buzun altındaki balığa nasıl ulaşıyor?
+
+[warm] Balıkçılar önce buzun kalınlığını kontrol ediyor. Buz onları taşıyacak kadar kalınlaşınca, yürüyerek ya da atlı kızakla gölün ortasına gidiyorlar. Sonra kazma ve baltayla buzda bir delik açıyorlar. On beş yirmi metre ileride bir delik daha. [excited] Asıl ilginç kısım şimdi geliyor. Buraya kadar işine yaradıysa bir beğen bırak.
+
+[curious] Balıkçı, ağın ucunu on metrelik tahta bir sırığa bağlıyor. Sırığı ilk delikten suya sokuyor ve buzun altından öteki deliğe doğru itiyor. Ağ böylece buzun altında, iki deliğin arasına geriliyor. [calm] Sonra balıkçılar bekliyor. Ağ günlerce buzun altında kalıyor. Balıklar yüzerken ağa takılıyor.
+
+[amazed] Günler sonra balıkçılar geri geliyor, deliği yeniden açıyor ve ağı buzun altından çekiyor. Ağdan sazan ve tatlı su kefali çıkıyor. [warm] Bu av, buzlar çözülene kadar, yani mart ayına kadar sürüyor. Bahar gelince balıkçılar tekneye dönüyor.
+
+[excited] Yani yarım metre buz balıkçıyı durdurmuyor. İki delik, bir sırık ve sabır yetiyor. Sen buz tutmuş bir gölde yürüdün mü? Yorumlara yaz. Merak ettiysen, tıkla bakalım.
+====
