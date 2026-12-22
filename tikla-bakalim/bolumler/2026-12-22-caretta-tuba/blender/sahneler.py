@@ -2,9 +2,9 @@
 import sys, time, json; sys.path.insert(0, '.'); from lib import *
 from bpy_extras.object_utils import world_to_camera_view as w2c
 FPS = 24
-CUT = [('h1', 0, 3.55), ('h2', 3.55, 6.1), ('cta', 7.2, 11.55), ('bul', 11.55, 14.3), ('tank', 14.3, 18.3), ('cihaz', 18.3, 21.4), ('sal', 21.4, 23.2), ('nefes', 23.2, 26.6), ('uydu', 26.6, 28.8), ('soru', 28.8, 31.0),
-       ('dunya', 36.85, 40.95), ('kayip', 40.95, 46.1), ('begen', 46.1, 48.85), ('asil', 48.85, 51.15), ('yuva', 51.15, 56.0), ('kirik', 56.0, 59.75), ('yuz', 59.75, 60.9), ('koca', 60.9, 63.8), ('yavru', 63.8, 67.2), ('hafiza', 67.2, 70.35), ('iz', 70.35, 73.55),
-       ('yeni', 73.55, 75.65), ('final', 81.05, 85.2), ('sahil', 85.2, 88.45), ('logo', 88.45, 90.4)]
+CUT = [('h1', 0.0, 3.175), ('h2', 3.175, 4.85), ('cta', 5.95, 9.88333), ('bul', 9.88333, 12.46667), ('tank', 12.46667, 16.13333), ('cihaz', 16.13333, 18.98333), ('sal', 18.98333, 20.53333), ('nefes', 20.53333, 23.64167), ('uydu', 23.64167, 25.55), ('soru', 25.55, 27.15), ('dunya', 32.6, 36.3), ('kayip', 36.3, 41.0), ('begen', 41.0, 43.4), ('asil', 43.4, 45.55), ('yuva', 45.55, 49.85), ('kirik', 49.85, 52.7), ('yuz', 52.7, 54.2), ('koca', 54.2, 56.57), ('yavru', 56.57, 59.75), ('hafiza', 59.75, 62.55), ('iz', 62.55, 65.28), ('yeni', 65.28, 67.02), ('final', 72.0, 75.35), ('sahil', 75.35, 78.15), ('logo', 78.15, 80.14)]
+UD = {'h1': 3.55, 'h2': 2.55, 'cta': 4.35, 'bul': 2.75, 'tank': 4.0, 'cihaz': 3.1, 'sal': 1.8, 'nefes': 3.4, 'uydu': 2.2}  # eski kareleri kullanılan sahnelerin kamera süresi
+
 lerp = lambda a, b, u: a + (b - a) * u
 def sm(x): x = max(0., min(1., x)); return x * x * (3 - 2 * x)
 def fbm2(X, Y, sc, oc=5, seed=0.):
@@ -269,7 +269,7 @@ if __name__ == '__main__':
         for n in (F if mode == 'tam' else [F[int(len(F) * float(mode))] if mode != 'orta' else F[len(F) // 2]]):
             fp = os.path.join(HERE, 'out', f'g_{n:05d}.jpg' if mode == 'tam' else f'k_{nm}.jpg'); t = n / FPS - a
             if mode == 'tam' and p > 0 and (n % st or (n // st) % P != p or os.path.exists(fp)): continue
-            fr(t, t / (b - a))
+            fr(t, t / UD.get(nm, b - a))
             if mode == 'tam' and (n % st or (n // st) % P != p or os.path.exists(fp)): continue
             t0 = time.time(); S.render.filepath = fp + '.tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(fp + '.tmp.jpg', fp)
             if mode != 'tam': print('KARE', nm, n, round(time.time() - t0, 1), 'kurulum', round(tb, 1), flush=True)

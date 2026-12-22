@@ -15,4 +15,4 @@ Bilgiler WebSearch özetlerinden; sayfalar bu ortamda açılamadı.
 
 **Söylenmeyenler:** Tuba'nın İztuzu'nda doğduğu (tek haber başlığı, doğrulanmadı), yaranın sebebi, kimin/neyin yaraladığı.
 **Görselde temsili:** rota çizgileri, kabuk kırığının yeri ve biçimi, tedavi havuzu, uydunun şekli, manyetik alan çizgileri, yavruların boyu/sayısı.
-**Ses:** vidIQ, "Doga" (28 kredi, kullanıcı onayladı).
+**Ses:** Tarık Ali (ElevenLabs, kullanıcı) `ses/vo_tarik.mp3`, 80,1 sn. İlk sürüm "Doga" `ses/vo.mp3` kullanılmadı; sahne süreleri Tarık sesine göre.
