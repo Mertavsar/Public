@@ -268,9 +268,9 @@ if __name__ == '__main__':
         p, P = int(os.environ.get('P', 0)), int(os.environ.get('NP', 1)); st = int(os.environ.get('STEP', 1))
         for n in (F if mode == 'tam' else [F[int(len(F) * float(mode))] if mode != 'orta' else F[len(F) // 2]]):
             fp = os.path.join(HERE, 'out', f'g_{n:05d}.jpg' if mode == 'tam' else f'k_{nm}.jpg'); t = n / FPS - a
-            if mode == 'tam' and p > 0 and (n % st or (n // st) % P != p or os.path.exists(fp)): continue
+            if mode == 'tam' and p > 0 and (n % st or (n // 2) % P != p or os.path.exists(fp)): continue
             fr(t, t / UD.get(nm, b - a))
-            if mode == 'tam' and (n % st or (n // st) % P != p or os.path.exists(fp)): continue
+            if mode == 'tam' and (n % st or (n // 2) % P != p or os.path.exists(fp)): continue
             t0 = time.time(); S.render.filepath = fp + '.tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(fp + '.tmp.jpg', fp)
             if mode != 'tam': print('KARE', nm, n, round(time.time() - t0, 1), 'kurulum', round(tb, 1), flush=True)
         if mode == 'tam' and p == 0: json.dump(P2, open(os.path.join(HERE, 'out', f'p_{nm}.json'), 'w'))
