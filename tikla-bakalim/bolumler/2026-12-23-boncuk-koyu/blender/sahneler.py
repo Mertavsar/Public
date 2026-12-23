@@ -278,7 +278,7 @@ def s_yavru():
     E = underwater(-1.2, 3.2, rays=10, k=.045, grass=False, fish=8); z = float(E['Z'](np.array([0.]), np.array([0.]))[0]); cubuk(.5, (0, 0, z + .10)); y = sh(.64, .2, name='yv', pup=True)
     m = simple_mat('ayak', (.05, .05, .055), .5)
     for x in (-.2, .2): bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=.009, depth=.2, location=(x, 0, z + .02)); bpy.context.object.data.materials.append(m)
-    def fr(t, u): go(y, t, lambda q: (lerp(-.55, .22, sm(u * .9)) + .3 * (q - t), 0, z + .30 + .01 * math.sin(2 * q)), f=1.15); c = (.12 * (u - .5), -1.42 + .1 * u, z + .34); camera(c, (0, 0, z + .24), 27); uw_tick(E, t, c, (.6, 2.8, .7), 3.)
+    def fr(t, u): go(y, t, lambda q: (lerp(-.40, .20, sm(u * .9)) + .3 * (q - t), 0, z + .30 + .01 * math.sin(2 * q)), f=1.15); c = (.12 * (u - .5), -1.42 + .1 * u, z + .34); camera(c, (0, 0, z + .24), 27); uw_tick(E, t, c, (.6, 2.8, .7), 3.)
     return fr
 def s_ayril():
     """köpekbalıkları koydan maviye doğru uzaklaşır"""
@@ -288,7 +288,7 @@ def s_ayril():
 def s_nerede():
     """yamaçtan aşağı, karanlığa inen dişi"""
     deep((.0006, .004, .014), (.003, .045, .095), (.03, .26, .40)); E = underwater(None, 4., rays=5, k=.085, bright=.75); k = sh(2.25, .3); m, g = new_mat('yamac'); p = g.add('ShaderNodeNewGeometry').outputs['Position']; c = g.ramp(g.noise(p, .9, 6, .65), [(.3, (.035, .045, .035)), (.52, (.13, .12, .08)), (.72, (.28, .22, .15))]); finish(g, pbr(g, c, .95, g.bump(g.noise(p, 4., 6), .8, .12), .1)); X, Y = np.meshgrid(np.linspace(-7, 9, 260), np.linspace(-5, 12, 260), indexing='ij'); Z = -2.0 - .62 * np.clip(X + 1.6, 0, None) ** 1.12 + .75 * fbm2(X + 40, Y + 40, .42, 6, 7.); mesh('yamac', np.stack([X, Y, Z], -1).reshape(-1, 3), grid_faces(260, 260), m)
-    def fr(t, u): go(k, t, line((.25, .9, -.35), (.70, .16, -.40)), f=.6); c = (-.6, -2.5, .75 - .05 * t); camera(c, (.30 + .22 * t, 1.2, -.45 - .24 * t), 27); uw_tick(E, t, c)
+    def fr(t, u): go(k, t, line((.25, .9, -.35), (.55, .13, -.32)), f=.6); c = (-.6, -2.5, .75 - .05 * t); camera(c, (.30 + .22 * t, 1.2, -.45 - .24 * t), 27); uw_tick(E, t, c)
     return fr
 def s_baska():
     """uçsuz mavide küçülen tek köpekbalığı"""
@@ -297,7 +297,7 @@ def s_baska():
     return fr
 def s_izle():
     """kamera gündüzden geceye izler; ışık kısılır, köpekbalıkları geçer"""
-    E = underwater(-1.3, 3.4, rays=10, k=.055, center=(3, 1)); z = float(E['Z'](np.array([.0]), np.array([-1.2]))[0]); kamera3((.0, -1.2, z - .03), (-.5, -4, 0), 1.45); G = group(3, 2.1); sun = bpy.data.objects['sun'].data; wt = bpy.context.scene.world.node_tree; bg = wt.nodes['Background'].inputs[1]; wt.links.remove(bg.links[0]); sp = spot((1.6, -3.4, 1.8), (0, -1, -.5), 0, .8, (.6, .85, 1.)); P = [line((-1.0, .5, .55), (.9, 0, 0)), line((1.5, 1.4, 1.2), (-.85, 0, 0)), line((-2.4, .3, .35), (1.15, 0, 0))]; fogm = [n for m in bpy.data.materials if m.node_tree for n in m.node_tree.nodes if n.type == 'EMISSION' and not n.inputs[1].is_linked]; base = [n.inputs[1].default_value for n in fogm]; e0 = sun.energy
+    E = underwater(-1.3, 3.4, rays=10, k=.055, center=(3, 1)); z = float(E['Z'](np.array([.0]), np.array([-1.2]))[0]); kamera3((.0, -1.2, z - .03), (-.5, -4, 0), 1.45); G = group(3, 2.1); sun = bpy.data.objects['sun'].data; wt = bpy.context.scene.world.node_tree; bg = wt.nodes['Background'].inputs[1]; wt.links.remove(bg.links[0]); sp = spot((1.6, -3.4, 1.8), (0, -1, -.5), 0, .8, (.6, .85, 1.)); P = [line((-.25, .5, .55), (.75, 0, 0)), line((1.5, 1.4, 1.2), (-.85, 0, 0)), line((-2.4, .3, .35), (1.15, 0, 0))]; fogm = [n for m in bpy.data.materials if m.node_tree for n in m.node_tree.nodes if n.type == 'EMISSION' and not n.inputs[1].is_linked]; base = [n.inputs[1].default_value for n in fogm]; e0 = sun.energy
     ca = [n for m in bpy.data.materials if m.node_tree for n in m.node_tree.nodes if n.type == 'MATH' and n.operation == 'MULTIPLY' and abs(n.inputs[1].default_value - FOG['caus'] * 7.) < 1e-5 and not n.inputs[1].is_linked]
     def fr(t, u):
         d = lerp(1., .10, sm((u - .28) / .42)); sun.energy = e0 * d; bg.default_value = d; sp.data.energy = 330 * (1 - d); [setattr(n.inputs[1], 'default_value', b * d) for n, b in zip(fogm, base)]; [setattr(n.inputs[1], 'default_value', FOG['caus'] * 7. * d) for n in ca]; [go(k, t, p) for k, p in zip(G, P)]; c = (.5 - .12 * t, -3.6 + .10 * t, -.25); camera(c, (.05, -.4, -.02), 28); uw_tick(E, t, c)
@@ -305,7 +305,7 @@ def s_izle():
 def s_final():
     """yüz yüze: köpekbalığı yavaşça yaklaşır ve döner"""
     E = underwater(None, 3.4, rays=12, k=.06); k = sh(2.25, .3); G = group(3, 2., seed=9)
-    def fr(t, u): go(k, t, lambda q: (lerp(-1.4, 1.0, u ** .9) + .8 * (q - t), .20 * math.sin(.7 * q) - .1 + .5 * u ** 3, .10), amp=.8); [go(g_, t, line((-2.6 - 1. * i, -.9 + 1.1 * i, 1.0 + .5 * i), (.6, .04, 0))) for i, g_ in enumerate(G)]; c = (3.1, -.85, -.12); camera(c, (.2, 0, .24), 31); uw_tick(E, t, c)
+    def fr(t, u): go(k, t, lambda q: (lerp(-1.3, .75, u ** .9) + .8 * (q - t), .20 * math.sin(.7 * q) - .1 + .5 * u ** 3, .10), amp=.8); [go(g_, t, line((-2.6 - 1. * i, -.9 + 1.1 * i, 1.0 + .5 * i), (.6, .04, 0))) for i, g_ in enumerate(G)]; c = (3.1, -.85, -.12); camera(c, (.2, 0, .24), 31); uw_tick(E, t, c)
     return fr
 def s_logo():
     """akşamüstü koy, kamera uzaklaşır"""

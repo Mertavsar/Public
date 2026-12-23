@@ -1,0 +1,7 @@
+# ses/captions -> blender/cut.json (render edilen sahneler) + kurgu/cut.json (tüm akış)
+import json
+S = [x['s'] for x in json.load(open('ses/captions.sentences.json'))]; W = json.load(open('ses/captions.json')); w = lambda k: next(x['e'] for x in W if x['w'].startswith(k) and x['w'].endswith(','))
+f = lambda t: round(round(t * 24) / 24, 5); E = round((float(__import__('subprocess').check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0','ses/vo.wav']))+.45)*24)/24; k = lambda i: S[i] - .13
+A = [('h1', 0), ('h2', k(1)), ('rewind', 5.0), ('cta', 6.0833), ('harita', k(4)), ('koy2', 13.0), ('gelis', k(5)), ('boy', k(6)), ('yuzgec', k(7)), ('gece', k(8)), ('soru', k(9)), ('kamera', k(10)), ('kis', k(11)), ('isin', k(12)), ('kalabalik', k(13)), ('disi', k(14)), ('foto', k(15)), ('kimlik', k(16)), ('donus', w('dişiler') + .12), ('ureme', k(17)), ('dogur', k(19)), ('hamile', k(20)), ('yavru', k(21)), ('ayril', k(22)), ('nerede', k(23)), ('baska', w('derinlerinde') + .08), ('izle', k(25)), ('final', k(26)), ('logo', k(28))]
+A = [(n, f(t)) for n, t in A]; T = [t for _, t in A] + [E]; C = [[n, t, T[i + 1]] for i, (n, t) in enumerate(A)]
+json.dump(C, open('kurgu/cut.json', 'w')); B = [c for c in C if c[0] not in ('rewind', 'harita')]; json.dump(B, open('blender/cut.json', 'w')); print(*[f'{n} {round(b-a,2)}' for n, a, b in C], '| kare', round(sum(b - a for _, a, b in B) * 24))

@@ -7,7 +7,7 @@ def fin(LE, TE, th, n=44, m=26):
     """LE/TE: kökten uca (s, h) eğrileri; dönen: s, h (açıklık), y (kalınlık)"""
     a, b = _curve(LE, n), _curve(TE, n); v = np.linspace(0, 1, n); ang = np.linspace(0, 2 * np.pi, m, endpoint=False); u = (1 - np.cos(ang)) / 2
     prof = 2.6 * np.sqrt(np.clip(u, 0, 1)) * (1 - u) * np.sign(np.sin(ang) + 1e-9) * .5; c = a[:, None] + (b - a)[:, None] * u[None, :, None]
-    y = th * (1 - v ** 1.5 * .93)[:, None] * prof[None]; return c[..., 0].ravel(), c[..., 1].ravel(), y.ravel(), grid_faces(n, m, True), np.repeat(v, m), np.tile(u, n)
+    y = th * (1 - v ** 1.5 * .93)[:, None] * prof[None] + .0022 * np.sign(prof)[None] * (4 * u * (1 - u)) ** .5; return c[..., 0].ravel(), c[..., 1].ravel(), y.ravel(), grid_faces(n, m, True), np.repeat(v, m), np.tile(u, n)
 SEC = np.array([  # s, merkez z, yarı genişlik, üst, alt
  (.000, .000, .0004, .0003, .0003), (.0015, .000, .0105, .0052, .0046), (.006, .000, .0205, .0098, .0086), (.020, .001, .036, .017, .014), (.045, .003, .049, .027, .020), (.080, .005, .059, .038, .028), (.120, .006, .066, .048, .038), (.170, .006, .072, .058, .050), (.230, .006, .076, .068, .062), (.300, .006, .077, .074, .070), (.380, .005, .073, .073, .070), (.460, .004, .063, .064, .061), (.540, .004, .049, .051, .046), (.620, .005, .035, .038, .032), (.690, .007, .024, .027, .022), (.745, .009, .018, .020, .017), (.790, .014, .013, .017, .015), (.840, .046, .009, .014, .014), (.900, .096, .006, .010, .010), (.945, .138, .003, .006, .006), (.970, .164, .001, .002, .002)])
 def body(n=300, m=112):
@@ -53,7 +53,7 @@ class Shark:
         V_([(.748, -.006), (.778, .030), (.812, .072), (.836, .100), (.842, .104)], [(.850, -.03), (.838, .004), (.836, .040), (.844, .085), (.8435, .1035)], .009, .006, -1, .5)
         for sd in (-1, 1):   # göğüs ve karın yüzgeçleri
             a, h, y, f, v, u = fin([(.222, -.03), (.246, .030), (.290, .098), (.338, .160), (.366, .186), (.376, .190)], [(.305, -.03), (.318, .012), (.318, .060), (.340, .120), (.372, .170), (.3775, .1895)], .017, nn, mm); dr = .34 + .16 * v
-            s._add(name + '_p', a, sd * (.050 + h * np.cos(dr)) - y * np.sin(dr) * sd, -.030 - h * np.sin(dr) + y * np.cos(dr), f if sd < 0 else f[:, ::-1], np.where(y > 0, .02, .95), np.zeros(len(a)), smooth(v, .7, 1) * .8, pec=sd * v)
+            s._add(name + '_p', a, sd * (.050 + h * np.cos(dr)) - y * np.sin(dr) * sd, -.030 - h * np.sin(dr) + y * np.cos(dr), f if sd < 0 else f[:, ::-1], np.where(y > 0, .38, .60), np.zeros(len(a)), smooth(v, .7, 1) * .5, pec=sd * v)
             a, h, y, f, v, u = fin([(.500, -.02), (.518, .016), (.540, .044), (.550, .050)], [(.552, -.02), (.572, .006), (.560, .026), (.5515, .0495)], .009, nn // 2, mm); s._add(name + '_k', a, sd * (.026 + h * .8), -.036 - h * .55 + y, f if sd < 0 else f[:, ::-1], np.where(y > 0, .1, .95), np.zeros(len(a)), np.zeros(len(a)))
         # göz
         em, g = new_mat('kbgoz'); o = g.add('ShaderNodeTexCoord').outputs['Object']; sp = g.add('ShaderNodeSeparateXYZ', i_0=o); r = g.math('SQRT', g.math('ADD', g.math('POWER', g.math('MULTIPLY', sp.outputs[0], 1.9), 2.), g.math('POWER', sp.outputs[2], 2.))); c = g.ramp(g.math('MULTIPLY', r, 100.), [(.50, (.004, .004, .005)), (.62, (.22, .20, .13)), (.86, (.10, .09, .06)), (.98, (.01, .01, .01))])
