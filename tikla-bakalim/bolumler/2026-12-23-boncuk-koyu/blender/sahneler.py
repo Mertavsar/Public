@@ -271,7 +271,7 @@ def s_hamile():
     def fr(t, u):
         gv.outputs[0].default_value = .93 * sm((u - .05) / .35); go(k, t, sw, amp=.45, f=.4)
         for y, p, a, d in P: y.pose(t + y.ph, .5, .5, .6 if d else -.6); y.at(p, a + d)
-        p = np.array(sw(t)); c = p + [lerp(.5, .18, sm(u)), lerp(-3.2, -2.55, sm(u)), lerp(.15, .10, u)]; camera(tuple(c), tuple(p + [lerp(-.1, .02, sm(u)), 0, 0]), 29); uw_tick(E, t, tuple(c))
+        p = np.array(sw(t)); c = p + [lerp(.5, .18, sm(u)), lerp(-3.95, -3.7, sm(u)), lerp(.15, .10, u)]; camera(tuple(c), tuple(p + [-.06, 0, 0]), 29); uw_tick(E, t, tuple(c))
     return fr
 def s_yavru():
     """yarım metrelik tek bant ile yavru"""
