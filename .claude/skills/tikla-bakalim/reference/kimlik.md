@@ -88,6 +88,8 @@ Her metinde **üç** etkileşim anı var. Reklam gibi değil, anlatının parça
 bir önceki cümleye bağlanır, izleyiciye bir sebep verir. Her biri kendi
 sahnesinde (`baslik` veya `soru` tipi, büyük ikon: 🔔 / ❤️ / 💬).
 
+> **Shorts/3D videolarda bu tablo değil, `dersler.md` "8 adımlık yapı" geçerli:** tüm çağrılar sonda.
+
 | Yer | Amaç | Örnek kalıplar (her videoda değiştir, aynısını tekrarlama) |
 |---|---|---|
 | **Hook'tan hemen sonra** (ilk ~20 sn) | Abone | "Bu tür konuları basitçe anlatıyoruz; kaçırmamak için abone ol." · "Gündemi her gün sade dille anlatıyoruz, abone olmayı unutma." |

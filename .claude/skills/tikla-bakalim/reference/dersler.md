@@ -100,3 +100,10 @@ Düz satır satır liste verme — kullanıcı "elevenlabs tarzında yaz" diye k
 - **Ekranda etiket kutusu yok (2026-12-22, kullanıcı):** "üstteki yazıları sevmedim, profesyonel durmuyor". Renkli hap/etiket ("YAZ 2025", "İZTUZU KUMSALI", "NEFES ALIYOR" gibi) koyma; altyazı zaten söylüyor. Yalnız hook'taki büyük sayı, abone/beğen/yorum kartları ve logo kalır. Haritada yer adı kutusuz, sade beyaz yazı.
 
 - **Süslü merak kalıbı yok (2026-12-23, kullanıcı):** "asıl sır", "işte sır burada", "asıl şaşırtıcı kısım şimdi geliyor", "bir soru hâlâ cevapsız" gibi cümleleri metne koyma. Merakı bilginin kendisi ve sade sorular ("Peki neden hep bu koy?") taşısın.
+- **8 adımlık yapı (2026-12-23, kullanıcı örnek video attı: "videolarımızı ona göre ayarlayalım"):** her metin şu sırayla yazılır.
+  1. **Kanca (0–3 sn):** parmağı durduran tek bilgi + en güçlü görüntü.
+  2. **Giriş (3–10 sn):** kancayı büyütür, videonun neyi cevaplayacağını söyler. İlk 10 sn'de abone/paylaş/beğen YOK.
+  3. **Bilgi 1** → 4. **Merak** → 5. **Bilgi 2** → 6. **Merak** → 7. **Bilgi 3** (en güçlü cevap burada, sonda).
+  8. **Çağrı:** paylaş + abone + yorum sorusu, hepsi sonda, tek yerde. Sonra "Merak ettiysen, tıkla bakalım."
+  Merak cümlesi = bir sonraki bilgiyi soran sade, konuya özel soru ("Peki neden hep bu koy?"). Örnek videodaki "Ama asıl şaşırtıcı kısım bu değil" kalıbı KULLANILMAZ (yukarıdaki yasak geçerli).
+  Bu kural, "paylaş+abone kancadan hemen sonra" ve "beğeni ortada" diyen eski notların yerine geçer. Örneğin görsel tarzı (beyaz zemin, etiketler, ilerleme çubuğu) alınmaz; 3D tarzımız aynı kalır. Giriş–gelişme–sonuç bağlantısı da aynen geçerli.

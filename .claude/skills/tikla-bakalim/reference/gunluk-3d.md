@@ -30,7 +30,7 @@ Kullanıcının istediği akış (2026-12-20): **her sabah konu başlıkları ge
    doğrulanamayan şekil "varsayım" diye not edilir ve teslimde söylenir.
 2. **Metin:** ElevenLabs v3 etiketli paragraflar, sayılar yazıyla, `seslendirme.txt`.
    Kanca düzeni: iki kısa cümle → "Baştan anlatayım." (geri sarma) → merak soruları →
-   cevap sonda → döngü. Paylaş+abone kancadan sonra, beğeni ortada, yorum sonda.
+   cevap sonda → döngü. Paylaş+abone+yorum sonda, tek yerde (dersler.md "8 adımlık yapı").
    Kapanış: "Merak ettiysen, tıkla bakalım." Yasak kalıplar: kimlik.md.
    Metni kullanıcıya göster; sesi beklerken sahnelere başla,
    ama balıkçıyı/yöntemi kötüleyen tek cümle varsa dur ve sor.
