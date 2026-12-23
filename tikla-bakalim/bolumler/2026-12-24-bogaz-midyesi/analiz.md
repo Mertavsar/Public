@@ -1,0 +1,14 @@
+# Boğaz midyesi: kaynak tablosu (2026-12-24)
+Bilgiler WebSearch özetlerinden; sayfaların tamamı açılmadı.
+
+| # | Bilgi | Kaynak |
+|---|---|---|
+| K1 | Boğaz'da ölçülen en yüksek akıntı 231 cm/s (≈8,3 km/sa), en hızlı üst tabaka güney uçta → "yer yer" | ADCP çalışması (os.copernicus.org/preprints/os-2018-7 veya DTIC ADA537108/ADA555858; hangisi olduğu üretimden önce netleşecek) |
+| K2 | Akdeniz midyesi Boğaz'da sert zeminde yaşıyor | Beykoz Koyu tezi, acikbilim.yok.gov.tr/handle/20.500.12812/387809 |
+| K3 | İpleri ayak tek tek yapıyor, ip başına ~3–10 dk; uçta yapışkan taban | PMC3207216 (Mytilus) |
+| K4 | Açık/dalgalı yerde tutunma daha güçlü, fark ip kalınlığından (M. galloprovincialis) | Babarro & Carrington 2013, S0022098113000968 |
+| K5 | Midyeden ilhamlı kanama durdurucu (InnoSEAL Plus), Kore'de klinik çalışma, 93 hasta | synapse.koreamed.org/articles/1149361; ahbps.21-077 |
+| K6 | Midye ip sapını bırakıp serbest kalıyor ve yer değiştirebiliyor | hareket çalışması RG 226234179; ip bırakma çalışması |
+
+**Söylenmeyenler:** "akıntı hızlandıkça daha çok ip örer" (deneyler tersini buldu), "akıntı midyeyi asla sökemez", Boğaz midyesinin yenirliği/kirlilik (midyecilere laf gelmesin), ürünün onay durumu.
+**Temsili:** kayanın yeri, ip sayısı, yürüyüşün hızı (hızlandırılmış gösterilecek).
