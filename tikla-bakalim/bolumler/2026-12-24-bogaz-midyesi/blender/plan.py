@@ -1,0 +1,9 @@
+# ses gelmeden önce hece sayısından tahmini kesim; ses gelince zaman.py yerine geçer
+import json, re
+P = [('h1', "Boğaz'ın akıntısı bu midyeyi alıp götürmek istiyor.", .3), ('h2', "Ama o bırakmıyor.", .4), ('rewind', "Baştan anlatayım.", .1), ('eliyok', "Eli yok, tırnağı yok.", .2), ('nasil', "Peki bu kayaya nasıl tutunuyor?", .5),
+('yavru', "Bu midye hayata gözle zor görülen bir yavru olarak başladı.", .3), ('yersiz', "Tutunacak yeri yoktu.", .2), ('surukle', "Akıntı nereye giderse, o da oraya sürükleniyordu.", .3), ('ilkip', "Sonra bir yere değdi ve ilk ipini attı.", .3), ('bogaz', "O günden beri de Boğaz'da yaşıyor.", .2), ('kolay', "Ama burası kolay bir yer değil.", .2), ('hiz', "Akıntı yer yer saatte sekiz kilometreyi buluyor.", .3), ('tekip', "Tek bir ip buna yeter mi?", .5),
+('ayak', "Yetmez. Midye kabuğunu aralıyor, ince ayağını kayaya uzatıyor ve bir ip daha bırakıyor.", .4), ('dakika', "Her ip üç ile on dakika sürüyor.", .2), ('cogal', "Sonra bir tane daha, bir tane daha.", .2), ('taban', "Her ipin ucunda da suyun altında bile tutan minik bir yapışkan var.", .3), ('ameliyat', "Bilim insanları bundan ilham alıp ameliyatta kanamayı durduran bir malzeme geliştirdi.", .5),
+('hepkaya', "Peki midye artık hep bu kayada mı kalacak?", .3), ('birak', "Hayır. İsterse iplerini bırakıyor,", .1), ('ilerle', "ayağıyla yavaş yavaş ilerliyor", .1), ('yeniden', "ve yeni yerinde yeniden ip örüyor.", .3), ('eskiden', "Bir zamanlar onu akıntı götürüyordu.", .2), ('seciyor', "Şimdi yerini kendisi seçiyor.", .5), ('soru', "Sen midyenin yer değiştirebildiğini biliyor muydun? Yorumlara yaz.", .3), ('cta', "Videolarımızı paylaşarak ve abone olarak bize destek verebilirsiniz.", .3), ('logo', "Merak ettiysen, tıkla bakalım.", 1.)]
+t = 0; C = []
+for n, s, b in P: d = len(re.findall('[aeıioöuüAEIİOÖUÜ]', s)) / 6.3 + b; C.append([n, t, t + d]); t += d
+json.dump([c for c in C if c[0] != 'rewind'], open('cut.json', 'w')); print(len(C), round(t, 1), 'sn')
