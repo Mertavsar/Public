@@ -8,7 +8,7 @@ Bilgiler WebSearch özetlerinden; sayfalar bu ortamda açılamadı.
 | K3 | 2001–2006 fotoğrafla kimliklendirme: dişilerde yıldan yıla güçlü yere bağlılık (ön sonuç) → metinde "bulgulara göre" | ISRA formunun kaynakları |
 | K4 | Temmuz–ağustosta dişiler doğurmak için koyun derinine ya da bilinmeyen alana gidiyor olabilir (hipotez) → "olabilir / belki" | Filiz 2018, FishTaxa (2020) 18 içinde aktarım |
 | K5 | Canlı doğurur; gebelik 8–12 ay (çoğu kaynak 9–12); yavru 56–75 cm (bazı kaynak 40) | Florida Museum; Animal Diversity Web |
-| K6 | İnsana saldırıyla nadiren ilişkilendirilmiş; balık, vatoz, kalamar yer | Florida Museum |
+| K6 | En ayırt edici özelliği büyük ve yüksek ilk sırt yüzgeci; balık, vatoz, kalamar ve dip canlıları yer; gün boyu beslenir, gece daha hareketli | Florida Museum; FWC |
 | K7 | 2 su altı + 1 su üstü kamera 7/24; koy turizme kapalı | DHA 2915673, 2572502 |
 | K8 | 2023 Önemli Köpekbalığı Alanı | DHA 2300668 |
 
