@@ -12,4 +12,4 @@ Bilgiler WebSearch özetlerinden; sayfalar bu ortamda açılamadı.
 | K7 | 2 su altı + 1 su üstü kamera 7/24; koy turizme kapalı | DHA 2915673, 2572502 |
 | K8 | 2023 Önemli Köpekbalığı Alanı | DHA 2300668 |
 
-**Söylenmeyenler:** "Akdeniz'de tek / dünyada ikinci" (yanlış: Tunus Gabes Körfezi de yavrulama alanı), "her yıl mayısta gelirler" (yıl boyu varlar), kesin boy rekorları, av tartışması.
+**Söylenmeyenler:** insana saldırı konusu (kullanıcı: "hiç girme"; ne saldırır ne saldırmaz, kapakta ve açıklamada da yok), "Akdeniz'de tek / dünyada ikinci" (yanlış: Tunus Gabes Körfezi de yavrulama alanı), "her yıl mayısta gelirler" (yıl boyu varlar), kesin boy rekorları, av tartışması.
