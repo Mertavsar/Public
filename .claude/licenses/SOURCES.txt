@@ -1,0 +1,5 @@
+claude-animation-skills e225238a715e5533c0c8f1579eb159a2b849760a https://github.com/artemnovitckii/claude-animation-skills
+instagram-agent-skill d03c56bb598be770c60b201f94237e5d1a4268a6 https://github.com/Jakeschincariol/instagram-agent-skill
+personal-brand-ops ad6a5cd59234c8b7036f1dbc0c9ea5013c8cd6e3 https://github.com/YonasValentin/personal-brand-ops
+turkish-anti-ai-skill 2abf2ffbba4392109dac78d510265859febd2c4e https://github.com/yucezerey/turkish-anti-ai-skill
+last30days-skill d95277f2d684b4004383158cd71772e82dfd5cdb https://github.com/mvanhorn/last30days-skill
