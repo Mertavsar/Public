@@ -13,3 +13,5 @@ Bilgiler WebSearch özetlerinden; sayfaların tamamı açılmadı.
 
 **Söylenmeyenler:** "akıntı hızlandıkça daha çok ip örer" (deneyler tersini buldu), "akıntı midyeyi asla sökemez", Boğaz midyesinin yenirliği/kirlilik (midyecilere laf gelmesin), ürünün onay durumu.
 **Temsili:** kayanın yeri, ip sayısı, yürüyüşün hızı (hızlandırılmış gösterilecek).
+
+**Yeniden kontrol (2026-12-24):** ip süresi için diğer kaynaklar 3–5 dk (ncomms9737) ve 30 sn–8 dk (PMC5312731) diyor; '10 dk' üst sınırı ikinci kaynakta doğrulanmadı. Kullanıcı videoyu bu haliyle onayladı. Kaynak sayfaları bu ortamda açılmıyor, kontrol arama özetleriyle.
