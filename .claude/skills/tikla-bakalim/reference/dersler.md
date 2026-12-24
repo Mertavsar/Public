@@ -110,3 +110,6 @@ Düz satır satır liste verme — kullanıcı "elevenlabs tarzında yaz" diye k
   **Aynı örnekten ölçülenler (44 sn, 7 bölüm):** ilk geçiş 2,8 sn'de; bölümler 3–10 sn; her bölümün TEK ana görseli var ve söylenen kelimeyle aynı anda değişiyor (kelime "on saniye" derken sayaç 10'a varıyor). Kanca, videonun ne vereceğini baştan söylüyor ("8 adım"). Çağrı, izleyicinin yapacağı hareketi ekranda gösteriyor ve onunla bitiyor.
   **Bize uygulaması:** (a) kanca en geç 3 sn'de biter; (b) giriş, videonun ana sorusunu ilk 10 sn'de açıkça sorar; (c) her cümlede bir hareket, söylenen kelimeye denk gelir; (d) son bilgiyle çağrı arasında boşluk bırakılmaz. Teslimden önce bu dördü tek tek kontrol edilir.
   **Eski düzendeki videoyu çevirmek:** `bolumler/2026-12-23-boncuk-koyu/kurgu/yeni_duzen.py` sesi, altyazıyı ve kareleri birlikte taşır; yeni render gerekmez.
+
+## Sesi bekleme (kullanıcı kuralı)
+- Kullanıcı: "bundan sonra sen videoyu bitir". Metin onaylanınca sahneleri çiz, tam render al, kurguyu yap ve videoyu teslim et; ses gelmesini bekleme. Zamanlama heceden tahmin edilir; ses gelince sahneler sese göre yeniden zamanlanır.
