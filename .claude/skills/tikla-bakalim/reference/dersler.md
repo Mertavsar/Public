@@ -113,3 +113,9 @@ Düz satır satır liste verme — kullanıcı "elevenlabs tarzında yaz" diye k
 
 ## Sesi bekleme (kullanıcı kuralı)
 - Kullanıcı: "bundan sonra sen videoyu bitir". Metin onaylanınca sahneleri çiz, tam render al, kurguyu yap ve videoyu teslim et; ses gelmesini bekleme. Zamanlama heceden tahmin edilir; ses gelince sahneler sese göre yeniden zamanlanır.
+
+## Bilgi kuralı (kullanıcı, kesin)
+- Kullanıcı: "her video kaliteli olacak, bilgiler gerçek kaynaklara dayanacak, sakın bilgi üretme".
+- Metni göstermeden ÖNCE her bilgi en az iki bağımsız kaynakta kontrol edilir; çürüten kaynak da aranır. Doğrulanmayan bilgi metne girmez.
+- Sayı aralıklarında kaynaklar ayrışıyorsa ortak olan söylenir ya da "birkaç dakika" gibi yazılır (Boğaz midyesinde "üç ile on dakika" tek kaynağa dayanıyordu, diğerleri 3–5 dk dedi).
+- Kaynak sayfası açılamayıp yalnız arama özeti görüldüyse, metinle birlikte bu açıkça söylenir; video bittikten sonra değil.
