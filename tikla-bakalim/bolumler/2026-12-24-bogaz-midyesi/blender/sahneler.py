@@ -1,6 +1,6 @@
 # kullanım: sahneler.py <sahne,sahne|hepsi> [orta | 0..1 | tam] [genişlik] ; tam: out/g_%05d.jpg (24 fps, küresel kare no)
 from midye import *
-FPS = 24; CUT = json.load(open('cut.json'))
+FPS = 24; CUT = json.load(open(os.environ.get('CUTF', 'cut.json')))
 class Set: pass
 def halka(c, n, r0=.34, r1=.46, seed=3, bas=2.3):
     r = np.random.default_rng(seed); return [(c[0] - .06 + r.uniform(r0, r1) * math.cos(math.pi + a) * 1.05, c[1] + r.uniform(r0, r1) * math.sin(math.pi + a)) for a in np.linspace(-bas, bas, n)]
