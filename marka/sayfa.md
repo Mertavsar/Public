@@ -3,7 +3,7 @@
 26 Aralık 2026. Kanal yapay zekanın tamamını anlatır; yalnızca video değil. Reklam ajansı içeriği yok.
 
 ## Profil
-- Ad: DijitalPazarlAI | Yapay Zeka Araçları ve Eğitimi
+- Ad: DijitalPazarlAI | Yapay Zeka Kullanımı ve İpuçları
 - Kullanıcı adı: dijitalpazarlai (boş mu, bakılmadı)
 - Kategori: Dijital İçerik Üreticisi
 - Bio:
