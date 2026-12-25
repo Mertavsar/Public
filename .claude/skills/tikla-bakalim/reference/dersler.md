@@ -124,3 +124,6 @@ Düz satır satır liste verme — kullanıcı "elevenlabs tarzında yaz" diye k
 - Kullanıcı: "etkili geçiş efekt sesleri de ekleyelim, videoyu daha canlı tutalım". Artık her videoda: konu değişen kesmelerde yumuşak vuuş, haritaya iniş/kapanışta hafif vuruş, sahnedeki gerçek olaylara (sıçrama, dere) kendi sesi. Her kesmeye konmaz.
 - Araç: `bolumler/2026-12-25-van-inci-kefali/kurgu/efekt.py`. Efektin tepe anı kesmeden 0,05 sn önceye, sesin sustuğu yere gelir; kelime altında sesten en az ~6 dB geride kalır (ölç).
 - Freesound sayfası ve önizlemesi `curl` ile açılıyor; lisansı sesin kendi sayfasından doğrula.
+
+## Render belleği (2026-12-25)
+- Büyük harita sahneleri (dunya, h2) işçi başına 4 GB'ı aşıyor; dört işçi aynı anda girince bellek doluyor ve işçi sessizce kapanıyor. Harita sahnelerini önce TEK işçiyle render et, sonra kalanı dört işçiyle. Bitişte eksik kare listesini mutlaka çıkar.
