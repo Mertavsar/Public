@@ -326,6 +326,19 @@ def s_logo():
     m = manzara(5, 262, .13, 2.6, (1, .55, .28), (1.35, 0, 1.2), (.004, .035, .055), 4., .30)
     def fr(t, u): m.time = 5 + t * .8; q = sm(u); c = (lerp(20, 8, q), lerp(-20, -50, q), lerp(12, 28, q)); camera(c, (22, 440, 58), 27)
     return fr
+def s_kanca():
+    """açılış: kamera kayayı aşan balıkla birlikte havada gider"""
+    A = atla_set(((-.42, 2.75, -.30, 1.05, 1.05), (.35, 2.5, .75, .85, .92), (-.9, 2.5, 1.35, .8, .85)), gr=(.35, .8, 0))
+    for o in bpy.data.objects:
+        if o.name.startswith('ky') and o.location.y < -1.2: o.hide_render = True
+    def fr(t, u):
+        A(t, .42); uu = (t + .42) / 2.75; f = np.array([lerp(1.75, -1.05, uu), lerp(-.30, -.205, uu), lerp(-.25, 1.62, uu) + 4.2 * uu * (1 - uu)]); q = sm(u); c = f + np.array([lerp(1.25, 1.75, q), lerp(-2.40, -1.95, q), lerp(-.10, .22, q)]); camera(tuple(c), tuple(f + np.array([.10, 0, -.04])), 34)
+    return fr
+def s_kanca2():
+    """açılış: yumurtanın içine doğru hızlı yaklaşma"""
+    F = s_yumurta()
+    def fr(t, u): F(t + 1.2, .5); q = sm(u); camera((lerp(.95, .12, q), lerp(-2.0, -1.02, q), lerp(1.25, .72, q)), (0, -.12, .47), 36)
+    return fr
 if __name__ == '__main__':
     who = sys.argv[1]; mode = sys.argv[2] if len(sys.argv) > 2 else 'orta'; W_ = int(sys.argv[3]) if len(sys.argv) > 3 else 540; th = int(os.environ.get('TH', 0)); names = [c[0] for c in CUT] if who == 'hepsi' else who.split(','); os.makedirs('out', exist_ok=True); D0 = dict(FOG); p, P = int(os.environ.get('P', 0)), int(os.environ.get('NP', 1)); st = int(os.environ.get('STEP', 1))
     if mode != 'tam': names = names[p::P]

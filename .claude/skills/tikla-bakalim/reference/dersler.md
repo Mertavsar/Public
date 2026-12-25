@@ -127,3 +127,8 @@ Düz satır satır liste verme — kullanıcı "elevenlabs tarzında yaz" diye k
 
 ## Render belleği (2026-12-25)
 - Büyük harita sahneleri (dunya, h2) işçi başına 4 GB'ı aşıyor; dört işçi aynı anda girince bellek doluyor ve işçi sessizce kapanıyor. Harita sahnelerini önce TEK işçiyle render et, sonra kalanı dört işçiyle. Bitişte eksik kare listesini mutlaka çıkar.
+
+## Açılış ve geri sarma (2026-12-25, kullanıcı düzeltmesi)
+- "İlk giriş hiç hook değil": ilk kare konunun EN hareketli anı olur (sıçrama, kaçış, çarpma), kamera hayvanla gider. Sadece yüzen balık ya da duran harita açılış olmaz.
+- "Geri sardığı bir şey yok": geri sarmada hikâyenin gerçek kareleri tersten oynar (balık şelaleden geri düşer), duran kare üstüne çizgi efekti konmaz. Bkz. van `kurgu.js` GS listesi.
+- "Göl burada, balık burada" gibi bilgi taşımayan bilmece cümlesi yazılmaz; geri sarmadan sonra doğrudan konuya girilir.

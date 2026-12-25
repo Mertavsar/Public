@@ -12,13 +12,13 @@ def koy(f, an, db, hiz=1., son=None, bas=0.):
     O[i:i + len(a)] += a[:len(O) - i]
 # geçişler: her kesmede değil, konu değişen yerlerde
 for n, db, h in (('h2', -23, .85), ('dunya', -23, .80), ('sodali', -25, 1.), ('bahar', -25, 1.08), ('agiz', -26, .92), ('kaya', -24, 1.), ('don', -27, 1.1), ('deney', -25, .9), ('buyu', -27, 1.1), ('ayni', -25, .92), ('logo', -25, .85)): koy('vus', on(n, -.05), db, h)
-for n, db, h in (('nerede', -29, .8), ('yumurta', -29, .9), ('hazir', -27, .7), ('minik', -29, .75)): koy('kisa', on(n, .05), db, h)
+for n, db, h in (('yumurta', -29, .9), ('hazir', -27, .7), ('minik', -29, .75)): koy('kisa', on(n, .05), db, h)
 koy('vurus', on('h2', -.02), -21, 1., 1.6); koy('vurus', on('dunya') + .87 * (C['dunya'][1] - on('dunya')), -23, 1.1, 1.4); koy('vurus', on('yasa', .05), -27, .9, 1.2); koy('vurus', on('logo', -.02), -23, 1., 2.)
 koy('yuksel', on('atla') - .08, -28, 1.15, .15)
 for d, db, h in ((.05, -23, 1.), (.70, -27, 1.15), (1.18, -28, .95), (1.98, -25, 1.25)): koy('splash', on('atla', d), db, h)
-koy('splash', on('anne', .06), -23, .92); koy('splash', on('deney', .62), -30, 1.5)
+koy('splash', on('h1', .06), -21, .95); koy('splash', on('h1', 1.72), -25, 1.1); koy('splash', on('anne', .06), -23, .92); koy('splash', on('deney', .62), -30, 1.5)
 # dere: su üstünde belirgin, su altında hafif; sahneler arasında yumuşak geçiş
 d = yuk('dere'); d = d / np.sqrt((d ** 2).mean()); n = int(E * SR); g = np.zeros(n)
-for k, db in dict(bahar=-31, kaya=-27, atla=-26, anne=-27, agiz=-34, soru=-34, yumurta=-40, hemen=-37, hazir=-40, akinti=-34, cakil=-37, yumurtla=-39, don=-36, arka=-40, buyu=-38, guclen=-35).items(): g[int(C[k][0] * SR):int(C[k][1] * SR)] = 10 ** ((db - 5) / 20)
+for k, db in dict(h1=-25, h2=-38, bahar=-31, kaya=-27, atla=-26, anne=-27, agiz=-34, soru=-34, yumurta=-40, hemen=-37, hazir=-40, akinti=-34, cakil=-37, yumurtla=-39, don=-36, arka=-40, buyu=-38, guclen=-35).items(): g[int(C[k][0] * SR):int(C[k][1] * SR)] = 10 ** ((db - 5) / 20)
 w = int(.16 * SR); cs = np.cumsum(np.r_[np.zeros(w), g, np.zeros(w)]); g = (cs[w:] - cs[:-w])[w // 2:w // 2 + n] / w; O[:n] += np.tile(d, (n // len(d) + 1, 1))[:n] * g[:, None]; O = O[:n]; O[-int(.6 * SR):] *= np.linspace(1, 0, int(.6 * SR))[:, None]
 wavfile.write('fx.wav', SR, np.clip(O, -1, 1).astype(np.float32)); print('fx', round(E, 2), 'tepe %.1f dB' % (20 * np.log10(np.abs(O).max())))
