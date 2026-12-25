@@ -25,7 +25,7 @@ Türkçe cümlede "risk" kelimelerini tanımıyor; bu puan karar için kullanıl
 | 8,0 | Bir: metin. | İlerleme çubuğu 1 | 1 · METİN |
 | 8,7 | Yapay zekaya konunu söyle. Otuz saniyelik, konuşur gibi bir metin iste. | Sohbet penceresi, metin satır satır yazılır | KONUŞUR GİBİ |
 | 13,4 | İki: ses. | İlerleme çubuğu 2 | 2 · SES |
-| 14,2 | Metni {{denenmiş ücretsiz ses aracı}} içine yapıştır. | Metin ses dalgasına dönüşür | {{ARAÇ ADI}} |
+| 14,2 | Metni Piper'a ver. Ücretsiz, açık kaynak, Türkçe konuşuyor. | Metin ses dalgasına dönüşür | PIPER |
 | 17,4 | Şu an duyduğun ses öyle yapıldı. | Ses dalgası konuşmayla oynar | BU SES YAPAY |
 | 20,4 | Üç, en önemlisi: görüntü. | İlerleme çubuğu 3 | 3 · GÖRÜNTÜ |
 | 22,2 | "Güzel bir video yap" deme. | Yazının üstü çizilir | "GÜZEL YAP" ✕ |
@@ -41,3 +41,9 @@ Türkçe cümlede "risk" kelimelerini tanımıyor; bu puan karar için kullanıl
 - "Yapay zekaya yaptırdım" cümlesi doğru kalmalı: metin, ses ve görüntü gerçekten böyle üretilecek.
 - Maskot henüz yok.
 - Kullanıcının ses profili (`voice.md`) yok; kanalın eski videosu olmadığı için örnek videoların sade, kısa cümleli dili esas alındı.
+
+## Taslak video (25 Aralık 2026)
+`ilk-video.mp4` · 32,6 sn · 1080x1920 · ses: Piper "fahrettin" · görüntü: `sahne.html` (kod) + 001'deki çay sahnesi.
+Ses aracı olarak Piper yazıldı çünkü bu videonun sesi gerçekten onunla üretildi. Piper bilgisayarda komutla çalışır; telefonda kolay değildir.
+Yeniden üretmek için: `python3 ses.py <model klasörü> fahrettin <çıktı>`, sonra `node render.js video cikti.mp4 1080 30`.
+Maskot yok. Yıldız sayısı (11.354) 25 Aralık'ta GitHub'dan okundu; yayın günü yeniden bakılmalı.
