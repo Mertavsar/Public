@@ -56,3 +56,50 @@ iki video olduğu için sonuç değil ipucu sayılmalı.
 - [ ] Kendi sesi ya da yapay zekâ sesi
 - [ ] Hedef: ajansa müşteri, ürün/eğitim satışı ya da önce takipçi
 - [ ] Haftalık video sayısı
+
+---
+
+# Asıl hedef format: "3 adımda nasıl yaparsın" rehberi
+
+25 Aralık 2026. Kullanıcının "tam olarak bu tarz bir kanal istiyorum" dediği video. Dosya olarak
+yüklendi; saniyede bir kare çıkarıldı, ses yazıya döküldü (whisper-small, yazım hataları olabilir).
+
+59,2 sn · 720x1280 · -14,1 LUFS · yaklaşık 21 kesme · yaklaşık 130 kelime.
+
+## Konu
+"Yapay zekâyla tek başına stüdyo kalitesinde oyun nasıl çıkarırsın?" Belirli bir kişiye
+(oyun yapmak isteyen) belirli bir söz veriyor ve onu araçlara yönlendiriyor.
+
+## Saniye saniye
+| Saniye | Ne oluyor | İşlevi |
+|---|---|---|
+| 0-3 | Aynı zindan sahnesi: "Önce" düz, silme geçişiyle "Sonra" ışıklı. Yazı: STÜDYO KALİTESİ | Kanıt önce gelir |
+| 3-5 | Maskot düşünür. "Üçüncüyü bilmeyen herkesin oyunu amatör kalıyor." | Açık döngü: izleyen 3. adımı bekler |
+| 5-11 | Adım 1: Unity MCP kur. Editör ekranı, "BAĞLAN" → "BAĞLI", sahne kendi dizilir | Adım + canlı gösterim |
+| 11-28 | Adım 2: Ajana skill ver. Önce sorun ("skillsiz hep aynı oyun", gri kutular), sonra 4 skill, her biri ~3 sn ve kendi önce/sonra gösterimiyle | Araç adları ekranda kalır |
+| 28-51 | Adım 3 (en önemlisi): "gerçekçi yap" deme, 7 kelime yaz. Her kelime ~2,5 sn, aynı sahnede canlı uygulanır | Videonun en güçlü kısmı sona saklanmış |
+| 51-55 | Özet kartı: KAYDET · UYGULA, üç adımın listesi | Ekran görüntüsü ve kaydetme sebebi |
+| 55-59 | SIRA SENDE. Maskot izleyeni gösterir. "Videoyu kaydet, sıradaki oyununda uygula." | Çağrı yorum değil, kaydetme |
+
+## Ekranda hiç değişmeyenler (şablon)
+- **Üstte ilerleme çubuğu**, üç bölüm adıyla: "1 Bağla · 2 Skill · 3 Yedi kelime".
+- **Sol üstte küçük etiket**: nerede olduğumuzu söyler ("Skill 2/4 · Ses", "5/7 · Unity URP").
+- **Büyük sarı başlık**: o anki aracın ya da terimin adı.
+- **Altta hap şeklinde altyazı**, iki üç kelimelik parçalarla, sesle birlikte.
+- **Maskot**: kasklı çizgi karakter. İşaret eder, düşünür, büyüteçle bakar, kulaklık takar. Yüz göstermeden kanala yüz verir.
+- **İki zemin**: anlatım anlarında sıcak, çizim tarzı oda; gösterim anlarında koyu 3D sahne ya da ekran.
+- Tek vurgu rengi: sarı.
+
+## Neden çalışıyor
+1. Söz net ve kişiye özel: "tek başına", "stüdyo kalitesinde".
+2. Önce sonuç gösteriliyor, sonra yol.
+3. "Üçüncüyü bilmeyen..." cümlesi izleyeni sona kadar tutuyor.
+4. Söylenen her şey aynı anda ekranda oluyor; boş laf yok.
+5. Araçların adı veriliyor ve "hepsi ücretsiz" deniyor: izleyen yönlendirilmiş oluyor.
+6. Sonda özet kartı var: kaydetmek için sebep.
+
+## Bizim kanala uyarlama
+- Seri kalıbı: **"Yapay zekâyla tek başına X nasıl yaparsın?"** Her video 3 adım, 3. adım en güçlüsü.
+- Kopyalanmayacaklar: kasklı karakter, zindan sahnesi, metinler. Kendi maskotumuz ve rengimiz olacak.
+- Şablon (ilerleme çubuğu, etiket, başlık, altyazı, özet kartı) bir kez kodla kurulur, her videoda kullanılır.
+- Videoda adı geçen her araç önce denenir.
