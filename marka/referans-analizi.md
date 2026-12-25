@@ -103,3 +103,42 @@ yüklendi; saniyede bir kare çıkarıldı, ses yazıya döküldü (whisper-smal
 - Kopyalanmayacaklar: kasklı karakter, zindan sahnesi, metinler. Kendi maskotumuz ve rengimiz olacak.
 - Şablon (ilerleme çubuğu, etiket, başlık, altyazı, özet kartı) bir kez kodla kurulur, her videoda kullanılır.
 - Videoda adı geçen her araç önce denenir.
+
+---
+
+# 5. örnek: "Paralı aracın bedava alternatifi" (VoiceStudio videosu)
+
+25 Aralık 2026. Kullanıcı "çok izlenme almış, buna benzer nasıl oluyor anla" diyerek yükledi.
+52,5 sn · 720x1280 · -14,3 LUFS. Kareler ve ses dökümü incelendi. Videodaki iddialar doğrulanmadı.
+
+## Saniye saniye
+| Saniye | Söylenen | Ekranda | İşlevi |
+|---|---|---|---|
+| 0-4 | "Bu videodaki sesim ElevenLabs değil. Bedava, kendi bilgisayarımda ürettim." | "ElevenLabs" yazısının üstü çizilir | Video kendi kanıtı; bilinen paralı araç yalanlanır |
+| 5-10 | "Adı VoiceStudio. GitHub'da 82.000 yıldız almış..." | Logo, yıldız sayacı 82.404'e kadar sayar | Araç adı + sosyal kanıt |
+| 11-14 | "ElevenLabs'in yaptığı neredeyse her şeyi bedava yapıyor." | Karşılaştırma tablosu, fiyat satırında $0 | Tek bakışta kıyas |
+| 15-30 | Beş özellik: 10 sn ses yeter, 646 dil ("Türkçe de var"), dublaj, sesli kitap, ses tasarla | Her özelliğe ~3-4 sn'lik kendi gösterimi | Her cümlenin görüntüsü var |
+| 31-36 | "Her şey kendi bilgisayarında çalışıyor. Sesin hiçbir sunucuya gitmiyor." | Bilgisayar, kilit, üstü çizilen bulut | Gizlilik faydası |
+| 37-40 | "Kurulum mu? Claude Code'a tek cümle yapıştırıyorsun." | Terminalde cümle yazılır | "Zor olur" itirazını kapatır |
+| 41-45 | "Sadece kendi sesini ya da izin aldığın sesleri klonla." | Sarı uyarı kartı | Sorumluluk, güven |
+| 46-52 | "Kurulum cümlesini açıklamaya bırakıyorum. Kaydet." | "Kurulum cümlesi 👇 açıklamada" | Çağrı: açıklama + kaydet |
+
+## Şablon
+- **Alt üçte birde küçük çerçevede konuşan avatar** (etikette "Görüntü: HeyGen avatar"), üstte hareketli grafik.
+- **Üstte dürüstlük etiketi:** "Ses: VoiceStudio · Görüntü: HeyGen avatar"; 21. saniyede kırmızıya döner: "Bu saniyeden sonraki ses VoiceStudio değildir".
+- Altyazı kelime kelime, vurgulu kelime sarı. Koyu mor zemin, pembe vurgu.
+
+## Beş örneğin ortak formülü
+1. **Konu bir haberdir:** yeni, ücretsiz ya da açık kaynak bir yapay zekâ aracı veya yöntemi. Kaynak çoğunlukla GitHub.
+2. **Giriş "yerine geçen" kalıbıdır:** "paralı/zor X'e gerek yok, bedava/kolay Y var" (ig-reel formül 4 ve 20).
+3. **Video kendi kanıtıdır:** anlatılan şeyle yapılmıştır ve bu ilk saniyede söylenir.
+4. **Araç adı ve rakam ekrandadır:** yıldız sayısı, fiyat, dil sayısı.
+5. **Her cümlenin kendi görüntüsü vardır;** ekran 2-4 saniyede bir değişir.
+6. **İtiraz videoda cevaplanır:** "kurulum zor mu", "Türkçe var mı".
+7. **Son: kaydet ya da yoruma kelime yaz;** kurulum cümlesi açıklamada ya da DM'de.
+
+## Bizim için sonuç
+- Konu motoru: GitHub'da yükselen ücretsiz yapay zekâ araçları ve skiller. Bunu `gh` aramasıyla her gün tarayabiliyoruz.
+- Her video: bir araç, bir söz, 3-5 gösterim, kurulum cümlesi.
+- Videoda anlatılan araç önce burada kurulup denenir; sayılar (yıldız vb.) yayın günü yeniden okunur.
+- Yapay ses ve görüntü etiketle açıkça belirtilir.
