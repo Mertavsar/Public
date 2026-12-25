@@ -5,7 +5,7 @@
 ## Profil
 - Ad: DijitalPazarlAI | Yapay Zeka Kullanımı ve İpuçları
 - Kullanıcı adı: dijitalpazarlai (boş mu, bakılmadı)
-- Logo: logo/dp-ai.png (kullanıcının seçimi: yeşil d, mavi p, AI, sarı yıldız)
+- Logo: logo/dp-ai.png (yeşil d, mavi p, lacivert gövde, AI; ince ve keskin çizgi). Koyu zemin için logo/dp-ai-lacivert.png
 - Kategori: Dijital İçerik Üreticisi
 - Bio:
   🤖 Yapay zekayı sıfırdan, basitçe öğren
