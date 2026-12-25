@@ -3,3 +3,5 @@ instagram-agent-skill d03c56bb598be770c60b201f94237e5d1a4268a6 https://github.co
 personal-brand-ops ad6a5cd59234c8b7036f1dbc0c9ea5013c8cd6e3 https://github.com/YonasValentin/personal-brand-ops
 turkish-anti-ai-skill 2abf2ffbba4392109dac78d510265859febd2c4e https://github.com/yucezerey/turkish-anti-ai-skill
 last30days-skill d95277f2d684b4004383158cd71772e82dfd5cdb https://github.com/mvanhorn/last30days-skill
+viral-hooks-100 e26b339ccf452abf43bb97df54603e4781ae0a8e https://github.com/rediumvex/viral-hooks-skill (MIT; skill adi viral-hooks-100 yapildi)
+viral-hooks 349e495d97029a3e6303a7510e3f39c73f36d8fe https://github.com/vyralcontent/content-skills skills/viral-hooks (MIT; kendi ucretli urununu onerten bolum cikarildi)
