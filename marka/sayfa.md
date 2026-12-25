@@ -1,0 +1,29 @@
+# DijitalPazarla · Instagram sayfası
+
+26 Aralık 2026. Kanal yapay zekanın tamamını anlatır; yalnızca video değil. Reklam ajansı içeriği yok.
+
+## Profil
+- Ad: DijitalPazarla | Yapay Zeka
+- Kullanıcı adı: dijitalpazarla.ai (boş mu, bakılmadı)
+- Kategori: Dijital İçerik Üreticisi
+- Bio:
+  🤖 Yapay zekayı sıfırdan, basitçe öğren
+  ⚡ Site, video, tasarım, satış, otomasyon
+  🎁 Ücretsiz araçlar ve hazır komutlar
+  👇 Buradan başla
+- Öne çıkanlar: Başla · Ücretsiz · Komutlar · Site · Video
+
+## İlk 9 video (3'erli konu dönüşümü)
+| # | Konu | Kapak | Söz |
+|---|---|---|---|
+| 1 | Komut yazma | SUÇ CÜMLENDE | Görüntü için 6 soru (video hazır, girişi yenilenecek) |
+| 2 | Site | KODSUZ SİTE | Tek cümleden çalışan bir site |
+| 3 | Ücretsiz araç | BEDAVA SES | Yazıyı bilgisayarında seslendirme |
+| 4 | Satış | MÜŞTERİYE CEVAP | Mesajlara taslak cevap hazırlatma |
+| 5 | Tasarım | HEP AYNI GÖRÜNÜYOR | Yapay zeka sitelerini aynılıktan kurtarma |
+| 6 | Video | KAMERA YOK | Kodla yapılan sahne (1. videonun yapılışı) |
+| 7 | Otomasyon | BU İŞİ BIRAK | Her hafta tekrarlanan bir işi devretme |
+| 8 | Oyun | OYUNUNU YAP | Tarayıcıda oynanan küçük oyun |
+| 9 | Günlük hayat | FOTOĞRAFINI ÇEK | Anlamadığın belgeyi açıklatma |
+
+Kural: her konu önce burada denenir, çalışmayan yayınlanmaz.
