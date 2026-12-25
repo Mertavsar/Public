@@ -1,77 +1,309 @@
 {
- "dur": 36.0,
+ "dur": 30.0,
  "lines": [
   {
-   "t": 0.1,
-   "d": 2.8,
+   "t": 0.12,
+   "d": 2.71,
    "a": 0.1,
-   "text": "Yapay zekayla böyle bir görüntü için altı soru yeter."
+   "text": "Yapay zekayla böyle bir görüntü için altı soru yeter.",
+   "ch": [
+    {
+     "s": "Yapay zekayla böyle bir görüntü için",
+     "a": 0.12,
+     "b": 1.99
+    },
+    {
+     "s": "altı soru yeter.",
+     "a": 2.0,
+     "b": 2.95
+    }
+   ]
   },
   {
-   "t": 3.0,
-   "d": 1.9,
-   "a": 3.1,
-   "text": "Sadece “ev” yazarsan ne olur?"
+   "t": 3.15,
+   "d": 1.98,
+   "a": 2.75,
+   "text": "Sadece “ev” yazarsan ne olur?",
+   "ch": [
+    {
+     "s": "Sadece “ev” yazarsan ne olur?",
+     "a": 3.15,
+     "b": 5.25
+    }
+   ]
   },
   {
    "t": 5.4,
-   "d": 2.8,
-   "a": 5.7,
+   "d": 2.01,
+   "a": 5.1,
    "text": "Gerisini tahmin eder. Sen tarif et.",
    "istem": "ev",
-   "yeni": ""
+   "yeni": "",
+   "ch": [
+    {
+     "s": "Gerisini tahmin eder.",
+     "a": 5.4,
+     "b": 6.51
+    },
+    {
+     "s": "Sen tarif et.",
+     "a": 6.7,
+     "b": 7.53
+    }
+   ]
   },
   {
-   "t": 9.6,
-   "d": 2.6,
-   "a": 10.7,
+   "t": 7.92,
+   "d": 2.07,
+   "a": 8.9,
    "text": "Nasıl bir ev? Eski, ahşap.",
    "istem": "eski, ahşap bir ev",
-   "yeni": "eski, ahşap"
+   "yeni": "eski, ahşap",
+   "ch": [
+    {
+     "s": "Nasıl bir ev?",
+     "a": 7.92,
+     "b": 8.58
+    },
+    {
+     "s": "Eski, ahşap.",
+     "a": 8.9,
+     "b": 10.11
+    }
+   ]
   },
   {
-   "t": 13.4,
-   "d": 2.3,
-   "a": 14.2,
+   "t": 10.95,
+   "d": 1.5,
+   "a": 11.71,
    "text": "Nerede? Deniz kenarında.",
    "istem": "deniz kenarında eski, ahşap bir ev",
-   "yeni": "deniz kenarında"
+   "yeni": "deniz kenarında",
+   "ch": [
+    {
+     "s": "Nerede?",
+     "a": 10.95,
+     "b": 11.52
+    },
+    {
+     "s": "Deniz kenarında.",
+     "a": 11.71,
+     "b": 12.57
+    }
+   ]
   },
   {
-   "t": 17.0,
-   "d": 1.8,
-   "a": 17.9,
+   "t": 13.75,
+   "d": 1.11,
+   "a": 14.53,
    "text": "Ne zaman? Gece.",
    "istem": "gece, deniz kenarında eski, ahşap bir ev",
-   "yeni": "gece,"
+   "yeni": "gece,",
+   "ch": [
+    {
+     "s": "Ne zaman?",
+     "a": 13.75,
+     "b": 14.35
+    },
+    {
+     "s": "Gece.",
+     "a": 14.53,
+     "b": 14.98
+    }
+   ]
   },
   {
-   "t": 20.2,
-   "d": 2.2,
-   "a": 21.1,
+   "t": 16.4,
+   "d": 1.47,
+   "a": 17.34,
    "text": "Hava nasıl? Yağmurlu.",
    "istem": "yağmurlu bir gece, deniz kenarında eski, ahşap bir ev",
-   "yeni": "yağmurlu bir"
+   "yeni": "yağmurlu bir",
+   "ch": [
+    {
+     "s": "Hava nasıl?",
+     "a": 16.4,
+     "b": 17.14
+    },
+    {
+     "s": "Yağmurlu.",
+     "a": 17.34,
+     "b": 17.99
+    }
+   ]
   },
   {
-   "t": 23.4,
-   "d": 3.2,
-   "a": 24.3,
+   "t": 19.0,
+   "d": 2.82,
+   "a": 20.15,
    "text": "İçeride kim var? Işığı açık, biri yazı yazıyor.",
    "istem": "yağmurlu bir gece, deniz kenarında eski, ahşap bir ev, içeride yazı yazan biri",
-   "yeni": "içeride yazı yazan biri"
+   "yeni": "içeride yazı yazan biri",
+   "ch": [
+    {
+     "s": "İçeride kim var?",
+     "a": 19.0,
+     "b": 19.96
+    },
+    {
+     "s": "Işığı açık,",
+     "a": 20.15,
+     "b": 20.93
+    },
+    {
+     "s": "biri yazı yazıyor.",
+     "a": 21.05,
+     "b": 21.94
+    }
+   ]
   },
   {
-   "t": 27.4,
-   "d": 2.8,
-   "a": 28.4,
-   "text": "Kamera ne yapsın? Yavaşça yaklaşsın."
+   "t": 22.4,
+   "d": 1.95,
+   "a": 23.43,
+   "text": "Kamera ne yapsın? Yavaşça yaklaşsın.",
+   "ch": [
+    {
+     "s": "Kamera ne yapsın?",
+     "a": 22.4,
+     "b": 23.28
+    },
+    {
+     "s": "Yavaşça yaklaşsın.",
+     "a": 23.43,
+     "b": 24.47
+    }
+   ]
   },
   {
-   "t": 31.0,
-   "d": 4.4,
-   "a": 31.2,
-   "text": "Altı soru bu. Kaydet, görüntü yaptırırken sırayla cevapla."
+   "t": 25.0,
+   "d": 3.52,
+   "a": 25.3,
+   "text": "Altı soru bu. Kaydet, görüntü yaptırırken sırayla cevapla.",
+   "ch": [
+    {
+     "s": "Altı soru bu.",
+     "a": 25.0,
+     "b": 25.79
+    },
+    {
+     "s": "Kaydet,",
+     "a": 26.0,
+     "b": 26.55
+    },
+    {
+     "s": "görüntü yaptırırken sırayla cevapla.",
+     "a": 26.72,
+     "b": 28.64
+    }
+   ]
   }
+ ],
+ "kesim": [
+  [
+   0.33,
+   2.08,
+   0.12
+  ],
+  [
+   2.21,
+   3.04,
+   2.0
+  ],
+  [
+   3.48,
+   5.46,
+   3.15
+  ],
+  [
+   5.61,
+   6.6,
+   5.4
+  ],
+  [
+   7.02,
+   7.73,
+   6.7
+  ],
+  [
+   8.05,
+   8.59,
+   7.92
+  ],
+  [
+   9.03,
+   10.12,
+   8.9
+  ],
+  [
+   10.39,
+   10.84,
+   10.95
+  ],
+  [
+   11.12,
+   11.86,
+   11.71
+  ],
+  [
+   12.37,
+   12.85,
+   13.75
+  ],
+  [
+   13.08,
+   13.41,
+   14.53
+  ],
+  [
+   13.85,
+   14.47,
+   16.4
+  ],
+  [
+   14.74,
+   15.27,
+   17.34
+  ],
+  [
+   15.76,
+   16.6,
+   19.0
+  ],
+  [
+   17.03,
+   17.69,
+   20.15
+  ],
+  [
+   17.97,
+   18.74,
+   21.05
+  ],
+  [
+   19.17,
+   19.93,
+   22.4
+  ],
+  [
+   20.11,
+   21.03,
+   23.43
+  ],
+  [
+   21.27,
+   21.94,
+   25.0
+  ],
+  [
+   22.18,
+   22.61,
+   26.0
+  ],
+  [
+   22.91,
+   24.71,
+   26.72
+  ]
  ]
 }

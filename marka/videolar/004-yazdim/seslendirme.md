@@ -1,6 +1,6 @@
 # Seslendirme metni
 
-Toplam 36 saniye. Sakin, arkadaşına anlatır gibi. Soruyu sor, kısa bekle, cevabı ver.
+Videodaki son hali 30 saniye; aşağıdaki süreler ilk taslağa ait. Sakin, arkadaşına anlatır gibi. Soruyu sor, kısa bekle, cevabı ver.
 
 | Saniye | Söylenen |
 |---|---|
