@@ -119,3 +119,8 @@ Düz satır satır liste verme — kullanıcı "elevenlabs tarzında yaz" diye k
 - Metni göstermeden ÖNCE her bilgi en az iki bağımsız kaynakta kontrol edilir; çürüten kaynak da aranır. Doğrulanmayan bilgi metne girmez.
 - Sayı aralıklarında kaynaklar ayrışıyorsa ortak olan söylenir ya da "birkaç dakika" gibi yazılır (Boğaz midyesinde "üç ile on dakika" tek kaynağa dayanıyordu, diğerleri 3–5 dk dedi).
 - Kaynak sayfası açılamayıp yalnız arama özeti görüldüyse, metinle birlikte bu açıkça söylenir; video bittikten sonra değil.
+
+## Efekt sesi (2026-12-25)
+- Kullanıcı: "etkili geçiş efekt sesleri de ekleyelim, videoyu daha canlı tutalım". Artık her videoda: konu değişen kesmelerde yumuşak vuuş, haritaya iniş/kapanışta hafif vuruş, sahnedeki gerçek olaylara (sıçrama, dere) kendi sesi. Her kesmeye konmaz.
+- Araç: `bolumler/2026-12-25-van-inci-kefali/kurgu/efekt.py`. Efektin tepe anı kesmeden 0,05 sn önceye, sesin sustuğu yere gelir; kelime altında sesten en az ~6 dB geride kalır (ölç).
+- Freesound sayfası ve önizlemesi `curl` ile açılıyor; lisansı sesin kendi sayfasından doğrula.
