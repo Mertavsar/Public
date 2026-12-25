@@ -1,10 +1,10 @@
-# DijitalPazarla · Instagram sayfası
+# DijitalPazarlAI · Instagram sayfası
 
 26 Aralık 2026. Kanal yapay zekanın tamamını anlatır; yalnızca video değil. Reklam ajansı içeriği yok.
 
 ## Profil
-- Ad: DijitalPazarla | Yapay Zeka
-- Kullanıcı adı: dijitalpazarla.ai (boş mu, bakılmadı)
+- Ad: DijitalPazarlAI | Yapay Zeka Araçları ve Eğitimi
+- Kullanıcı adı: dijitalpazarlai (boş mu, bakılmadı)
 - Kategori: Dijital İçerik Üreticisi
 - Bio:
   🤖 Yapay zekayı sıfırdan, basitçe öğren
