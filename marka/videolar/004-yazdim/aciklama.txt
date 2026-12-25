@@ -1,0 +1,26 @@
+Yapay zekaya "ev" yazarsan gerisini o uydurur. Bu 6 soruyu cevapla, istediğin görüntüyü sen tarif et.
+
+Yapay zeka ile görsel ya da video yaparken sırayla cevapla:
+
+🏠 Nasıl? Eski, ahşap
+📍 Nerede? Deniz kenarında
+🌙 Ne zaman? Gece
+🌧️ Hava nasıl? Yağmurlu
+💡 İçeride kim var? Işık açık, biri yazı yazıyor
+🎥 Kamera ne yapsın? Yavaşça yaklaşsın
+
+Kopyala, ChatGPT ya da Gemini gibi görsel yapan bir araca yapıştır 👇
+
+"Deniz kenarında eski, ahşap bir ev. Gece, yağmur yağıyor. Pencerede sıcak bir ışık var, içeride biri masada yazı yazıyor. Kamera eve yavaşça yaklaşıyor. Dikey görüntü, sinema filmi gibi."
+
+✏️ Kendi görüntün için kelimeleri değiştir, altı sorunun sırası aynı kalsın. Fotoğraf istiyorsan kamera cümlesine "karşıdan, yakından çekilmiş" yaz.
+
+⚠️ Aynı cümle her seferinde farklı bir görüntü verir. Beğenmediğin yeri söyle, yalnızca orasını değiştirsin.
+
+ℹ️ Bu videodaki sahneyi Claude Code ile kod yazdırarak yaptım. Ses benim sesim, HeyGen ile klonladım.
+
+📌 Kaydet, görüntü yaptırırken aç bak.
+
+🎵 "Wholesome" Kevin MacLeod (incompetech.com), CC BY 4.0
+
+#yapayzeka #yapayzekagörsel #promptyazma #chatgpt #claudecode
