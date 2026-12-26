@@ -39,7 +39,7 @@ m=oku(sys.argv[2],float(sys.argv[5]) if len(sys.argv)>5 else 0)
 while len(m)<N:m=np.concatenate([m,m])
 m=m[:N]/np.sqrt((m[:N]**2).mean());so=int(1.2*SR);m[-so:]*=np.linspace(1,0,so)[:,None]**1.5
 if len(sys.argv)>4 and sys.argv[4]!='-':
-    v=oku(sys.argv[4],0,'highpass=f=75,equalizer=f=220:t=q:w=1.1:g=-2,equalizer=f=3200:t=q:w=1.2:g=2.5,equalizer=f=9500:t=q:w=1:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2')
+    import os;v=oku(sys.argv[4],0,'anull' if os.environ.get('HAZIR') else 'highpass=f=75,equalizer=f=220:t=q:w=1.1:g=-2,equalizer=f=3200:t=q:w=1.2:g=2.5,equalizer=f=9500:t=q:w=1:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2')
     v=np.concatenate([v,np.zeros((max(0,N-len(v)),2))])[:N];e=np.abs(v).max(1);ak=np.sqrt((v[e>np.percentile(e,60)]**2).mean());v*=.17/ak
     h=480;z=np.pad(e,(0,-len(e)%h)).reshape(-1,h).max(1);z=(z>z.max()*.05).astype(float);z=np.convolve(z,np.ones(25)/25,'same');z=np.repeat(np.minimum(1,z*1.6),h)[:N]
     o=v+m*(.055*(1-.6*z))[:,None]+fx*.6
