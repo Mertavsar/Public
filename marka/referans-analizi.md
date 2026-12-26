@@ -142,3 +142,25 @@ yüklendi; saniyede bir kare çıkarıldı, ses yazıya döküldü (whisper-smal
 - Her video: bir araç, bir söz, 3-5 gösterim, kurulum cümlesi.
 - Videoda anlatılan araç önce burada kurulup denenir; sayılar (yıldız vb.) yayın günü yeniden okunur.
 - Yapay ses ve görüntü etiketle açıkça belirtilir.
+
+---
+
+# 6. örnek: "Claude'a kurman gereken 5 eklenti"
+
+26 Aralık 2026. Kullanıcı "bu tarz içerikler istiyorum" diyerek yükledi. 50,3 sn · 720x1280.
+Kareler ve ses dökümü incelendi (dökümün araç başı son cümleleri eksik). Videodaki iddialar doğrulanmadı.
+
+| Saniye | Ne oluyor | İşlevi |
+|---|---|---|
+| 0-4 | "Claude'a kurman gereken 5 araç var, gel anlatayım." Claude simgesi çevresinde 5 soru işareti, yıldız sayacı, sonra gerçek simgeler | Sayı + araç adı + merak |
+| 4-15 | Antialgorithm: önce birbirinin aynısı 6 afiş, sonra birbirinden farklı afişler | Sorun, sonra çözüm |
+| 15-26 | Visualize: jet motoru fotoğrafı ortadan kesilir, içi görünür | Videonun en şaşırtan anı |
+| 26-31 | Scrolltide: kaydırdıkça oynayan siteler | Kısa gösterim |
+| 31-39 | Claude Shorts: hikâye → çizgi film, seslendirme, altyazı | Etiketlerle fayda |
+| 39-47 | Sprite Stacking: piksel çizim her açıdan döner | Kullanım yeri söylenir |
+| 47-50 | "Böyle Claude tüyoları için takip et" | Tek çağrı |
+
+- **Şablon:** arkada bulanık kod, yırtık kâğıt başlık, altta kelime kelime altyazı, maddeler arasında tik atılan liste.
+- **Asıl değer:** her cümlede aracın gerçek çıktısı görünüyor. Süs değil, kanıt.
+- **Seri:** "bölüm 3" etiketi. Tutan kalıp tekrarlanıyor.
+- **Kopyalanmayacaklar:** kâğıt başlık, bulanık kod zemini, metin, film kareleri (telifli).

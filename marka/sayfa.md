@@ -18,7 +18,8 @@
 ## İlk 9 video (3'erli konu dönüşümü)
 | # | Konu | Kapak | Söz |
 |---|---|---|---|
-| 1 | Komut yazma | SUÇ CÜMLENDE | Görüntü için 6 soru (video hazır, girişi yenilenecek) |
+| 1 | Bedava paket | BUNU BEN ÇİZMEDİM | Claude ile 5 animasyon (005, ses bekliyor) |
+| 1b | Komut yazma | SUÇ CÜMLENDE | Görüntü için 6 soru (004, girişi yenilenecek) |
 | 2 | Site | KODSUZ SİTE | Tek cümleden çalışan bir site |
 | 3 | Ücretsiz araç | BEDAVA SES | Yazıyı bilgisayarında seslendirme |
 | 4 | Satış | MÜŞTERİYE CEVAP | Mesajlara taslak cevap hazırlatma |

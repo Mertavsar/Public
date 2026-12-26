@@ -1,0 +1,25 @@
+Bu 5 animasyonun hiçbirini ben çizmedim. Claude'a bedava bir paket kurdum, o yaptı.
+
+Paketin adı claude-animation-skills. Yapay zeka ile animasyon yapmak için içinde 16 tarz var. Videodakiler:
+
+🏠 Sims tarzı ev: /sims
+🚓 Eski PlayStation tarzı kovalamaca: /ps2
+🧱 Minecraft tarzı ev: /minecraft
+🌋 Roblox tarzı lav: /roblox
+📱 Ürünü parçalarına ayırma: /breakdown
+
+⚙️ Kurulum: Claude Code'a şunu yapıştır 👇
+
+"github.com/artemnovitckii/claude-animation-skills paketini README dosyasına göre bilgisayarıma kur ve çalıştığını bir örnekle göster."
+
+✏️ Sonra yaz: "/sims ile mutfağı yakan adam, yazılar Türkçe olsun."
+
+💻 Mac ya da Linux ister. Claude Code için ücretli Claude hesabı gerekir, paketin kendisi bedava.
+
+⚠️ Bunlar paketin hazır sahneleri, ben yazıları ve renkleri değiştirdim. Kendi hikâyen için Claude yeni sahne yazar, birkaç deneme sürer. Çıkan videolar sessizdir.
+
+ℹ️ Ses benim sesim, HeyGen ile klonladım. Oyun şirketleriyle bir bağı yok.
+
+📌 Kaydet, video yapan arkadaşına gönder.
+
+#yapayzeka #claudecode #animasyon #claudeskills #yapayzekaaraçları
