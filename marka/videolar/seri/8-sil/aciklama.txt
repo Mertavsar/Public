@@ -1,0 +1,22 @@
+Bu köprüdeki herkesi fotoğraftan sildim. Photoshop açmadım, para vermedim. Kaydet, tatil fotoğraflarında lazım olacak.
+
+Programın adı IOPaint. Fotoğraftan insan silme işini kendi bilgisayarında yapıyor, fotoğrafın hiçbir yere yüklenmiyor.
+
+🖌 Silmek istediğinin üstünü boya
+✋ Elini bırak, silsin
+🔍 Fırçayı küçük tut, arkası temiz kalsın
+
+Kurmak için Claude Code'a şunu yapıştır:
+
+"Bilgisayarıma Python 3.11 ile IOPaint kur (pip install iopaint). lama modeliyle başlat ve tarayıcıda aç. Hata çıkarsa düzelt."
+
+Claude Code ücretli planla geliyor. İstemezsen aynı kurulum komutu programın GitHub sayfasında da var: Sanster/IOPaint
+
+Bilmen gerekenler:
+Büyük şeylerde kötü. Koca trafik levhasını silince duvar bulandı, videoda gösterdim.
+Köprüyü dört adımda sildim. Ekran kaydındaki bekleme süresini kısalttım, benim denememde her silme 10-15 saniye sürdü.
+Program çalışıyor ama geliştiricisi Ağustos 2025'te güncellemeyi bıraktı.
+
+Fotoğraflar: Pexels. Müzik: "Chill Wave" Kevin MacLeod (incompetech.com), CC BY 4.0
+
+#yapayzeka #fotoğrafdüzenleme #ücretsizprogram

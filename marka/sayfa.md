@@ -15,19 +15,14 @@
   👇 Buradan başla
 - Öne çıkanlar: Başla · Ücretsiz · Komutlar · Site · Video
 
-## Yayın sırası (26 Aralık 2026)
+## Yayın durumu (26 Aralık 2026)
 
-Yedi video hazır, seslendirme bekliyor: `videolar/seri/`. Metinler `videolar/seri/SESLENDIRME.md`, açıklama ve kapak her klasörde.
+`videolar/seri/1` - `7`: kullanıcı beğenmedi, yayınlanmayacak. Çizgi film havası, kalın yazı, tek zemin; çoğu gerçek araç sonucu göstermiyordu.
+Ayrıca 3. videonun sözü yanlış: Upscayl kendi sayfasında bulanık fotoğrafı düzeltmediğini ve ekran kartı istediğini yazıyor.
 
-| Sıra | Kapak | Ne öğretiyor | İstenen hareket |
-|---|---|---|---|
-| 1 | PARA VERME | Bulanık fotoğrafı bedava netleştirme (Upscayl) | gönder |
-| 2 | TEK CÜMLE BU OYUN | Kod bilmeden oyun yaptırma | yorum |
-| 3 | FİKRİNİ BATIRT | İş fikrini yapay zekaya sınatma | yorum |
-| 4 | SORMA GÖSTER DE | Bir konuyu 3B modelle öğrenme | yorum |
-| 5 | DİNLEME OKU | Sesi bedava yazıya çevirme (Buzz) | etiketle |
-| 6 | "MODERN" DEME | Yapay zekadan özgün tasarım alma | yorum |
-| 7 | BUNLARI BEN ÇİZMEDİM | Bedava animasyon paketi | kaydet |
+Yeni kalıp denemesi: `videolar/seri/8-sil` (IOPaint). Onay bekliyor; onaylanırsa diğerleri bu kalıpla yapılır:
+gerçek araç, gerçek ekran kaydı, gerçek önce/sonra, sade yazı, aracın beceremediği şey de gösterilir.
+Görüntüleri `8-sil/kaynak/goruntu` altında; `GECICI` bu klasörü göstermeli.
 
 ## İlk 9 video (3'erli konu dönüşümü)
 | # | Konu | Kapak | Söz |
