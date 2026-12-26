@@ -132,3 +132,10 @@ Düz satır satır liste verme — kullanıcı "elevenlabs tarzında yaz" diye k
 - "İlk giriş hiç hook değil": ilk kare konunun EN hareketli anı olur (sıçrama, kaçış, çarpma), kamera hayvanla gider. Sadece yüzen balık ya da duran harita açılış olmaz.
 - "Geri sardığı bir şey yok": geri sarmada hikâyenin gerçek kareleri tersten oynar (balık şelaleden geri düşer), duran kare üstüne çizgi efekti konmaz. Bkz. van `kurgu.js` GS listesi.
 - "Göl burada, balık burada" gibi bilgi taşımayan bilmece cümlesi yazılmaz; geri sarmadan sonra doğrudan konuya girilir.
+
+## Her video öncekinden farklı görünmeli (26.12.2026, Rize alası)
+Kullanıcı: "Başlangıç neden bir önceki Van ile aynı", "balıklar küçüklüğü aynı, geçiş efektleri sesi aynı, her şey aynı", "TR haritası net çizgileri belli olsun".
+- Çizime başlamadan son iki videonun kare tablosunu yan yana koy. Açılış, yavru, engel, geri sarma, kapanış sahnesi benziyorsa değiştir.
+- Kanca cümlesinin kalıbını da değiştir ("Bu balık ... Ama ..." iki kez üst üste gelmesin); geri sarmadan sonraki sıra da (ad → harita) aynı kalmasın.
+- Müzik, geçiş sesi, geri sarma sesi ve görüntüsü her videoda yeni (CC0, sayfasından doğrula).
+- Harita: `2026-12-26-rize-karadeniz-alasi/blender/harita2.py`. Türkiye canlı, komşular soluk, ülke sınırı kalın beyaz, iller ince beyaz, konu ili kırmızı.

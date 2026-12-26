@@ -1,6 +1,6 @@
-[curious] Bu balık denizden gelip Fırtına Deresi'ne tırmanıyor. [amazed] Ama küçükken bambaşka görünüyordu. [short pause] Baştan anlatayım.
+[curious] Rize'de akıntıya karşı yüzen bu balık, Karadeniz'den geliyor. [amazed] Oysa denizde değil, derede doğdu. [short pause] Baştan anlatayım.
 
-[warm] Adı Karadeniz alası. Onu görmek kolay değil. Burası Rize, Fırtına Deresi. Balık bu serin derede doğuyor. [calm] Çakılların arasında, yumurtadan çıkıyor. Küçükken üstü kırmızı ve siyah benekli. Bir ile üç yıl arası derede büyüyor. [curious] Peki bu küçük balık, tuzlu denizde nasıl yaşayacak?
+[warm] Burası Rize, Fırtına Deresi. [curious] Bu, Karadeniz alası. Onu görmek kolay değil. [calm] Balık bu serin derede doğuyor. Çakılların arasında, yumurtadan çıkıyor. Küçükken üstü kırmızı ve siyah benekli. Bir ile üç yıl arası derede büyüyor. [curious] Peki bu küçük balık, tuzlu denizde nasıl yaşayacak?
 
 [calm] Önce vücudu değişiyor. [amazed] Benekleri soluyor, rengi gümüşe dönüyor. [excited] Hazır olunca, akıntıyla Karadeniz'e iniyor. [calm] Denizde başka balıklarla besleniyor ve hızla büyüyor. [curious] Peki denizde büyüyen balık, neden dereye geri dönüyor?
 

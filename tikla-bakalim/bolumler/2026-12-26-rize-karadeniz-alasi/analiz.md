@@ -23,3 +23,8 @@ M1, M2, M3, M4 makalelerinin tam metni okundu; (ö) işaretliler yalnız arama �
 **Söylenmeyenler:** "genetik olarak aynı tür" (Rize'nin yukarı derelerindeki alabalığı ayrı tür sayan çalışma var, PMC10365970); yumurtlama ayı (kaynaklar farklı); boy ve kilo rekoru; doğduğu dereye mutlaka döner; av, yasak, sayı azalması.
 **Dikkat:** M3, balığın bugün Fırtına ve Çağlayan'da çok zor görüldüğünü yazıyor; "her yıl binlercesi", "kolayca görülür" denmez.
 **Temsili:** vadi, köprü, kaya basamağı, balık sayısı, yavru ve yumurta boyu; renk değişimi hızlandırıldı. Hamsi sürüsü "başka balıklar" için temsili.
+
+## Sürüm 2 (kullanıcı: "başlangıç Van ile aynı, her şey aynı")
+- Yeni açılış: "Rize'de akıntıya karşı yüzen bu balık, Karadeniz'den geliyor. Oysa denizde değil, derede doğdu." Dayanak: M1-M4 (derede doğar, denizde büyür, yumurtlamak için dereye döner).
+- Yeni sahneler: açılış, geçmişe dönüş, harita, doğum, yavru, değişim, engel, derede kalan. Köprü, taşlar ve balık boyları temsilidir.
+- Harita: il ve ülke sınırları gerçek veri (amCharts geodata, turkeyHigh); kabartma temsili.

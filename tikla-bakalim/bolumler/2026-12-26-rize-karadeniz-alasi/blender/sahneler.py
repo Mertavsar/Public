@@ -1,4 +1,5 @@
 from orman import *
+from harita2 import *
 from plan import C as _P
 FPS = 24; CUT = json.load(open(os.environ.get('CUTF', 'cut.json')))
 GUMUS = 1.
@@ -23,16 +24,24 @@ def ucus(ts, W):
 def yer(t0, d, y, h, t): u = (t - t0) / d; return np.array([lerp(1.75, -1.05, u), lerp(y, y * .85 + .05, u), lerp(-.25, 1.62, u) + 4 * h * u * (1 - u)])
 # ================= SAHNELER =================
 def s_h1():
-    """açılış: gümüş alabalık köpüren basamağı aşıp kameraya doğru uçar"""
-    W = orselale(gr=(.55, .45, 0), gunes=4.6); A = ucus(((-.75, 4.6, -.35, 1.05, 1.2), (.30, 2.9, .75, .85, 1.0), (-1.3, 2.9, .30, .8, .95)), W)
+    """açılış: iri gümüş alabalık köprünün altından, sığ akıntıda sırtı suyun dışında kameraya doğru gelir"""
+    W = dvadi(9.0, elev=48, rot=20, gr=(-.42, .22, 0), gunes=5.2, ince=(10.5, 20.5)); isk = spot((1.9, 16.2, 3.0), (0, 13.3, .75), 170, .8, (1, .97, .92)); k = Ala('k', 1.35, gum=1.); Xw, Yw = W.g; hz = 1.05
     for o in bpy.data.objects:
-        if o.name.startswith('ky') and o.location.x > .3 and o.location.y < -1.: o.hide_render = True
-    def fr(t, u): A(t, .42); f = yer(-.75, 4.6, -.35, 1.05, t); q = sm(u); c = f + np.array([lerp(1.05, 1.75, q), lerp(-1.75, -1.15, q), 0]); c[0] = max(1.25, c[0]); c[2] = max(.22, f[2] + lerp(-.40, -.62, q)); camera(tuple(c), tuple(f + np.array([.10, .10, .02])), 27)
+        if o.name.startswith('ky') and 9 < o.location.y < 24 and abs(o.location.x - float(W.cx(o.location.y))) < 1.9: o.hide_render = True
+    q = np.random.default_rng(3); n = 520; tet, tf = damla_ag(); nt = len(tet); dm = simple_mat('damla', (.85, .93, .95), .1, emis=((.8, .9, .95, 1), .25)); sp = mesh('sp', np.zeros((n * nt, 3)), (tf[None] + np.arange(n)[:, None, None] * nt).reshape(-1, 3), dm); sg = q.choice([-1, 1], n); dv = np.stack([sg * np.abs(q.normal(.55, .35, n)), q.normal(-.1, .4, n), q.uniform(.5, 2.2, n)], -1); lf = q.uniform(.45, .85, n); ph = q.random(n); al = np.where(q.random(n) < .30, q.uniform(.22, .40, n), q.uniform(-.80, -.40, n)); rr = q.uniform(.004, .013, n); ST = W.so.data.attributes['st']
+    yf = lambda t: 13.0 + hz * t; xf = lambda t: W.cx(yf(t)) + .10 * np.sin(np.asarray(t) * 2.1); zf = lambda t: W.eg(yf(t)) + .105 + .030 * np.sin(np.asarray(t) * 5.2)
+    def fr(t, u):
+        y0, x0 = float(yf(t)), float(xf(t)); dx, dy = Xw - x0, (Yw - y0) / 1.35; ic = np.exp(-(dx / .13) ** 2) * smooth(dy, -.62, -.45) * (1 - smooth(dy, .30, .42)); v = np.abs(np.abs(dx) - .10 - .42 * np.clip(.42 - dy, 0, None)); dal = np.exp(-(v / .085) ** 2) * np.exp(-np.clip(.42 - dy, 0, None) * .9) * (dy < .50); bas = np.exp(-(dx / .16) ** 2 - ((dy - .46) / .10) ** 2); iz = np.exp(-(dx / .22) ** 2) * (dy < -.45) * np.exp(-np.clip(-.45 - dy, 0, None) * .8)
+        W.ek = lambda a, b: .045 * dal + .015 * bas - .03 * ic; W.tick(t, .9); st = W.stb.copy(); st[..., 2] = np.clip(st[..., 2] + .62 * dal + .30 * bas + .6 * iz, -.1, 1.05); ST.data.foreach_set('vector', st.astype(np.float32).ravel())
+        k.pose(t, 1.5, 3.0, pec=.5); k.at((x0, y0, float(zf(t))), PI / 2 + .10 * math.sin(t * 5.0), .13 + .05 * math.sin(t * 5.2 + 1), .10 * math.sin(t * 5.0 + .6))
+        a = ((t * 1.0 / lf + ph) % 1) * lf; tb = t - a; p = np.stack([xf(tb) + sg * .07, yf(tb) + al * 1.35, zf(tb) + .02], -1) + dv * a[:, None]; p[:, 2] -= 3.6 * a ** 2; setco(sp, (p[:, None] + tet[None] * (rr * (1 - .5 * a / lf))[:, None, None]).reshape(-1, 3))
+        isk.location = (x0 + 1.9, y0 + 2.9, float(W.eg(y0)) + 2.4)
+        e = sm(u); c = (x0 + lerp(1.45, .95, e), y0 + lerp(1.15, 1.62, e), float(W.eg(y0)) + lerp(.42, .60, e)); camera(c, (x0 + .02, y0 - .12, float(W.eg(y0)) + lerp(.36, .42, e)), 26)
     return fr
 def s_h2():
-    """küçük benekli yavru yakın plan"""
-    W = dere(2.0, .055, 1.45, 1500, (5, 4), (.03, .13), iri=6, akn=120); k = Ala('k', .50, genc=True, parr=.55); S = ASuru(7, .9, 2.2, genc=True, parr=.55, mats=k.mats)
-    def fr(t, u): q = sm(u); k.pose(t, .9, 2.2, pec=.6); k.at((.02 + .02 * math.sin(t * 2.4), 0, .80 + .015 * math.sin(t * 3)), PI + .25 - .2 * q, .04); suru_yol(S, t * .3, (.3, 1.3, .75), PI, .1, (1.3, .5, .3), L=(.36, .46)); c = (lerp(-.42, -.05, q), lerp(-1.22, -1.02, q), .86); camera(c, (.05, 0, .80), 35); W.tick(t, c, 2.2)
+    """zaman geriye: aynı kadrajda gümüş balık küçülür, benekleri geri gelir"""
+    W = dere(2.0, .05, 1.45, 1300, (5, 4), (.04, .14), iri=5, akn=160, rays=3); k = Ala('k', 1., gum=1., parr=.45); sp = spot((-1.2, -2., 2.2), (0, 0, .95), 26, .6, (1, .96, .88))
+    def fr(t, u): q = sm((u - .08) / .80); k.gum(1 - sm((u - .10) / .55)); s = lerp(1.10, .46, q); k.root.scale = (s,) * 3; k.pose(t, .9, 2.3, pec=.6); k.at((.02, 0, .95 + .02 * math.sin(t * 3)), PI + lerp(-.45, .22, q), .03); c = (lerp(.25, -.10, q), lerp(-2.35, -1.25, q), lerp(1.12, .98, q)); camera(c, (lerp(.10, .04, q), 0, .95), 34); W.tick(t, c, -2.6)
     return fr
 def s_ad():
     """tanıtım: iri gümüş alabalık yavaşça döner"""
@@ -40,9 +49,10 @@ def s_ad():
     def fr(t, u): q = sm(u); k.pose(t, .8, 1.5, pec=.6); k.at((.04, 0, 1.22 + .03 * math.sin(t * 2)), PI + lerp(.95, .12, q), .03); c = (0, lerp(-2.35, -2.10, q), lerp(1.05, 1.28, q)); camera(c, (.10, 0, 1.22), 35); W.tick(t, c, 1.6)
     return fr
 def s_rize():
-    """haritadan Rize'ye iniş"""
-    W = harita_set('tr'); x, y = W.xy(40.99, 41.15); a, b = W.xy(35.3, 39.0); o = yazi('Rize', (x - .06, y - .25), .20, .32); o2 = yazi('KARADENİZ', (x - .5, y + .42), .13, .3); ig = kure(.040, isik('ig', (1., .20, .12), 3.), 24); ig.location = (x, y, .10)
-    def fr(t, u): q = sm(min(1, u * 1.25)); W.kis.outputs[0].default_value = 0.; s = max(1e-3, sm((q - .45) / .3)); o.scale = o2.scale = (s,) * 3; ig.scale = (s * (1 + .18 * math.sin(t * 7)),) * 3; d = math.exp(lerp(math.log(15.5), math.log(3.0), q)); w = (d - 3.0) / 12.5; tx, ty = lerp(x - .05, a, w), lerp(y, b, w); camera((tx, ty - d * .22, d * .95), (tx, ty, 0), 36)
+    """sınır çizgileri net Türkiye; Rize ili yanar, kamera iner"""
+    W = harita2(); x, y = W.xy(40.99, 41.15); a, b = W.xy(35.5, 39.6); ar, g_ = new_mat('arka'); finish(g_, pbr(g_, (.075, .085, .092, 1), .9, None, .1)); mesh('arka', np.array([[-30, -30, -.02], [30, -30, -.02], [30, 30, -.02], [-30, 30, -.02]], float), np.array([[0, 1, 2, 3]]), ar); o = yazi('Rize', (x - .02, y - .45), .17, .16); o2 = yazi('KARADENİZ', (x - .62, y + .40), .11, .16)
+    def fr(t, u):
+        q = sm((u - .16) / .62); d = math.exp(lerp(math.log(18.2), math.log(3.3), q)); w = (d - 3.3) / 14.9; tx, ty = lerp(x - .06, a, w), lerp(y - .02, b, w); k = d / 1000; W.ic(k * .62, .004); W.dk(k * 1.9, .006); W.ds(k * 1.0, .009); yan = sm((u - .30) / .22); W.par.outputs[0].default_value = yan * (.80 + .14 * math.sin(t * 6)); W.rz(k * 1.5 * yan + 1e-6, .012); s = max(1e-3, sm((q - .62) / .3)); o.scale = o2.scale = (s,) * 3; camera((tx, ty - d * .16, d * .97), (tx, ty, 0), 36)
     return fr
 def s_vadi():
     """kamera köprünün altından ormanlı vadiye süzülür"""
@@ -50,13 +60,14 @@ def s_vadi():
     def fr(t, u): W.tick(t, .9); q = sm(u) * .5 + u * .5; y = lerp(-9.5, -3.0, q); c = (float(W.cx(y)) + lerp(-.9, .1, q), y, lerp(3.1, 1.75, q)); camera(c, (float(W.cx(9)) , 14, lerp(3.6, 3.3, q)), 27)
     return fr
 def s_dogum():
-    """çakıl aralığından çıkan keseli yavrular"""
-    W = dere(3.6, .065, 1.35, 520, (4, 3.4), (.22, .62), iri=0, amp=.2, akn=90, bos=((0, .0, .75),)); H = Larva('h', .62); L = [H] + [Larva(f'l{i}', .56, False, H.m) for i in range(6)]; em = H.m['h'].node_tree.nodes['EM'].inputs[1]; em.default_value = .0; H.p[-1][0].hide_render = True; ym = cam_mat('ym', (1., .50, .16), .42, 1., .85); q = np.random.default_rng(4); Zg = lambda x, y: float(W.Z(np.array([x]), np.array([y]))[0])
-    for x, y in ((-.30, .10), (-.12, .28), (.26, .22), (.42, -.02), (.06, .46), (-.48, .34), (.55, .38)): o = kure(.125, ym, 28); o.location = (x, y, Zg(x, y) + .14)
-    P = [(-.02, -.22, .70, 0.), (.40, .10, .95, .25), (-.42, .12, 1.05, .45), (.15, .5, 1.25, .1), (-.55, .6, .75, .7), (.62, .55, .62, .6), (-.10, .85, 1.45, .35)]
+    """çakılların arasından, alçaktan yukarı bakış: kehribar yavrular ışığa doğru çıkar"""
+    W = dere(3.4, .055, 1.55, 420, (4, 3.4), (.22, .55), iri=0, amp=.2, akn=70, bos=((0, .1, .80), (0, -1.2, .75)), rays=14); ym = cam_mat('ym', (1., .42, .12), .50, 1., .8); q = np.random.default_rng(4); Zg = lambda x, y: float(W.Z(np.array([x]), np.array([y]))[0]); mt = dict(b=cam_mat('ab', (.98, .74, .42), .34, .95, .75), f=cam_mat('af', (.95, .80, .52), .12, .5, .7), y=doku('ay', (1., .36, .06)), e=simple_mat('ag', (.004, .005, .008), .08, caus=False), i=doku('ai', (.50, .26, .10)), h=isik('ah', (.9, .6, .2), 0.)); L = [Larva('h', .74, False, mt)] + [Larva(f'l{i}', .60, False, mt) for i in range(5)]
+    kayalar(((-1.02, -.25, .12, .62), (1.05, -.10, .10, .66), (-.55, 1.0, .05, .55), (.72, 1.25, .05, .60)))
+    for x, y in ((-.30, -.42), (-.10, -.50), (.12, -.40), (.32, -.46), (.02, -.22), (-.22, -.18), (.26, -.16)): o = kure(.095, ym, 28); o.location = (x, y, Zg(x, y) + .10)
+    P = [(.02, .10, 1.10, .0, .2), (.42, .45, 1.50, .35, 2.6), (-.42, .55, 1.35, .6, .6), (.12, 1.0, 1.95, .1, 3.3), (-.30, .95, .95, 1.0, 2.9), (.55, .20, .85, 1.3, .1)]
     def fr(t, u):
-        for i, (l, p) in enumerate(zip(L, P)): k = sm((t + .9 - p[3]) / 2.0); l.pose(t + i * .3, .7 + .5 * max(0, math.sin(t * 3 + i)), 3.6); l.at((p[0] + .03 * math.sin(t * 2 + i), p[1], lerp(.10, p[2], k)), PI * (i % 2) + .3 * math.sin(i * 2.), lerp(1.0, .15, k))
-        c = (lerp(-.25, .18, u), lerp(-1.95, -1.65, u), lerp(.78, 1.0, u)); camera(c, (.02, .12, lerp(.50, .66, u)), 35); W.tick(t, c, 1.)
+        for i, (l, p) in enumerate(zip(L, P)): k = sm((t + .75 - p[3]) / 2.4); l.pose(t + i * .3, 1.1, 3.4); l.at((p[0] * (.35 + .65 * k) + .05 * math.sin(t * 2.2 + i), p[1] - .25 * (1 - k), lerp(.12, p[2], k)), p[4] + .35 * math.sin(t * 1.3 + i), lerp(1.25, .55, k))
+        c = (lerp(-.18, .16, u), lerp(-1.75, -1.55, u), lerp(.36, .42, u)); camera(c, (.02, .25, lerp(.78, 1.02, sm(u))), 29); W.tick(t, c, .8)
     return fr
 def s_benek():
     """kamera benekli yanında baştan kuyruğa süzülür"""
@@ -64,12 +75,16 @@ def s_benek():
     def fr(t, u): q = sm(u); k.pose(t, .55, 1.8, pec=.7); k.at((0, 0, .92), PI + .06, 0); c = (lerp(-1.15, .10, q), lerp(-1.42, -2.0, q), lerp(1.08, .98, q)); camera(c, (lerp(-.02, .06, q), 0, .92), 34); W.tick(t, c, 1.8)
     return fr
 def s_yavru():
-    """yavrular akıntıda yem bekler, giderek büyür"""
-    W = dere(1.7, .055, 1.45, 1900, (5, 4), (.05, .16), iri=8, akn=240); S = ASuru(20, 1., 2.6, genc=True, parr=.45); q = np.random.default_rng(4); P = q.uniform(-1, 1, (20, 3)) * [1.0, .95, .34]; ph = q.uniform(0, 6.28, 20); cayir(W.Z, 500, (4, 1.4), (0, 2.8), (.4, .9), col=((.02, .07, .015), (.12, .32, .06)), w0=.02); k = Ala('k', 1., genc=True, parr=.45, mats=S.mats)
+    """üstten bakış: kayanın ardında akıntıdan korunan yavrular, geçen yapraklar ve mevsimler; balıklar büyür"""
+    W = dere(4.2, .030, 1.35, 800, (4.5, 4), (.05, .15), c=(0, .3), iri=0, akn=260, rays=3); kayalar(((-1.02, .10, .12, .78), (1.25, 1.15, .08, .52), (1.15, -1.25, .05, .42), (-1.3, 1.9, .1, .6))); k = Ala('k', 1., genc=True, parr=.45); K2 = [Ala(f'k{i}', 1., genc=True, parr=.45, mats=k.mats) for i in range(4)]; P = [(.42, .55, .80, .62), (.10, -.52, .85, .55), (.50, 1.05, .70, .50), (-.45, 1.05, .75, .56)]; q = np.random.default_rng(6); G = [doku(f'yp{i}', c, .6, .25) for i, c in enumerate(((.85, .30, .04), (.90, .55, .06), (.40, .50, .08)))]; a = np.linspace(0, PI, 9); Y = []
+    e = np.stack([np.linspace(-1, 1, 9), .42 * np.sin(a) ** .8, .10 * np.cos(a * 2)], -1); V = np.vstack([e, e * [1, -1, 1]]); F = np.array([[i, i + 1, i + 10, i + 9] for i in range(8)])
+    for i in range(26): o = mesh('yp', V * q.uniform(.045, .085), F, G[0 if i % 5 < 2 else (1 if i % 5 < 4 else 2)]); Y.append((o, q.uniform(-2.6, 2.6), q.uniform(-1.3, 1.6), q.uniform(1.0, 2.1), q.uniform(.55, .95), q.uniform(0, 6.28, 3)))
+    sp = spot((.6, -1.2, 4.0), (0, 0, .8), 420, .7, (1, .9, .75))
     def fr(t, u):
-        g = lerp(.17, .46, sm(u)); k.pose(t, .9, 2.4, pec=.6); k.root.scale = (g * 1.12,) * 3; k.at((-.02 + .05 * math.sin(t * 1.7), -.45, .80 + .03 * math.sin(t * 2.3)), PI + .12 * math.sin(t * 1.3), .05)
-        for i in range(20): S.set(i, t, (P[i, 0] + .09 * math.sin(t * 1.4 + ph[i]), .55 + P[i, 1], .80 + P[i, 2] + .05 * math.sin(t * 1.9 + ph[i])), PI + .22 * math.sin(t * .9 + ph[i]), .08 * math.sin(t + ph[i]), g * (.8 + .3 * math.sin(ph[i]) ** 2))
-        c = (lerp(-.35, .2, u), -1.95, .95); camera(c, (0, .15, .80), 34); W.tick(t, c, 2.6)
+        g = lerp(.50, 1.02, sm(u)); w = sm((u - .25) / .5); sp.data.color = (1, lerp(.72, .97, w), lerp(.42, .90, w)); k.root.scale = (g,) * 3; k.pose(t, 1., 2.3, pec=.9); k.at((.02 + .04 * math.sin(t * 1.7), .02 + .05 * math.sin(t * 1.1), .95), PI + .10 * math.sin(t * 1.4), .04)
+        for i, (o, p) in enumerate(zip(K2, P)): o.root.scale = (g * p[3],) * 3; o.pose(t + i * .37, 1., 2.4, pec=.7); o.at((p[0] + .06 * math.sin(t * 1.5 + i * 2), p[1] + .06 * math.sin(t * 1.2 + i), p[2]), PI + .16 * math.sin(t * 1.3 + i * 1.7), .03)
+        for o, x, y, z, v, r in Y: o.location = ((x + v * t + 2.6) % 5.2 - 2.6, y + .10 * math.sin(t * 1.5 + r[0]), z + .05 * math.sin(t * 2 + r[1])); o.rotation_euler = (.5 * math.sin(t * 1.6 + r[0]), .5 * math.sin(t * 1.9 + r[1]), r[2] + .6 * t)
+        c = (lerp(-.10, .12, u), lerp(-1.42, -1.10, u), lerp(2.35, 2.75, u)); camera(c, (.05, .12, .85), 33); W.tick(t, c, -2.4)
     return fr
 def s_acaba():
     """küçük balık, önünde açılan derin maviye bakar"""
@@ -77,9 +92,9 @@ def s_acaba():
     def fr(t, u): q = sm(u); k.pose(t, .9, 2.4, pec=.8); k.at((lerp(-.20, .06, q), lerp(-.75, -.15, q), 1.02 + .03 * math.sin(t * 2.2)), PI / 2 - 1.02 + .12 * math.sin(t * 1.5), .02); B.pose(t, .9, 1.3); B.at((lerp(2.3, -1.2, u), 6.2, 1.9), PI - .1, 0); c = (lerp(-.42, -.30, u), lerp(-2.05, -1.60, q), 1.22); camera(c, (.06, .9, 1.12), 32); W.tick(t, c)
     return fr
 def s_hazir():
-    """solungaç yakın plan: su içeri girer, vücut değişmeye başlar"""
-    W = dere(2.4, .07, 1.15, 700, (5, 4), (.05, .15), iri=5, akn=120); k = Ala('k', 1., genc=True); n = 170; q = np.random.default_rng(2); ph = q.random(n); sg = q.choice([-1, 1], n); zz = q.normal(0, .016, n); pt = isik('tuz', (.55, .92, 1.), 3.2); r = .0028; tet = np.array([[1, 0, -.7], [-1, 0, -.7], [0, 1, .7], [0, -1, .7]]) * r; po = mesh('pt', np.zeros((n * 4, 3)), (np.array([[0, 1, 2], [0, 3, 1], [0, 2, 3], [1, 3, 2]])[None] + np.arange(n)[:, None, None] * 4).reshape(-1, 3), pt, parent=k.root); X = PchipInterpolator([0, .3, .5, .75, 1], [.60, .41, .31, .19, -.12]); Y = PchipInterpolator([0, .3, .5, .75, 1], [0, .004, .030, .072, .095])
-    def fr(t, u): k.pose(t, .45, 1.6, pec=.7); k.at((-.05, 0, 1.05), PI + .30, .02); k.gum(lerp(0, .30, sm(u))); p = (t * .55 + ph) % 1; w = sm(t / .4); setco(po, (np.stack([X(p), sg * Y(p), -.012 + zz * (1 + 1.8 * p)], -1)[:, None] + tet[None] * w).reshape(-1, 3)); c = (lerp(-1.05, -.50, u), lerp(-1.45, -1.66, u), 1.12); camera(c, (-.06, 0, 1.045), 35); W.tick(t, c, 2.)
+    """kamera balığın burnundan yanına döner; gövde solmaya başlar"""
+    W = dere(2.6, .055, 1.35, 1200, (6, 5), (.05, .16), iri=8, akn=120, rays=4); k = Ala('k', 1., genc=True); sp = spot((-1.2, -2.4, 2.6), (0, 0, 1.1), 34, .7, (1, .96, .88))
+    def fr(t, u): q = sm(u); k.pose(t, .7, 1.7, pec=.9); k.at((0, 0, 1.08 + .02 * math.sin(t * 2)), PI, .03); k.gum(lerp(0, .34, sm((u - .3) / .7))); a = lerp(math.radians(196), math.radians(262), q); R = lerp(1.55, 2.0, q); c = (R * math.cos(a) + .05, R * math.sin(a), lerp(1.34, 1.16, q)); camera(c, (lerp(-.05, .08, q), 0, 1.07), 33); W.tick(t, c, 2.)
     return fr
 def s_gumus():
     """dönüşüm: benekler solar, gövde gümüşe döner"""
@@ -134,9 +149,19 @@ def s_tirman():
         c = (lerp(1.55, 1.10, u), lerp(-1.25, -1.05, u), 1.32); camera(c, (-.75, .02, .92), 30); W.tick(t, c, 7.)
     return fr
 def s_engel():
-    """aşağıdan bakış: balıklar basamağın üstünden geçer"""
-    W = orselale(gr=(.45, .65, 0)); A = ucus(((-.30, 1.75, -.20, 1.0, 1.1), (.55, 1.6, .75, .85, .95), (1.0, 1.6, -.70, .8, .9), (1.45, 1.6, .20, .95, 1.0)), W)
-    def fr(t, u): A(t, .60); c = (lerp(3.1, 2.7, u), lerp(-1.55, -1.25, u), lerp(.32, .50, u)); camera(c, (lerp(.35, -.15, sm(u)), -.05, lerp(1.10, 1.45, sm(u))), 27)
+    """köpüklü taşlık: balık iki kaya arasındaki eşiği aşar, arkasından ikincisi gelir"""
+    ye = 14.6; es = lambda y: .42 * smooth(y, ye - .10, ye + .55); W = dvadi(70, elev=44, rot=25, gr=(-.45, .35, 0), gunes=5.0, ince=(11.5, 18.5)); Xw, Yw = W.g; cxe = float(W.cx(ye)); rm = tas_mat('esik', .8, .55); q = np.random.default_rng(8); ST = W.so.data.attributes['st']
+    for o in list(bpy.data.objects):
+        if o.name.startswith('ky') and 11 < o.location.y < 20 and abs(o.location.x - float(W.cx(o.location.y))) < 2.4: o.hide_render = True
+    for i, (dx, dy, r, dz) in enumerate(((-1.10, .15, .72, .25), (1.18, .30, .78, .28), (-2.3, .5, .9, .3), (2.4, .1, .85, .2), (-.52, .50, .30, .12), (.62, .62, .30, .14), (-1.5, -2.2, .40, .0), (1.7, -1.7, .45, .0), (.3, 2.6, .55, .55), (-1.6, 2.4, .6, .5))): me = ico(5, i + 60, (1, .9, .75), .5); me.materials.append(rm); o = bpy.data.objects.new('es', me); bpy.context.scene.collection.objects.link(o); o.scale = (r,) * 3; o.location = (cxe + dx, ye + dy, float(W.eg(ye)) + dz); o.rotation_euler = (0, 0, i * 1.3)
+    n = 640; tet, tf = damla_ag(); nt = len(tet); dm = simple_mat('damla', (.85, .93, .95), .1, emis=((.8, .9, .95, 1), .25)); sp = mesh('sp', np.zeros((n * nt, 3)), (tf[None] + np.arange(n)[:, None, None] * nt).reshape(-1, 3), dm); dv = np.stack([q.normal(0, .55, n), q.normal(-.55, .4, n), q.uniform(.4, 1.9, n)], -1); lf = q.uniform(.4, .8, n); ph = q.random(n); bx = q.uniform(-.75, .75, n); rr = q.uniform(.004, .012, n); taban = es(Yw); kop = np.exp(-((Yw - ye + .25) / .55) ** 2) * (np.abs(Xw - cxe) < 2.6)
+    A = Ala('a', 1.25, gum=1.); B = Ala('b', 1.05, gum=1., mats=A.mats); isk = spot((cxe + 1.6, ye + 2.4, 3.2), (cxe, ye, 1.1), 150, .9, (1, .97, .92))
+    def yol(t, t0, x0):
+        y = ye - 1.75 + 1.25 * (t - t0); w = clamp01((y - (ye - .75)) / 1.7); z = float(W.eg(y)) + float(es(y)) + .10 + .62 * 4 * w * (1 - w) * (1 if 0 < w < 1 else 0); return np.array([cxe + x0 + .05 * math.sin(t * 3), y, z + .02 * math.sin(t * 6)])
+    def fr(t, u):
+        W.ek = lambda a, b: taban + .05 * kop * np.sin(a * 9 + t * 11) + .05 * kop * np.sin(b * 12 + t * 9); W.tick(t, 1.); st = W.stb.copy(); st[..., 2] = np.clip(st[..., 2] + .95 * kop, -.1, 1.1); ST.data.foreach_set('vector', st.astype(np.float32).ravel())
+        for k, t0, x0 in ((A, .0, -.05), (B, 1.45, .22)): p = yol(t, t0, x0); v = yol(t + .03, t0, x0) - yol(t - .03, t0, x0); k.pose(t + x0, 1.5, 3.1, turn=.35 * math.sin(t * 4), pec=.5); k.at(p, PI / 2 + .08 * math.sin(t * 5), math.atan2(v[2], v[1]) * .85 + .05, .10 * math.sin(t * 5))
+        a = (t / lf + ph) % 1 * lf; p = np.stack([cxe + bx, ye - .28 + .12 * np.sin(bx * 9), np.full(n, float(W.eg(ye)) + .12)], -1) + dv * a[:, None]; p[:, 2] -= 3.4 * a ** 2; setco(sp, (p[:, None] + tet[None] * (rr * (1 - .4 * a / lf))[:, None, None]).reshape(-1, 3)); e = sm(u); z0 = float(W.eg(ye)); c = (cxe + lerp(2.45, 2.15, e), ye - lerp(1.75, 1.10, e), z0 + lerp(.66, .95, e)); camera(c, (cxe - .02, ye + lerp(-.62, .30, e), z0 + lerp(.62, .84, e)), 25)
     return fr
 def s_kazi():
     """dişi yan dönüp kuyruğuyla çakılı savurur"""
@@ -184,12 +209,9 @@ def s_kalan():
     def fr(t, u): q = sm((u - .30) / .30) - .75 * sm((u - .66) / .3); p = np.array([lerp(.16, -.18, q), -.12, lerp(.62, .98, q)]); k.pose(t, .8 + .8 * math.sin(PI * clamp01((u - .25) / .5)), 2.6, pec=.7); k.at(p, PI + .22, lerp(.02, .42, math.sin(PI * clamp01((u - .28) / .42)))); w = clamp01(u / .56); b.location = (lerp(-1.1, -.50, w), -.18, lerp(1.24, 1.12, w)); b.hide_render = u > .56; c = (lerp(-.35, -.05, u), lerp(-1.75, -1.60, u), .90); camera(c, (0, 0, .78), 34); W.tick(t, c, 3.)
     return fr
 def s_omur():
-    """alçaktan yukarı bakış: benekli dere balıkları, üstlerinde parlayan yüzey"""
-    W = dere(1.55, .045, 1.6, 1500, (5, 4), (.04, .13), iri=4, akn=170, rays=16); k = Ala('k', .80); S = ASuru(6, .9, 2.0, mats=k.mats); P = [(.62, .95, 1.12), (-.75, 1.1, .92), (.15, 1.75, 1.2), (-1.2, 1.9, 1.1), (1.2, 2.0, .95), (-.2, 2.7, 1.05)]; cayir(W.Z, 420, (3, .9), (0, 2.3), (.35, .8), col=((.02, .07, .015), (.14, .34, .06)), w0=.018)
-    def fr(t, u):
-        k.pose(t, .9, 2.0, pec=.7); k.at((lerp(.14, -.12, u), 0, 1.0 + .02 * math.sin(t * 2)), PI + lerp(-.30, .25, sm(u)), .03)
-        for i, p in enumerate(P): S.set(i, t, (p[0] + .10 * math.sin(t * .9 + i), p[1], p[2]), PI + .25 * math.sin(t * .8 + i * 2), 0, .58)
-        c = (lerp(.35, -.35, u), -1.62, .52); camera(c, (0, .1, .98), 32); W.tick(t, c, 1.8)
+    """benekli balık kayaların arasındaki sakin suda; kamera çevresinde döner"""
+    W = dere(2.3, .05, 1.5, 1500, (5, 4), (.04, .14), iri=3, akn=120, rays=8); kayalar(((-1.5, .95, .15, .75), (1.55, 1.2, .1, .8))); k = Ala('k', .92); k2 = Ala('k2', .62, mats=k.mats); sp = spot((1.4, -2.2, 2.2), (0, 0, .95), 40, .7, (1, .90, .70))
+    def fr(t, u): e = sm(u); k.pose(t, .8, 1.8, pec=.8); k.at((.04, 0, .98 + .02 * math.sin(t * 2)), PI + .10 * math.sin(t * 1.1), .02); k2.pose(t, .8, 2.1, pec=.7); k2.at((lerp(.95, .55, e), .62, .72), PI + .2 * math.sin(t * .9), .02); a = lerp(math.radians(308), math.radians(248), e); c = (1.85 * math.cos(a), 1.85 * math.sin(a), lerp(1.25, .98, e)); camera(c, (.08, 0, .98), 33); W.tick(t, c, 1.)
     return fr
 def s_ikisi():
     """aynı karede: küçük benekli ve kocaman gümüş"""
