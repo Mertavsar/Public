@@ -61,7 +61,7 @@ def s_dogum():
 def s_benek():
     """kamera benekli yanında baştan kuyruğa süzülür"""
     W = dere(2.0, .05, 1.5, 900, (5, 4), (.04, .14), iri=6, akn=60); k = Ala('k', 1., genc=True, parr=.5); sp = spot((-.8, -1.6, 2.0), (0, 0, .9), 38, .7, (1, .95, .85))
-    def fr(t, u): q = sm(u); k.pose(t, .55, 1.8, pec=.7); k.at((0, 0, .92), PI + .06, 0); c = (lerp(-.40, .12, q), lerp(-.98, -1.30, q), .98); camera(c, (lerp(-.27, .02, q), 0, .92), 34); W.tick(t, c, 1.8)
+    def fr(t, u): q = sm(u); k.pose(t, .55, 1.8, pec=.7); k.at((0, 0, .92), PI + .06, 0); c = (lerp(-1.15, .10, q), lerp(-1.42, -2.0, q), lerp(1.08, .98, q)); camera(c, (lerp(-.02, .06, q), 0, .92), 34); W.tick(t, c, 1.8)
     return fr
 def s_yavru():
     """yavrular akıntıda yem bekler, giderek büyür"""
@@ -79,7 +79,7 @@ def s_acaba():
 def s_hazir():
     """solungaç yakın plan: su içeri girer, vücut değişmeye başlar"""
     W = dere(2.4, .07, 1.15, 700, (5, 4), (.05, .15), iri=5, akn=120); k = Ala('k', 1., genc=True); n = 170; q = np.random.default_rng(2); ph = q.random(n); sg = q.choice([-1, 1], n); zz = q.normal(0, .016, n); pt = isik('tuz', (.55, .92, 1.), 3.2); r = .0028; tet = np.array([[1, 0, -.7], [-1, 0, -.7], [0, 1, .7], [0, -1, .7]]) * r; po = mesh('pt', np.zeros((n * 4, 3)), (np.array([[0, 1, 2], [0, 3, 1], [0, 2, 3], [1, 3, 2]])[None] + np.arange(n)[:, None, None] * 4).reshape(-1, 3), pt, parent=k.root); X = PchipInterpolator([0, .3, .5, .75, 1], [.60, .41, .31, .19, -.12]); Y = PchipInterpolator([0, .3, .5, .75, 1], [0, .004, .030, .072, .095])
-    def fr(t, u): k.pose(t, .45, 1.6, pec=.7); k.at((-.05, 0, 1.05), PI + .30, .02); k.gum(lerp(0, .30, sm(u))); p = (t * .55 + ph) % 1; w = sm(t / .4); setco(po, (np.stack([X(p), sg * Y(p), -.012 + zz * (1 + 1.8 * p)], -1)[:, None] + tet[None] * w).reshape(-1, 3)); c = (lerp(-.62, -.46, u), lerp(-1.12, -.98, u), 1.12); camera(c, (-.27, 0, 1.045), 35); W.tick(t, c, 2.)
+    def fr(t, u): k.pose(t, .45, 1.6, pec=.7); k.at((-.05, 0, 1.05), PI + .30, .02); k.gum(lerp(0, .30, sm(u))); p = (t * .55 + ph) % 1; w = sm(t / .4); setco(po, (np.stack([X(p), sg * Y(p), -.012 + zz * (1 + 1.8 * p)], -1)[:, None] + tet[None] * w).reshape(-1, 3)); c = (lerp(-1.05, -.50, u), lerp(-1.45, -1.66, u), 1.12); camera(c, (-.06, 0, 1.045), 35); W.tick(t, c, 2.)
     return fr
 def s_gumus():
     """dönüşüm: benekler solar, gövde gümüşe döner"""
