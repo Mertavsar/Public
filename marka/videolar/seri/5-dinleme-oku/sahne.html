@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><link rel="stylesheet" href="/ortak/motor.css"><script src="/kit/vendor/gsap.min.js"></script><script src="/ortak/motor.js"></script>
+<style>
+#s{--altk:#1d2a1f;--altv:#ffe14d;background:#ff7f5c}
+.t{color:#1d2a1f}.gl{filter:drop-shadow(0 14px 0 rgba(60,15,5,.22))}
+.blm{background:#e4f7c5;border-radius:54px 54px 54px 10px;height:210px;display:flex;align-items:center;gap:30px;padding:0 44px}
+.oyn{width:0;height:0;border:solid transparent;border-width:44px 0 44px 70px;border-left-color:#1d2a1f;flex:none}
+.sr{font-size:60px;color:#1d2a1f}
+.kgt{background:#fffdf2;color:#1d2a1f;font:400 74px/1.2 El;padding:60px 64px}
+.kart{background:#fffdf2;padding:36px 44px 38px;color:#1d2a1f}
+.kart .an{font-size:150px}
+</style>
+<div id="s">
+<svg class="k" id="zem" width="1080" height="1920"></svg>
+<div id="h"><div class="a an t" id="ba" style="left:62px;top:230px;font-size:262px;line-height:.98"><span style="display:inline-block" id="dn">DİNLEME</span><br><span style="color:#fffdf2;display:inline-block" id="ok">OKU</span></div></div>
+<div class="a gl" id="uz" style="left:70px;top:850px"><div class="blm" id="bal"><div class="oyn"></div><svg id="dl" height="150"></svg><div class="sr" id="sr">5:00</div></div></div>
+<div id="mk"><div class="a an t" id="buzz" style="left:62px;top:240px;font-size:290px;color:#fffdf2">BUZZ</div><div class="a el t" id="bed" style="left:640px;top:290px;font-size:86px;line-height:1">bedava,<br>açık kaynak</div>
+<svg class="a gl" id="mak" style="left:140px;top:660px;overflow:visible" width="800" height="430"><rect x="0" y="60" width="800" height="330" rx="44" fill="#1d2a1f"/><rect x="60" y="20" width="680" height="70" rx="20" fill="#33473a"/><rect x="110" y="42" width="580" height="26" rx="13" fill="#0c130e"/><circle cx="150" cy="230" r="58" fill="#ffe14d" id="t1"/><circle cx="150" cy="230" r="20" fill="#1d2a1f"/><circle cx="650" cy="230" r="58" fill="#ffe14d"/><circle cx="650" cy="230" r="20" fill="#1d2a1f"/><rect x="250" y="160" width="300" height="140" rx="16" fill="#0c130e"/><g id="gst"></g><rect x="70" y="350" width="660" height="26" rx="13" fill="#0c130e"/></svg>
+<div class="a" style="left:190px;top:1023px;width:700px;height:900px;overflow:hidden"><div class="kgt" id="cikan" style="width:700px;height:760px;font-size:62px;padding:44px 50px"></div></div></div>
+<div id="ev"><div class="a an t" style="left:62px;top:230px;font-size:200px;line-height:1" id="evb">SENDE<br><span style="color:#fffdf2">KALIYOR</span></div>
+<svg class="a gl" id="lap" style="left:170px;top:720px;overflow:visible" width="740" height="480"><rect x="60" width="620" height="390" rx="28" fill="#1d2a1f"/><rect x="88" y="28" width="564" height="334" rx="8" fill="#e4f7c5"/><path d="M0 390H740L700 446H40Z" fill="#33473a"/><g id="lbar"></g></svg>
+<svg class="a gl" id="wifi" style="left:690px;top:560px;overflow:visible" width="260" height="230" viewBox="0 0 260 230"><g fill="none" stroke="#1d2a1f" stroke-width="28" stroke-linecap="round"><path d="M20 90A160 160 0 0 1 240 90"/><path d="M62 138A100 100 0 0 1 198 138"/></g><circle cx="130" cy="192" r="24" fill="#1d2a1f"/><path id="cz" d="M20 215L240 15" stroke="#fffdf2" stroke-width="34" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/></svg></div>
+<div id="uc"></div>
+<div id="vid"><div class="a an t" style="left:62px;top:230px;font-size:190px;line-height:1" id="vb">ALTYAZIN<br><span style="color:#fffdf2">DA HAZIR</span></div><div class="a gl kgt" id="srt" style="left:70px;top:690px;width:900px;font-size:58px;padding:40px 54px 48px"></div></div>
+<div id="ip"><div class="a an t" style="left:62px;top:230px;font-size:190px;line-height:1.12" id="ib">İKİ ŞEYE<br><span style="color:#fffdf2">DİKKAT</span></div><div class="a gl kart" id="i1" style="left:70px;top:680px"><div class="el" style="font-size:66px;line-height:1.2">dil ayarı</div><div class="an" style="font-size:140px;line-height:1.25">TÜRKÇE</div></div><div class="a gl kart" id="i2" style="left:250px;top:960px"><div class="el" style="font-size:66px;line-height:1.2">bunu düzelt</div><div class="an" style="font-size:112px"><span id="yan" style="position:relative">YUS UF</span> <span id="dgr" style="color:#ff5a36">YUSUF</span></div></div></div>
+<div id="sn"><div class="a an t" id="sb" style="left:62px;top:230px;font-size:190px;line-height:1">UZUN SES<br><span style="color:#fffdf2">ATANA</span></div><div id="yg"></div></div>
+</div>
+<script>
+const R=rs(7),BR=[...Array(400)].map((_,i)=>18+118*Math.abs(Math.sin(i*.31)*Math.sin(i*.083+1))*(.35+.65*R()));
+const bars=(n,h=150,w=9,g=8,c='#1d2a1f')=>[...Array(n)].map((_,i)=>`<rect class="br" x="${i*(w+g)}" y="${(h-BR[i])/2}" width="${w}" height="${BR[i]}" rx="${w/2}" fill="${c}"/>`).join('');
+kur(()=>{
+ const zb=[...Array(28)].map((_,i)=>`<rect class="zb" x="${i*40-10}" width="22" rx="11" fill="#ff9473"/>`).join('');$('#zem').innerHTML=zb;const zn=$$('.zb');FR.push(t=>zn.forEach((e,i)=>{const h=70+330*Math.abs(Math.sin(i*.55+t*1.1)*Math.cos(i*.21-t*.7));e.setAttribute('height',h);e.setAttribute('y',1660-h/2)}));const dl=$('#dl');dl.innerHTML=bars(400);const bN=$$('.br',dl);
+ // satir 0: balon uzadikca uzar, OKU deyince yirtilip yazi olur
+ const ok=W(0,'oku');goster('#h',0,S(1));goster('#uz',0,ok);
+ FR.push(t=>{if(t>S(1)+2)return;const w=t<S(1)?lerp(560,3600,ss(.1,ok-.1,t)):900;dl.setAttribute('width',w);const x=t<S(1)?-ss(.5,ok,t)*2650:0;$('#bal').style.transform=`translateX(${x}px)`;$('#bal').style.width=(w+270)+'px';bN.forEach((e,i)=>{if(i*17>w+40||i*17<-x-400)return;const k=BR[i]*(1+.35*Math.sin(t*14+i*.9));e.setAttribute('height',k);e.setAttribute('y',(150-k)/2);e.setAttribute('fill',i*17<t*130?'#ff5a36':'#1d2a1f')});const s=Math.floor(300-t*3);$('#sr').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')});
+ tl.fromTo('#dn',{scale:1},{scale:.96,duration:.1,repeat:1,yoyo:true},W(0,'dinleme'));ses(W(0,'dinleme'),'damga');
+ const cz=document.createElement('div');cz.className='a';cz.style.cssText='left:0;top:46%;height:34px;width:100%;background:#ff3a1c;transform-origin:0 50%;transform:scaleX(0)';$('#dn').style.position='relative';$('#dn').append(cz);tl.fromTo(cz,{scaleX:0},{scaleX:1.04,duration:.22,ease:'power2.out'},W(0,'dinleme')+.1);
+ tl.fromTo('#ok',{scale:1},{scale:1.32,duration:.3,ease:'back.out(3)',transformOrigin:'0 60%'},ok);ses(ok,'pop');
+ // OKU'dan sonra okunan kagit
+ const o=document.createElement('div');o.className='a kgt gl';o.style.cssText='left:90px;top:800px;width:880px;z-index:3';o.innerHTML='“Akşama ekmek al,<br>ben geç kalırım.”';$('#h').append(o);goster(o,ok,S(1));pat(o,ok,{r:-2,ses:'kagit',y:200});
+ // satir 1: makine
+ goster('#mk',S(1),S(2));pat('#buzz',W(1,'Buzz')-.05,{r:-3});pat('#bed',W(1,'bedava'),{r:3});kay('#mak',S(1),{y:900},{},.5);ses(S(1),'vu');
+ const at=W(1,'Sesi')-.1,ya=W(1,'yazıya')-.15;const g=document.createElement('div');g.className='a gl';g.style.cssText='left:240px;top:500px';g.innerHTML='<div class="blm" style="height:150px;padding:0 34px"><div class="oyn" style="border-width:30px 0 30px 48px;border-left-color:#1d2a1f"></div><svg width="300" height="100">'+bars(18,100)+'</svg><div class="sr" style="font-size:50px">5:00</div></div>';$('#mk').insertBefore(g,$('#mak'));goster(g,at,at+.95);tl.fromTo(g,{x:900},{x:0,duration:.35,ease:'power3.out'},at);tl.to(g,{y:190,duration:.5,ease:'power2.in'},at+.4);ses(at+.2,'vu');
+ $('#gst').innerHTML=[...Array(15)].map((_,i)=>`<rect class="g1" x="${268+i*18}" width="11" rx="5" fill="#ffe14d"/>`).join('');const g1=$$('.g1');FR.push(t=>g1.forEach((e,i)=>{const h=t>at+.6?20+90*Math.abs(Math.sin(t*9+i*.8)*Math.cos(t*5+i)):8;e.setAttribute('height',h);e.setAttribute('y',230-h/2)}));
+ $('#cikan').innerHTML='Canım naber,<br>(üç dakika laf)<br>Akşama ekmek al.';tl.fromTo('#cikan',{y:-760},{y:0,duration:2.1,ease:'steps(12)'},ya);for(let i=0;i<12;i++)ses(ya+i*.17,'tik',.8);tl.fromTo('#mak',{x:0},{x:7,duration:.05,repeat:45,yoyo:true,immediateRender:false},ya);
+ // satir 2
+ goster('#ev',S(2),S(3));pat('#evb',S(2),{r:-2});kay('#lap',S(2),{y:800},{},.5);pat('#wifi',W(2,'internet')-.05,{r:4});tl.fromTo('#cz',{strokeDashoffset:1},{strokeDashoffset:0,duration:.25},W(2,'istemiyor'));ses(W(2,'istemiyor'),'kalem');
+ $('#lbar').innerHTML=[...Array(27)].map((_,i)=>`<rect class="l1" x="${115+i*19}" width="11" rx="5" fill="#ff5a36"/>`).join('');const l1=$$('.l1');FR.push(t=>l1.forEach((e,i)=>{const h=30+BR[i+9]*1.3*(.5+.5*Math.abs(Math.sin(t*6+i*.7)));e.setAttribute('height',h);e.setAttribute('y',195-h/2)}));
+ const kl=document.createElement('div');kl.className='a an gl';kl.style.cssText='left:250px;top:830px;font-size:116px;background:#ffe14d;color:#1d2a1f;padding:4px 40px 16px;z-index:4';kl.textContent='KİMSEYE GİTMEZ';$('#ev').append(kl);goster(kl,W(2,'kimseye')-.1,S(3));pat(kl,W(2,'kimseye')-.1,{r:-5,s:2,ses:'damga'});
+ // satir 3: uc kagit
+ goster('#uc',S(3),S(4));const U=[['DERS','“Sınavda bu çıkar”','Ders',-4,60,230],['TOPLANTI','“Kim ne yapacak?”','toplantı',3,200,560],['RÖPORTAJ','“Cevaplar burada”','röportaj',-3,90,890]];
+ $('#uc').innerHTML=U.map(u=>`<div class="a kart gl" style="left:${u[4]}px;top:${u[5]}px"><div class="an" style="font-size:180px;color:#ff5a36">${u[0]}</div><div class="el" style="font-size:78px">${u[1]}</div></div>`).join('');$$('#uc .kart').forEach((e,i)=>pat(e,W(3,U[i][2])-.06,{r:U[i][3],y:-200,ses:'kagit'}));tl.fromTo('#uc',{scale:1},{scale:1.05,duration:.2,yoyo:true,repeat:1,immediateRender:false},W(3,'yazı'));
+ // satir 4: altyazi dosyasi
+ goster('#vid',S(4),S(5));pat('#vb',S(4),{r:-2});const sl=[['00:01','Merhaba,'],['00:02','bugün evde'],['00:04','ekmek yapıyoruz.'],['00:07','Önce unu al.']];$('#srt').innerHTML=sl.map(x=>`<div class="sl" style="display:flex;gap:44px;padding:12px 0"><b style="font:800 54px Bri;color:#ff5a36;width:170px">${x[0]}</b><span>${x[1]}</span></div>`).join('');pat('#srt',S(4)+.3,{r:1.5,y:300,ses:'kagit'});const sa=W(4,'altyazını');$$('.sl').forEach((e,i)=>{tl.fromTo(e,{opacity:0,x:-40},{opacity:1,x:0,duration:.18},sa+i*.42);ses(sa+i*.42,'tik')});tl.fromTo('.sl b',{scale:1},{scale:1.18,duration:.14,yoyo:true,repeat:1,stagger:.12,immediateRender:false},W(4,'saniyesiyle'));
+ // satir 5
+ goster('#ip',S(5),S(6));pat('#ib',S(5),{r:-2});pat('#i1',W(5,'dili')-.05,{r:-3});pat('#i2',W(5,'Özel')-.05,{r:2});tl.fromTo('#dgr',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.25,ease:'back.out(2)'},W(5,'bir'));tl.fromTo('#yan',{opacity:1},{opacity:.3,duration:.2},W(5,'bir'));$('#dgr').style.display='inline-block';ses(W(5,'bir'),'kalem');
+ // satir 6: balonlar yagar
+ goster('#sn',S(6),99);pat('#sb',S(6),{r:-2});const Y=[[70,660,'7:42'],[330,790,'11:03'],[110,920,'4:58'],[400,1050,'19:20']];$('#yg').innerHTML=Y.map((y,i)=>`<div class="a gl yb" style="left:${y[0]}px;top:${y[1]}px"><div class="blm" style="height:140px;gap:22px;padding:0 34px;${i%2?'background:#fffdf2':''}"><div class="oyn" style="border-width:28px 0 28px 44px;border-left-color:#1d2a1f"></div><svg width="300" height="100">${bars(18,100)}</svg><div class="sr" style="font-size:46px">${y[2]}</div></div></div>`).join('');$$('.yb').forEach((e,i)=>{pat(e,S(6)+.25+i*.3,{y:-500,r:[-3,2,-2,3][i],dr:10,s:.8})});
+ const kc=W(6,'kaçışı');$$('.yb').forEach((e,i)=>{const n=document.createElement('div');n.className='a an';n.style.cssText='left:0;top:-14px;right:0;text-align:center;color:#fffdf2;background:#1d2a1f;font-size:118px;line-height:1.1;padding:0 0 14px;width:520px;margin:auto;transform-origin:50% 50%';n.textContent=['OKUDUM','OKUDUM','OKUDUM','OKUDUM'][i];e.append(n);tl.fromTo(n,{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.16,ease:'power3.in'},kc-.1+i*.17);ses(kc+.05+i*.17,'damga')});
+});
+</script></html>

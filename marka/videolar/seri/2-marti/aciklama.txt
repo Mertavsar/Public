@@ -1,0 +1,25 @@
+Martı oldum, vapurda simit çaldım. Oyunu yapay zeka yazdı, ben sadece ne istediğimi anlattım.
+
+Oyun yaptırmak için dört şeyi söylemen yetiyor:
+
+🕊️ Kimsin?
+🥯 Ne topluyorsun?
+☂️ Kimden kaçıyorsun?
+💥 Oyun ne zaman bitiyor?
+
+📋 Benim cümlem, kopyala değiştir 👇
+
+"Bana telefonda oynanan bir oyun yap. Ben bir martıyım, vapurdaki insanların elindeki simitleri kapıyorum, şemsiye sallayan teyzeden kaçıyorum, üç kere vurulursam oyun bitiyor."
+
+Sonra beğenmediğin yeri düz Türkçe söyle: "martı hızlansın", "teyze daha sinirli olsun".
+
+📱 claude.ai'ye gir, cümleyi yapıştır. Oyun sohbetin yanında açılıyor.
+
+⚠️ Seninki birebir böyle çıkmaz, her seferinde yeni bir oyun çiziyor. Ben bu kaydı alabilmek için cümlenin yanına birkaç teknik not da yazdım.
+
+💬 Sıradaki oyun ne olsun? Yoruma yaz, en komiğini yapacağım.
+📌 Kaydet, akşam çocuğunla dene.
+
+🎵 Müzik: "Pixel Peeker Polka" Kevin MacLeod (incompetech.com), CC BY 4.0
+
+#yapayzeka #oyunyapımı #claudeai #çocuklaetkinlik #yapayzekaileoyun

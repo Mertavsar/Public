@@ -1,0 +1,15 @@
+@font-face{font-family:Anton;src:url(/ortak/font/anton-latin-ext-400-normal.woff2);unicode-range:U+0100-02FF,U+20BA}
+@font-face{font-family:Anton;src:url(/ortak/font/anton-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Bri;font-weight:800;src:url(/ortak/font/bricolage-grotesque-latin-ext-800-normal.woff2);unicode-range:U+0100-02FF,U+20BA}
+@font-face{font-family:Bri;font-weight:800;src:url(/ortak/font/bricolage-grotesque-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Bri;font-weight:600;src:url(/ortak/font/bricolage-grotesque-latin-ext-600-normal.woff2);unicode-range:U+0100-02FF,U+20BA}
+@font-face{font-family:Bri;font-weight:600;src:url(/ortak/font/bricolage-grotesque-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:El;src:url(/ortak/font/patrick-hand-latin-ext-400-normal.woff2);unicode-range:U+0100-02FF,U+20BA}
+@font-face{font-family:El;src:url(/ortak/font/patrick-hand-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Bri,sans-serif;font-weight:800}
+#s>.k,.k{position:absolute;inset:0}.a{position:absolute}
+#alt{position:absolute;left:70px;right:70px;top:1290px;text-align:center;font:800 78px/1.06 Bri;letter-spacing:-1.5px;z-index:90;color:#fff;-webkit-text-stroke:20px var(--altk,#14161f);paint-order:stroke fill;filter:drop-shadow(0 8px 0 rgba(0,0,0,.22))}
+#alt span{display:inline-block;margin:0 .13em;paint-order:stroke fill}
+#alt .v{color:var(--altv,#ffc83d)}
+.an{white-space:nowrap;font-family:Anton;font-weight:400;text-transform:none;line-height:1.04}.el{font-family:El;font-weight:400}

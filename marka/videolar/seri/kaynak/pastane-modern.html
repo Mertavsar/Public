@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buğday & Maya Pastanesi</title>
+<meta name="description" content="Her sabah taze hamur, el yapımı pastalar ve mayalı ekmekler. Buğday & Maya Pastanesi.">
+<style>
+  :root {
+    --krem: #fdf6ec;
+    --bej: #f3e6d3;
+    --kahve: #4a2c1d;
+    --karamel: #c0763a;
+    --fistik: #7d8c5a;
+    --pembe: #f4d7d2;
+    --yazi: #2e1d14;
+    --gölge: 0 6px 18px rgba(74, 44, 29, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--krem);
+    color: var(--yazi);
+    line-height: 1.6;
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .kapsayici { width: 100%; max-width: 400px; margin: 0 auto; padding: 0 18px; }
+
+  /* Üst menü */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(253, 246, 236, 0.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--bej);
+  }
+  .ust {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .logo { font-family: Georgia, "Times New Roman", serif; font-size: 20px; color: var(--kahve); font-weight: bold; }
+  .logo span { color: var(--karamel); }
+  .menu-btn {
+    background: none; border: 1px solid var(--bej); border-radius: 10px;
+    padding: 6px 12px; font-size: 14px; color: var(--kahve); cursor: pointer;
+  }
+  nav { display: none; padding-bottom: 12px; }
+  nav.acik { display: block; }
+  nav a {
+    display: block; padding: 10px 4px; border-bottom: 1px solid var(--bej);
+    color: var(--kahve); font-weight: 600;
+  }
+
+  /* Kahraman alanı */
+  .hero {
+    background: linear-gradient(160deg, var(--pembe) 0%, var(--bej) 55%, var(--krem) 100%);
+    padding: 44px 0 56px;
+    text-align: center;
+  }
+  .etiket {
+    display: inline-block; background: #fff; color: var(--karamel);
+    font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 6px 12px; border-radius: 999px; box-shadow: var(--gölge);
+  }
+  .hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 36px; line-height: 1.15; color: var(--kahve);
+    margin: 18px 0 14px;
+  }
+  .hero p { color: #5b4636; font-size: 16px; margin-bottom: 26px; }
+  .butonlar { display: flex; flex-direction: column; gap: 12px; }
+  .btn {
+    display: block; padding: 14px 18px; border-radius: 14px;
+    font-weight: 700; font-size: 16px; text-align: center; border: none; cursor: pointer;
+  }
+  .btn-birincil { background: var(--kahve); color: var(--krem); box-shadow: var(--gölge); }
+  .btn-ikincil { background: #fff; color: var(--kahve); border: 1px solid var(--bej); }
+
+  /* Bilgi şeridi */
+  .serit {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: var(--kahve); color: var(--krem);
+    text-align: center; padding: 18px 8px;
+  }
+  .serit strong { display: block; font-size: 18px; color: #f2c58f; }
+  .serit span { font-size: 12px; opacity: 0.9; }
+
+  section { padding: 48px 0; }
+  .baslik { text-align: center; margin-bottom: 26px; }
+  .baslik small {
+    color: var(--karamel); font-weight: 700; font-size: 12px;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .baslik h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px; color: var(--kahve); margin-top: 6px; line-height: 1.2;
+  }
+
+  /* Ürünler */
+  .urun-izgara { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .urun {
+    background: #fff; border-radius: 18px; overflow: hidden;
+    box-shadow: var(--gölge);
+  }
+  .urun-gorsel {
+    height: 150px; display: flex; align-items: center; justify-content: center;
+    font-size: 56px;
+  }
+  .g1 { background: linear-gradient(135deg, #f7d9a8, #e9a86b); }
+  .g2 { background: linear-gradient(135deg, #f4d7d2, #d98f8a); }
+  .g3 { background: linear-gradient(135deg, #e8dcc4, #a9825b); }
+  .g4 { background: linear-gradient(135deg, #dfe6c8, #9aaa6e); }
+  .g5 { background: linear-gradient(135deg, #f0c9a0, #8a4f2c); }
+  .g6 { background: linear-gradient(135deg, #f6e7d0, #c9a37a); }
+  .urun-icerik { padding: 16px 18px 18px; }
+  .urun-ust { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .urun h3 { font-size: 18px; color: var(--kahve); }
+  .fiyat { font-weight: 700; color: var(--karamel); white-space: nowrap; }
+  .urun p { font-size: 14px; color: #6b5444; margin-top: 6px; }
+  .rozet {
+    display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 700;
+    background: var(--bej); color: var(--kahve); padding: 3px 9px; border-radius: 999px;
+  }
+
+  /* Hakkımızda */
+  .hakkimizda { background: #fff; }
+  .hakkimizda p { color: #5b4636; margin-bottom: 14px; text-align: center; }
+  .ozellikler { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+  .ozellik {
+    background: var(--krem); border-radius: 14px; padding: 16px 12px; text-align: center;
+  }
+  .ozellik b { display: block; font-size: 26px; }
+  .ozellik span { font-size: 13px; color: #6b5444; }
+
+  /* Sipariş adımları */
+  .adimlar { display: grid; gap: 14px; }
+  .adim {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: #fff; border-radius: 16px; padding: 16px; box-shadow: var(--gölge);
+  }
+  .adim-no {
+    flex: 0 0 38px; height: 38px; border-radius: 50%;
+    background: var(--fistik); color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .adim h4 { color: var(--kahve); font-size: 16px; }
+  .adim p { font-size: 14px; color: #6b5444; }
+
+  /* Yorumlar */
+  .yorumlar { display: grid; gap: 14px; }
+  .yorum {
+    background: var(--bej); border-radius: 16px; padding: 18px;
+  }
+  .yorum q { display: block; font-style: italic; color: #4b3424; margin-bottom: 10px; quotes: "\201C" "\201D"; }
+  .yorum footer { font-size: 13px; font-weight: 700; color: var(--karamel); }
+  .yildiz { color: #d89a3b; letter-spacing: 2px; font-size: 14px; margin-bottom: 6px; }
+
+  /* İletişim */
+  .iletisim { background: var(--kahve); color: var(--krem); }
+  .iletisim .baslik h2 { color: var(--krem); }
+  .iletisim .baslik small { color: #f2c58f; }
+  .bilgi-kutu {
+    background: rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 18px;
+    display: grid; gap: 14px;
+  }
+  .bilgi-kutu div { font-size: 15px; }
+  .bilgi-kutu b { display: block; color: #f2c58f; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+  form { display: grid; gap: 10px; margin-top: 22px; }
+  input, textarea, select {
+    width: 100%; padding: 13px 14px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
+    color: var(--krem); font: inherit; font-size: 16px;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(253,246,236,0.6); }
+  select option { color: var(--yazi); }
+  textarea { min-height: 90px; resize: vertical; }
+  .btn-gonder { background: #f2c58f; color: var(--kahve); border: none; }
+  .mesaj { display: none; text-align: center; color: #f2c58f; font-weight: 700; margin-top: 8px; }
+
+  footer.alt {
+    background: #3a2216; color: rgba(253,246,236,0.7);
+    text-align: center; padding: 24px 0; font-size: 13px;
+  }
+  footer.alt .logo { color: var(--krem); display: block; margin-bottom: 6px; }
+  .yukari {
+    display: inline-block; margin-top: 10px; color: #f2c58f; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kapsayici">
+    <div class="ust">
+      <a href="#ana" class="logo">Buğday <span>&amp;</span> Maya</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menü</button>
+    </div>
+    <nav id="menu">
+      <a href="#urunler">Ürünlerimiz</a>
+      <a href="#hakkimizda">Hikayemiz</a>
+      <a href="#siparis">Nasıl Sipariş Verilir</a>
+      <a href="#yorumlar">Müşteri Yorumları</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<main id="ana">
+  <section class="hero">
+    <div class="kapsayici">
+      <span class="etiket">Her sabah taze fırında</span>
+      <h1>Sıcak ekmeğin ve tatlının buluştuğu yer</h1>
+      <p>Doğal mayamızla 24 saatte yoğrulan ekmekler, tereyağlı hamurlar ve günlük hazırlanan pastalar.</p>
+      <div class="butonlar">
+        <a href="#urunler" class="btn btn-birincil">Ürünlerimizi Gör</a>
+        <a href="#iletisim" class="btn btn-ikincil">Sipariş Ver</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="serit">
+    <div><strong>24 saat</strong><span>mayalama süresi</span></div>
+    <div><strong>%100</strong><span>tereyağı ve taze süt</span></div>
+    <div><strong>07:30</strong><span>her gün açılış</span></div>
+  </div>
+
+  <section id="urunler">
+    <div class="kapsayici">
+      <div class="baslik">
+        <small>Menümüz</small>
+        <h2>Bugünün Favorileri</h2>
+      </div>
+      <div class="urun-izgara">
+        <article class="urun">
+          <div class="urun-gorsel g1">🥐</div>
+          <div class="urun-icerik">
+            <div class="urun-ust"><h3>Tereyağlı Kruvasan</h3><span class="fiyat">₺65</span></div>
+            <p>Katmanlı, çıtır dış yüzey ve yumuşacık iç doku. Sabahları ilk fırınımızdan.</p>
+            <span class="rozet">En çok satan</span>
+          </div>
+        </article>
+        <article class="urun">
+          <div class="urun-gorsel g2">🍓</div>
+          <div class="urun-icerik">
+            <div class="urun-ust"><h3>Çilekli Cheesecake</h3><span class="fiyat">₺140</span></div>
+            <p>Krem peynirli, pişmemiş tabanlı, mevsim çileğiyle hazırlanan klasik lezzet.</p>
+            <span class="rozet">Günlük taze</span>
+          </div>
+        </article>
+        <article class="urun">
+          <div class="urun-gorsel g3">🍞</div>
+          <div class="urun-icerik">
+            <div class="urun-ust"><h3>Ekşi Maya Ekmek</h3><span class="fiyat">₺85</span></div>
+            <p>48 saatlik doğal maya, çıtır kabuk ve uzun süre taze kalan lezzetli iç.</p>
+          </div>
+        </article>
+        <article class="urun">
+          <div class="urun-gorsel g4">🥧</div>
+          <div class="urun-icerik">
+            <div class="urun-ust"><h3>Ispanaklı Börek</h3><span class="fiyat">₺75</span></div>
+            <p>İnce yufka, taze ıspanak ve yerli beyaz peynir. Tuzlu severlerin vazgeçilmezi.</p>
+          </div>
+        </article>
+        <article class="urun">
+          <div class="urun-gorsel g5">🍫</div>
+          <div class="urun-icerik">
+            <div class="urun-ust"><h3>Yoğun Çikolatalı Kek</h3><span class="fiyat">₺120</span></div>
+            <p>Yüzde 70 bitter çikolata ile hazırlanan, nemli ve yoğun bir kek.</p>
+            <span class="rozet">Glütensiz seçenek var</span>
+          </div>
+        </article>
+        <article class="urun">
+          <div class="urun-gorsel g6">☕</div>
+          <div class="urun-icerik">
+            <div class="urun-ust"><h3>Kahve ve Pasta Menüsü</h3><span class="fiyat">₺160</span></div>
+            <p>Filtre kahve ya da latte eşliğinde, o günün pastasından bir dilim.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="hakkimizda" class="hakkimizda">
+    <div class="kapsayici">
+      <div class="baslik">
+        <small>Hikayemiz</small>
+        <h2>Mahallenin Fırını</h2>
+      </div>
+      <p>Buğday & Maya, 2014 yılında küçük bir fırın olarak açıldı. Hamurumuzu hâlâ aynı doğal mayayla, aynı sabırla yoğuruyoruz.</p>
+      <p>Her ürünü tezgâhın arkasında, kendi ellerimizle hazırlıyoruz. Katkı maddesi yok, kısayol yok.</p>
+      <div class="ozellikler">
+        <div class="ozellik"><b>10 yıl</b><span>mahallenin güveni</span></div>
+        <div class="ozellik"><b>40+</b><span>çeşit günlük ürün</span></div>
+        <div class="ozellik"><b>0</b><span>hazır karışım</span></div>
+        <div class="ozellik"><b>1</b><span>usta fırıncı</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="siparis">
+    <div class="kapsayici">
+      <div class="baslik">
+        <small>Kolay Sipariş</small>
+        <h2>Nasıl Sipariş Verilir?</h2>
+      </div>
+      <div class="adimlar">
+        <div class="adim">
+          <div class="adim-no">1</div>
+          <div><h4>Telefonla ya da formla yazın</h4><p>Ürününüzü ve teslim saatini bize iletin.</p></div>
+        </div>
+        <div class="adim">
+          <div class="adim-no">2</div>
+          <div><h4>Onayınızı bekleyin</h4><p>Kısa süre içinde siparişinizi teyit ediyoruz.</p></div>
+        </div>
+        <div class="adim">
+          <div class="adim-no">3</div>
+          <div><h4>Gelin ya da teslim alın</h4><p>Dükkânda ya da mahalle içi kurye ile tazecik ulaşsın.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="yorumlar" class="hakkimizda">
+    <div class="kapsayici">
+      <div class="baslik">
+        <small>Müşterilerimiz</small>
+        <h2>Ne Diyorlar?</h2>
+      </div>
+      <div class="yorumlar">
+        <div class="yorum">
+          <div class="yildiz">★★★★★</div>
+          <q>Sabah 8'de kruvasanlar hâlâ sıcaktı. Her gün gelen bir alışkanlık oldu.</q>
+          <footer>Ayşe K., Kadıköy</footer>
+        </div>
+        <div class="yorum">
+          <div class="yildiz">★★★★★</div>
+          <q>Doğum günü pastamızı sipariş ettik. Hem görünüşü hem tadı harikaydı.</q>
+          <footer>Mehmet T., Çankaya</footer>
+        </div>
+        <div class="yorum">
+          <div class="yildiz">★★★★★</div>
+          <q>Ekşi maya ekmeği sayesinde artık markete gitmiyorum.</q>
+          <footer>Zeynep A., Bornova</footer>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim" class="iletisim">
+    <div class="kapsayici">
+      <div class="baslik">
+        <small>Bize Ulaşın</small>
+        <h2>Sipariş Formu</h2>
+      </div>
+      <div class="bilgi-kutu">
+        <div><b>Adres</b>Çınar Mahallesi, Fırıncı Sokak No: 12, Merkez</div>
+        <div><b>Telefon</b>0 (212) 555 01 23</div>
+        <div><b>Çalışma saatleri</b>Her gün 07:30 - 21:00</div>
+      </div>
+      <form id="siparisFormu">
+        <input type="text" name="ad" placeholder="Adınız Soyadınız" required>
+        <input type="tel" name="telefon" placeholder="Telefon numaranız" required>
+        <select name="urun" required>
+          <option value="">Ürün seçin</option>
+          <option>Tereyağlı Kruvasan</option>
+          <option>Çilekli Cheesecake</option>
+          <option>Ekşi Maya Ekmek</option>
+          <option>Ispanaklı Börek</option>
+          <option>Yoğun Çikolatalı Kek</option>
+          <option>Özel pasta siparişi</option>
+        </select>
+        <textarea name="not" placeholder="Eklemek istediğiniz notlar (isteğe bağlı)"></textarea>
+        <button type="submit" class="btn btn-gonder">Siparişi Gönder</button>
+        <p class="mesaj" id="mesaj">Teşekkürler! Siparişiniz alındı, en kısa sürede sizi arayacağız.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="alt">
+  <div class="kapsayici">
+    <span class="logo">Buğday &amp; Maya</span>
+    <p>© 2026 Buğday & Maya Pastanesi. Tüm hakları saklıdır.</p>
+    <a href="#ana" class="yukari">↑ Yukarı çık</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('menuBtn');
+    var menu = document.getElementById('menu');
+    btn.addEventListener('click', function () {
+      var acik = menu.classList.toggle('acik');
+      btn.setAttribute('aria-expanded', acik ? 'true' : 'false');
+      btn.textContent = acik ? 'Kapat' : 'Menü';
+    });
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        menu.classList.remove('acik');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = 'Menü';
+      });
+    });
+    document.getElementById('siparisFormu').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('mesaj').style.display = 'block';
+      this.reset();
+    });
+  })();
+</script>
+</body>
+</html>

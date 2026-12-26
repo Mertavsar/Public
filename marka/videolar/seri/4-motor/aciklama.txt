@@ -1,0 +1,22 @@
+Motorun nasıl çalıştığını okuma, içine bak. Yapay zekaya sormak yerine "bana göster" de.
+
+📋 Kopyala, konuyu değiştir 👇
+
+"Dört zamanlı motorun nasıl çalıştığını bana üç boyutlu, çevirebildiğim bir modelle anlat. Yavaşlatma düğmesi olsun, içini açıp kapatabileyim. Yazılar Türkçe olsun."
+
+Bunlarla da dene:
+❤️ Kalp kanı nasıl pompalıyor?
+🌘 Ay neden tutuluyor?
+🚽 Sifon çekince ne oluyor?
+🔑 Anahtar kilidi nasıl açıyor?
+
+📱 claude.ai'ye gir, cümleyi yapıştır. Model sohbetin yanında açılıyor, parmağınla çeviriyorsun.
+
+⚠️ Seninki daha sade çıkabilir. Videodaki motoru da Claude kodla çizdi ama video için birkaç kez düzelttirdim. Modeller konuyu basitleştirir, ödevde kitabınla karşılaştır.
+
+💬 Sıradaki neyin içini açalım? Yoruma yaz.
+📌 Kaydet, çocuğu okula giden birine gönder.
+
+🎵 Müzik: "Funkorama" Kevin MacLeod (incompetech.com), CC BY 4.0
+
+#yapayzeka #motornasılçalışır #claudeai #eğitim #dersçalışma

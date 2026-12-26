@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><link rel="stylesheet" href="/ortak/motor.css"><script src="/kit/vendor/gsap.min.js"></script><script src="/ortak/motor.js"></script>
+<style>
+#s{--altk:#16283a;--altv:#ffd93b;background:#4fb6e6}
+.f{position:absolute;inset:0;overflow:hidden}.f img{position:absolute;width:1080px;height:1920px;transform-origin:50% 50%}
+.bs{color:#fff;-webkit-text-stroke:26px #16283a;paint-order:stroke fill;filter:drop-shadow(0 12px 0 rgba(22,40,58,.35));white-space:nowrap}.bs b{font-weight:400;color:#ffd93b}
+.kt{background:#fffaf0;border:10px solid #16283a;color:#16283a;box-shadow:0 16px 0 rgba(22,40,58,.35)}
+.cv{left:70px;padding:22px 44px 30px}.cv .el{font-size:70px;color:#e8432e;line-height:1}.cv .an{font-size:150px}
+</style>
+<div id="s">
+<div class="f" id="fa"><img></div><div class="f" id="fb"><img></div><div class="f" id="fc"><img></div><div class="f" id="fd"><img></div><div class="f" id="fe"><img></div>
+<div class="a an bs" id="ba" style="left:60px;top:250px;font-size:210px">TEK CÜMLE<br><b style="font-size:300px;line-height:1">BU OYUN</b></div>
+<div class="a an kt" id="kod" style="left:130px;top:820px;font-size:150px;background:#e8432e;color:#fff;padding:14px 46px 18px">KOD YAZMADIM</div>
+<div class="a an bs" id="sen" style="left:70px;top:250px;font-size:240px">SEN<br><b>MARTISIN</b></div><div class="a an bs" id="tey" style="left:70px;top:250px;font-size:230px"><b>TEYZE</b><br>PEŞİNDE</div>
+<div id="dort"><div class="a an bs" style="left:60px;top:250px;font-size:220px">CLAUDE'A<br><b>4 ŞEY</b> SÖYLE</div></div>
+<div id="cv"></div>
+<div class="a kt el" id="cum" style="left:60px;top:640px;width:960px;padding:46px 54px 54px;font-size:74px;line-height:1.18"></div>
+<div class="a kt el" id="hz" style="left:60px;top:260px;font-size:104px;padding:20px 50px 30px;border-radius:60px 60px 60px 8px">martı hızlansın</div>
+<div id="koc"></div>
+<div class="a an bs" id="son" style="left:60px;top:250px;font-size:215px">SIRADAKİ<br><b>OYUN NE?</b></div>
+</div><script>
+kur(()=>{
+ const G='/gecici/',im=k=>$('#f'+k+' img');
+ const L3=S(3),q=[W(3,'Kimsin'),W(3,'Ne'),W(3,'Kimden'),W(3,'Oyun')],hz=W(5,'hızlansın')-.05,hz2=W(5,'hızlanıyor')-.1;
+ // a: asil oyun; b: yakin plan; c: yanma; d: giris; e: hizli
+ goster('#fa',0,S(1));klip('#fa img',G+'oyun7/',720,-1.6);
+ goster('#fb',S(1),q[3]);klip('#fb img',G+'oyun7/',720,S(1)-6.2);
+ goster('#fc',q[3],S(4));klip('#fc img',G+'vur/',330,q[3]-3.9);
+ goster('#fd',S(4),S(5));klip('#fd img',G+'oyun7/',720,S(4)+.9);
+ goster('#fe',S(5),99);klip('#fe img',G+'oyun7/',720,S(5)-15);
+ const fe2=document.createElement('div');fe2.className='f';fe2.innerHTML='<img>';$('#s').insertBefore(fe2,$('#ba'));goster(fe2,hz2,S(6));klip($('img',fe2),G+'hizli/',240,hz2-1.5);
+ const fk=document.createElement('div');fk.className='f';fk.innerHTML='<img>';$('#s').insertBefore(fk,$('#ba'));goster(fk,S(6),99);klip($('img',fk),G+'hizli/',240,S(6)-1,30,true);
+ // kamera
+ tl.fromTo(im('a'),{scale:1.55,y:-60},{scale:1.18,y:0,duration:3.3,ease:'power1.inOut'},0);
+ tl.fromTo(im('b'),{scale:1.25},{scale:1.1,duration:2,ease:'power1.out'},S(1));tl.fromTo(im('b'),{scale:1.5},{scale:1.32,duration:2.6,ease:'none',immediateRender:false},W(1,'teyze'));tl.set(im('b'),{scale:1.12},S(2));
+ q.slice(0,3).forEach((a,i)=>tl.fromTo(im('b'),{scale:1.45},{scale:1.25,duration:.5,ease:'power2.out',immediateRender:false},a));
+ // yazilar
+ goster('#ba',0,S(1));goster('#kod',W(0,'Kod'),S(1));pat('#kod',W(0,'Kod'),{r:-4,s:2.2,ses:'damga'});
+ goster('#sen',S(1),W(1,'teyze'));pat('#sen',S(1),{r:-3});goster('#tey',W(1,'teyze'),S(2));pat('#tey',W(1,'teyze'),{r:3});ses(W(1,'kovalıyor'),'damga');
+ goster('#dort',S(2),q[0]);pat('#dort>div',S(2),{r:-2});
+ const C=[['kimsin?','MARTI'],['ne topluyorsun?','SİMİT'],['kimden kaçıyorsun?','ŞEMSİYELİ TEYZE'],['ne zaman bitiyor?','3 KERE VURULUNCA']];$('#cv').innerHTML=C.map(c=>`<div class="a kt cv" style="top:250px"><div class="el">${c[0]}</div><div class="an" style="${c[1].length>12?'font-size:120px':''}">${c[1]}</div></div>`).join('');
+ $$('#cv>div').forEach((e,i)=>{goster(e,q[i]-.04,i<3?q[i+1]-.04:S(4));pat(e,q[i]-.04,{r:[-3,2,-2,2][i]})});ses(q[3]+.96,'gum',.6);
+ const c='“Ben bir <b>martıyım</b>, vapurdaki insanların elindeki <b>simitleri</b> kapıyorum, şemsiye sallayan <b>teyzeden</b> kaçıyorum, <b>üç kere vurulursam</b> oyun bitiyor.”';$('#cum').innerHTML=c.replace(/<b>/g,'<b style="color:#e8432e;font-weight:400">');goster('#cum',S(4),S(5));pat('#cum',S(4),{r:-1.5,ses:'kagit'});
+ goster('#hz',W(5,'söyle'),S(6));pat('#hz',W(5,'Martı')-.1,{r:-3});tl.fromTo('#hz',{scale:1},{scale:1.12,duration:.12,yoyo:true,repeat:1,immediateRender:false},hz2);ses(hz2,'vu',1.4);
+ goster('#koc',S(6),S(7));const K=['DİNOZOR','KEDİ','İTFAİYECİ'],kt=[W(6,'Çocuğunla'),W(6,'kahramanı'),W(6,'seçsin')];$('#koc').innerHTML=K.map((k,i)=>`<div class="a an kt" style="left:${[70,430,150][i]}px;top:${[250,500,750][i]}px;font-size:200px;padding:14px 50px 24px;background:${['#ffd93b','#fffaf0','#7ed957'][i]}">${k}</div>`).join('');$$('#koc>div').forEach((e,i)=>pat(e,kt[i],{r:[-4,3,-3][i]}));
+ goster('#son',S(7),99);pat('#son',S(7),{r:-2});tl.fromTo('#son b',{scale:1},{scale:1.12,duration:.2,yoyo:true,repeat:1,transformOrigin:'0 50%',immediateRender:false,display:'inline-block'},W(7,'Yoruma'));ses(W(7,'Yoruma'),'pop');
+ [.4,1.2,2.1,4.6,5.4].forEach(t=>ses(t,'kap',.6));
+});
+</script></html>

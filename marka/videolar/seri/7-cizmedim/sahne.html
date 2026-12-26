@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><link rel="stylesheet" href="/ortak/motor.css"><script src="/kit/vendor/gsap.min.js"></script><script src="/ortak/motor.js"></script>
+<style>
+#s{--altk:#111;--altv:#d7ff3e;background:#111}
+.f{position:absolute;inset:0;overflow:hidden}.f img{position:absolute;inset:0;width:1080px;height:1920px}
+.yp{background:#d7ff3e;color:#111;padding:16px 40px 20px;box-shadow:0 16px 0 rgba(0,0,0,.35)}.yb{background:#fff}
+</style>
+<div id="s"><div id="ks"></div>
+<div class="a an yp yb" id="b0" style="left:50px;top:235px;font-size:225px">BUNLARI BEN</div><div class="a an yp" id="b1" style="left:50px;top:500px;font-size:225px">ÇİZMEDİM</div>
+<div class="a an yp" id="c0" style="left:50px;top:235px;font-size:180px">CLAUDE ÇİZDİ</div><div class="a an yp yb" id="c1" style="left:50px;top:460px;font-size:120px">paket bedava</div>
+<div id="et"></div>
+<div id="on"><div id="gr"></div><div class="a an yp" id="o1" style="left:50px;top:235px;font-size:230px">16 TARZ</div><div class="a an yp yb" id="o2" style="left:50px;top:510px;font-size:120px">hepsi içinde</div></div>
+<div class="a an yp" id="sn" style="left:50px;top:235px;font-size:180px">SENİN HAYATIN</div><div class="a an yp yb" id="sm" style="left:50px;top:460px;font-size:180px">HANGİ OYUN?</div>
+</div><script>
+window.ALTTOP=t=>window.LAV&&LAV.some(a=>t>=a[0]&&t<a[1])?1130:1290;
+kur(()=>{
+ const G='/gecici/',N={sims:132,ps2:132,mc:120,rb:132,tel:126};
+ const kl=(k,a,b,n0=0,o={})=>{const f=document.createElement('div');f.className='f';f.innerHTML='<img>';$('#ks').append(f);goster(f,a,b);klip($('img',f),G+k+'/',N[k],a-n0/30,o.fps??30);if(o.z)tl.fromTo($('img',f),{scale:o.z[0]},{scale:o.z[1],duration:Math.max(.1,b-a),ease:'none'},a);return f};
+ // kanca: hizli montaj
+ const cl0=W(0,"Claude'a"),m=[0,.62,1.24,1.86];kl('sims',0,m[1],84,{z:[1.15,1.05]});kl('ps2',m[1],m[2],96,{z:[1.05,1.15]});kl('rb',m[2],m[3],56,{z:[1.15,1.05]});kl('mc',m[3],cl0,50,{z:[1.05,1.15],fps:45});m.slice(1).forEach(t=>ses(t,'vu',.7));
+ kl('ps2',cl0,W(0,'kurdum'),20,{z:[1.3,1.1]});kl('rb',W(0,'kurdum'),S(1),0,{z:[1.05,1.15]});ses(cl0,'vu');
+ goster('#b0',0,cl0);goster('#b1',0,cl0);tl.fromTo('#b1',{scale:1,rotation:-3},{scale:1.12,duration:.16,yoyo:true,repeat:1},W(0,'çizmedim'));ses(W(0,'çizmedim'),'damga');
+ goster('#c0',W(0,'yaptı')-.1,S(1));pat('#c0',W(0,'yaptı')-.1,{r:-3,s:1.8,ses:'damga'});goster('#c1',W(0,'bedava'),W(0,'yaptı')-.1);pat('#c1',W(0,'bedava'),{r:2});
+ window.LAV=[[S(4)-.05,S(5)-.05],[m[2]-.02,m[3]-.02],[W(0,'kurdum')-.05,S(1)-.05]];
+ // sahneler
+ const y=W(1,'yaktı');kl('sims',S(1),S(2),80-(y-S(1))*30);ses(y-.05,'gum');
+ kl('ps2',S(2),S(3),Math.max(0,95-(W(2,'Görev')-S(2))*30));ses(W(2,'Görev'),'pir');
+ kl('mc',S(3),S(4),4,{fps:118/(S(4)-S(3))});for(let i=0;i<9;i++)ses(S(3)+i*(S(4)-S(3))/10,'tik',1.4);
+ kl('rb',S(4),S(5),Math.max(0,78-(W(4,'lav')-S(4))*30),{});ses(W(4,'lav'),'gum',.7);
+ kl('tel',S(5),S(6),Math.max(0,38-(W(5,'parçalarına')-S(5))*30),{z:[1.12,1.35]});ses(W(5,'parçalarına'),'vu');
+ const e=(t0,t1,x,r=-3,b=0)=>{const d=document.createElement('div');d.className='a an yp'+(b?' yb':'');d.style.cssText='left:50px;top:'+(b||235)+'px;font-size:'+(b?110:180)+'px';d.textContent=x;$('#et').append(d);goster(d,t0,t1);pat(d,t0,{r})};
+ e(W(1,'Yazıları'),S(2),'TÜRKÇE YAPTIM');e(S(3),S(4),'BLOK BLOK EV');e(W(5,'iş')-.1,S(6),'İŞ İÇİN DE VAR');
+ // 16 tarz
+ goster('#on',S(6),S(7));const g=$('#gr'),ks=['sims','ps2','mc','rb','tel'];g.innerHTML=[...Array(16)].map((_,i)=>{const k=ks[(i*3+(i/4|0))%5];return`<div class="gk" style="position:absolute;left:${i%4*270}px;top:${(i/4|0)*480}px;width:270px;height:480px;overflow:hidden;border:5px solid #111;background:#d7ff3e"><img style="width:270px;height:480px" src="${G}${k}/${String([90,100,110,95,80][ks.indexOf(k)]).padStart(4,'0')}.jpg"></div>`}).join('');
+ tl.fromTo('.gk',{scale:0},{scale:1,duration:.22,stagger:.035,ease:'back.out(1.6)'},S(6));for(let i=0;i<16;i+=2)ses(S(6)+i*.035,'tik');pat('#o1',W(6,'altı')-.2,{r:-3});pat('#o2',W(6,'Kurulum'),{r:2});FR.push(t=>{if(t>=W(6,'Kurulum'))$('#o2').textContent='CÜMLE AÇIKLAMADA'});
+ // son
+ kl('sims',S(7),W(7,'oyun'),86,{z:[1.1,1.2]});kl('ps2',W(7,'oyun'),99,96,{});ses(W(7,'oyun'),'vu');goster('#sn',S(7),99);goster('#sm',W(7,'hangi')-.05,99);pat('#sn',S(7),{r:-2});pat('#sm',W(7,'hangi')-.05,{r:2});
+});
+</script></html>

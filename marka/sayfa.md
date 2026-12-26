@@ -15,6 +15,20 @@
   👇 Buradan başla
 - Öne çıkanlar: Başla · Ücretsiz · Komutlar · Site · Video
 
+## Yayın sırası (26 Aralık 2026)
+
+Yedi video hazır, seslendirme bekliyor: `videolar/seri/`. Metinler `videolar/seri/SESLENDIRME.md`, açıklama ve kapak her klasörde.
+
+| Sıra | Kapak | Ne öğretiyor | İstenen hareket |
+|---|---|---|---|
+| 1 | PARA VERME | Bulanık fotoğrafı bedava netleştirme (Upscayl) | gönder |
+| 2 | TEK CÜMLE BU OYUN | Kod bilmeden oyun yaptırma | yorum |
+| 3 | FİKRİNİ BATIRT | İş fikrini yapay zekaya sınatma | yorum |
+| 4 | SORMA GÖSTER DE | Bir konuyu 3B modelle öğrenme | yorum |
+| 5 | DİNLEME OKU | Sesi bedava yazıya çevirme (Buzz) | etiketle |
+| 6 | "MODERN" DEME | Yapay zekadan özgün tasarım alma | yorum |
+| 7 | BUNLARI BEN ÇİZMEDİM | Bedava animasyon paketi | kaydet |
+
 ## İlk 9 video (3'erli konu dönüşümü)
 | # | Konu | Kapak | Söz |
 |---|---|---|---|

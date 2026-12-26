@@ -1,0 +1,20 @@
+Yapay zekaya "modern site yap" dersen herkesinkine benzer. Üç şey ekledim, kutusu açılan bir pastane çıktı.
+
+🕰️ Bir zaman söyle: seksenler
+🎀 Bir eşya söyle: pasta kutusunun ipi, yaldızlı yazısı
+🚫 Bir yasak koy: yuvarlak kutu ve emoji yok
+
+📋 Kopyala, kendi işine göre değiştir 👇
+
+"Pastane sitesi yap. Seksenlerden kalma bir mahalle pastanesi olsun. Pasta kutusunun ipi ve yaldızlı yazısı gibi dursun. Yuvarlak kutucuk ve emoji yasak."
+
+Aynı yol afişte, logoda, davetiyede de işe yarıyor.
+
+ℹ️ İki siteyi de aynı yapay zeka yaptı. "Modern" cümlesini iki kez denedim, biri fena değildi ama ne çıkacağı şansa kalıyor. Tarif verince istediğine yaklaşıyorsun. Pastane gerçek değil, isim ve fiyatlar örnek.
+
+💬 Senin dükkânın ne? Yoruma yaz, cümlesini ben kurayım.
+📌 Kaydet, site yaptıracak arkadaşına gönder.
+
+🎵 Müzik: "Carefree" Kevin MacLeod (incompetech.com), CC BY 4.0
+
+#yapayzeka #websitesi #küçükişletme #tasarım #prompt

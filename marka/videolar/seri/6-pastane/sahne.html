@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><link rel="stylesheet" href="/ortak/motor.css"><script src="/kit/vendor/gsap.min.js"></script><script src="/ortak/motor.js"></script>
+<style>
+#s{--altk:#5b0f27;--altv:#ffd9a0;background:#f4b9c6}
+.f{position:absolute;inset:0;overflow:hidden}.f img{position:absolute;left:0;top:0;width:1080px}
+.bl{background:#5b0f27;color:#fff;padding:18px 44px 22px}.bl b{font-weight:400;color:#ffc2d0}
+.kt{background:#fff7ea;color:#5b0f27;box-shadow:0 18px 0 rgba(91,15,39,.25)}
+</style>
+<div id="s">
+<div class="f" id="fa"><img src="/gecici/a-tam.jpg"></div>
+<div class="f" id="dv" style="background:#fff"></div>
+<div id="yz"><svg class="k" width="1080" height="1920" id="ds"></svg><div class="a kt el" id="kg" style="left:70px;top:240px;width:940px;height:960px;padding:64px 150px 0 60px;font-size:86px;line-height:1.16"></div>
+<svg class="k" id="ip" width="1080" height="1920"><defs><pattern id="ib" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="44" height="44" fill="#fff"/><rect width="22" height="44" fill="#c4163f"/></pattern></defs><g fill="none" stroke="url(#ib)" stroke-width="26" transform="translate(96 0)"><path class="ipp" pathLength="1" d="M-60 1120H960"/><path class="ipp" pathLength="1" d="M860 190V1230"/><path class="ipp" pathLength="1" d="M860 1120C700 960 640 1080 860 1120C1080 960 1060 1100 860 1120C800 1200 790 1220 770 1250M860 1120C910 1190 930 1210 950 1250"/></g></svg></div>
+<div class="f" id="fb"><img style="height:1920px"></div>
+<div class="f" id="fk"><img src="/gecici/b-tam.jpg"></div>
+<div class="f" id="fy"><img style="height:1920px"></div>
+<div class="f" id="fs"><img style="height:1920px" src="/gecici/b2/0010.jpg"></div>
+<div class="a an bl" id="b0" style="left:50px;top:240px;font-size:270px;padding:20px 50px 34px">“MODERN”<br><b>DEME</b></div>
+<div class="a an bl" id="b1" style="left:50px;top:240px;font-size:190px">HEPSİ<br><b>AYNI</b></div>
+<div class="a an bl" id="b2" style="left:50px;top:1020px;font-size:180px">BU GELDİ</div>
+<div id="uc"></div><div id="is"></div>
+<div class="a an bl" id="sn" style="left:50px;top:240px;font-size:200px">SENİN<br><b>DÜKKÂNIN NE?</b></div>
+</div><script>
+kur(()=>{
+ const G='/gecici/',fa=$('#fa img');
+ const gr=W(1,'Bunu')-.05;goster('#fa',0,gr);
+ FR.push(t=>{if(t<gr+.1)fa.style.transform=`translateY(${-(t<S(1)?t*150:lerp(S(1)*150,2300,ss(S(1),gr,t)))}px)`});
+ goster('#b0',0,S(1));const mo=W(0,'deme');tl.fromTo('#b0 b',{scale:1},{scale:1.2,duration:.16,yoyo:true,repeat:1,transformOrigin:'0 60%',display:'inline-block'},mo);ses(mo,'damga');
+ // ayni siteden duvar
+ goster('#dv',gr,S(2));const dv=$('#dv'),ic=document.createElement('div');ic.style.cssText='position:absolute;left:0;top:0;width:9720px;height:17280px;transform-origin:0 0';ic.innerHTML=[...Array(81)].map((_,i)=>`<div style="position:absolute;left:${i%9*1080}px;top:${(i/9|0)*1920}px;width:1080px;height:1920px;overflow:hidden;border:16px solid #fff"><img style="width:1080px;position:absolute;top:${-2300-0}px" src="${G}a-tam.jpg"></div>`).join('');dv.append(ic);
+ FR.push(t=>{if(t<gr-.1||t>S(2)+.1)return;const u=1-(1-cl((t-gr)/1.5))**3,z=lerp(1,1/7,u);const cx=lerp(4*1080,9720/2-540/z,u),cy=lerp(4*1920,17280/2-960/z,u);ic.style.transform=`scale(${z}) translate(${-cx}px,${-cy}px)`});ses(gr,'vu',1.4);
+ goster('#b1',W(1,'yüz'),S(2));pat('#b1',W(1,'yüz'),{r:-3,s:1.8,ses:'damga'});
+ // satir 2: istek kutunun kagidina yaziliyor
+ goster('#yz',S(2),S(3));$('#ds').innerHTML=[...Array(60)].map((_,i)=>`<path transform="translate(${i%6*200+(i/6|0)%2*100-20} ${(i/6|0)*200+60}) rotate(${i*37%40-20})" d="M-34 20L-34 -4L30 -22L30 20ZM-34 6L30 -4" fill="none" stroke="#e79bb0" stroke-width="6" stroke-linejoin="round"/>`).join('');FR.push(t=>$('#ds').style.transform=`translateY(${-((t*30)%400)}px) scale(1.3)`);
+ const L=Z.satir[2],bas=L.findIndex(w=>ku(w.w).startsWith('seksen'));const vr=/^(seksen|pasta|kutusunun|ipi|yaldızlı|yazısı)/;const kn=W(2,'Yuvarlak');
+ $('#kg').innerHTML=L.slice(bas).map(w=>`<span style="${vr.test(ku(w.w))?'color:#c4163f':''}">${w.w}</span>`).join(' ');pat('#kg',S(2),{r:-1.5,y:600,ses:'kagit'});$$('#kg span').forEach((e,i)=>{const w=L[bas+i];tl.fromTo(e,{opacity:0},{opacity:1,duration:.07},w.t-.03);ses(w.t,'kalem',.5)});
+ tl.fromTo('.ipp',{strokeDasharray:'0 1.2',opacity:0},{strokeDasharray:'1 1.2',opacity:1,duration:.55,stagger:.3,ease:'power2.inOut'},W(2,'ipi')-.3);
+ const ys=document.createElement('div');ys.className='a an';ys.style.cssText='left:120px;top:890px;font-size:190px;color:#c4163f;border:18px solid #c4163f;padding:0 40px 20px;background:#fff7ea;z-index:5';ys.textContent='YASAK';$('#yz').append(ys);const ya=W(2,'yasak');goster(ys,ya,S(3));pat(ys,ya,{r:-9,s:2.6,ses:'damga'});
+ // satir 3: kutu acilir
+ const ac=S(3);goster('#fb',ac,S(4)+.55);klip('#fb img',G+'b2/',105,ac-.75);goster('#b2',ac,S(4)+.5);pat('#b2',ac,{r:-3});ses(ac+.35,'kagit',1.4);ses(ac+.7,'vu');
+ // satir 4: uc sey
+ goster('#fk',S(4)+.55,S(5));const bk=$('#fk img');FR.push(t=>{if(t>S(4)&&t<S(5)+.1)bk.style.transform=`translateY(${-lerp(0,3900,ss(S(4)+.7,S(5)+.6,t))}px)`});
+ const U=[['ZAMAN','seksenler'],['EŞYA','pasta kutusu'],['YASAK','emoji, yuvarlak kutu']],ut=[W(4,'zaman'),W(4,'eşya'),W(4,'yasak')];goster('#uc',S(4)+.4,S(5));$('#uc').innerHTML=U.map((u,i)=>`<div class="a an bl" style="left:${[50,170,50][i]}px;top:${[240,560,880][i]}px;font-size:170px;padding-bottom:26px">${u[0]}<div class="el" style="font-size:78px;color:#ffc2d0;line-height:1">${u[1]}</div></div>`).join('');$$('#uc>div').forEach((e,i)=>pat(e,ut[i]-.25,{r:[-3,2,-2][i]}));
+ // satir 5
+ goster('#fy',S(5),S(6));klip('#fy img',G+'yazi/',12,S(5)+.1,7);const iy=[W(5,'Afişte'),W(5,'logoda'),W(5,'davetiyede')];goster('#is',S(5),S(6));$('#is').innerHTML=['AFİŞ','LOGO','DAVETİYE'].map((x,i)=>`<div class="a an kt" style="left:${[60,470,300][i]}px;top:${[60,60,1420][i]+ (i<2?170:0)}px;font-size:170px;padding:18px 44px 22px">${x}</div>`).join('');$$('#is>div').forEach((e,i)=>pat(e,iy[i]-.05,{r:[-4,3,-3][i]}));
+ goster('#fs',S(6),99);tl.fromTo('#fs img',{scale:1.25},{scale:1.05,duration:4,ease:'power1.out'},S(6));goster('#sn',S(6),99);pat('#sn',S(6),{r:-2});ses(W(6,'Yoruma'),'pop');
+});
+</script></html>

@@ -1,0 +1,23 @@
+Bulanık fotoğrafı netleştirmek için uygulamalara para verme. Bedavası var, adı Upscayl.
+
+🐈 Kediyi ve Galata Kulesi'ni bilerek küçülttüm, sonra yapay zekaya büyüttürdüm. Videoda gördüğün bu.
+
+Nasıl kullanılıyor?
+1️⃣ upscayl.org adresinden indir, kur
+2️⃣ Fotoğrafı seç
+3️⃣ "Upscayl" düğmesine bas, bekle
+
+✅ Bedava ve açık kaynak
+✅ Windows, Mac ve Linux'ta çalışıyor
+✅ Fotoğrafın bilgisayarından çıkmıyor
+
+⚠️ Eksik yeri tahmin ederek dolduruyor. Manzarada, hayvanda, eşyada güzel. İnsan yüzünü değiştirebilir, aslını sakla. Bir de iyi bir ekran kartı istiyor, yoksa yavaş kalıyor.
+
+ℹ️ Videodaki denemeyi Upscayl'in içinde de olan türden bir modelle (Real-ESRGAN) yaptım, programın ekranından değil.
+
+📌 Kaydet, telefonunda bulanık fotoğrafı olan birine gönder.
+
+📷 Fotoğraflar: Pexels
+🎵 Müzik: "Wallpaper" Kevin MacLeod (incompetech.com), CC BY 4.0
+
+#yapayzeka #fotoğrafnetleştirme #upscayl #ücretsizprogram #bulanıkfotoğraf

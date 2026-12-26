@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><link rel="stylesheet" href="/ortak/motor.css"><script src="/kit/vendor/gsap.min.js"></script><script src="/ortak/motor.js"></script>
+<style>
+#s{--altk:#0b2f3d;--altv:#ffd23f;background:#ffc266}
+.dl{filter:drop-shadow(0 -10px 14px rgba(5,30,40,.35))}
+.kg{filter:drop-shadow(0 16px 14px rgba(5,30,40,.35))}
+#bas{left:60px;top:250px;font-size:236px;line-height:.98;color:#0f3f50;white-space:nowrap}
+#bas b{color:#e2402b;font-weight:400;display:inline-block;transform-origin:10% 90%}
+.bal{background:#fffdf4;color:#12323d;border-radius:60px;padding:24px 44px 30px;font-size:66px;white-space:nowrap}
+.not{left:90px;top:270px;width:850px;background:#fffdf4;color:#12323d;padding:56px 60px 66px;font:400 104px/1.08 El}
+.et{width:620px;left:60px;background:#fffdf4;color:#12323d;padding:26px 40px 32px;transform-origin:50% 0}
+.et i{position:absolute;top:18px;left:18px;width:0}.et .an{font-size:112px;color:#e2402b}.et .el{font-size:62px;margin-top:-2px}
+.tb{color:#fffdf4;font-size:62px}
+</style>
+<div id="s"><div class="k" id="kam">
+<svg class="k" id="gok" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="830" cy="640" r="230" fill="#ffe2a3"/><circle cx="830" cy="640" r="165" fill="#fff0c9"/></svg>
+<div class="a an" id="bas">FİKRİNİ<br><b>BATIRT</b></div>
+<svg class="k dl" id="d1" width="1080" height="4200" style="overflow:visible"></svg><svg class="k dl" id="d2" width="1080" height="4200" style="overflow:visible"></svg>
+<svg class="a kg" id="gemi" style="left:0;top:0;overflow:visible" width="10" height="10"></svg>
+<div id="filo"></div>
+<svg class="k dl" id="d3" width="1080" height="4200" style="overflow:visible"></svg>
+<svg class="a kg" id="simit" style="left:0;top:0;overflow:visible" width="10" height="10"></svg>
+<svg class="k dl" id="d4" width="1080" height="4200" style="overflow:visible"></svg>
+<svg class="a" id="balik" style="left:0;top:0;overflow:visible" width="10" height="10"></svg>
+<svg class="a" id="su" style="left:0;top:0;overflow:visible" width="10" height="10"></svg>
+<svg class="a kg" id="gulle" style="left:0;top:0;overflow:visible" width="10" height="10"><circle r="62" fill="#1b2328"/><circle cx="-20" cy="-22" r="16" fill="#4b5a61"/></svg>
+</div>
+<div class="k" id="bl"><div class="a bal kg" style="left:70px;top:300px">Nasıl fikir?</div><div class="a bal kg" style="left:430px;top:440px">Tutar mı sence?</div><div class="a bal kg" style="left:120px;top:590px">Güzel mi?</div></div>
+<div class="a not kg" id="not"></div>
+<div id="etk"><div class="a et kg" style="top:240px"><div class="an">KİRA YÜKSEK</div><div class="el">aylık 40.000 lira</div></div><div class="a et kg" style="top:500px;left:330px;width:640px"><div class="an">30 MÜŞTERİ?</div><div class="el">o sadece senin tahminin</div></div><div class="a et kg" style="top:745px;width:700px"><div class="an">ANNEN HASTA</div><div class="el">dükkân o gün kapalı</div></div></div>
+<div id="den"><div class="a an kg" id="d5" style="left:70px;top:250px;font-size:210px;color:#0f3f50">5 GÜN<div style="font-size:112px;color:#e2402b">ÖN SİPARİŞ AL</div></div>
+<div id="on5"><div class="a an" style="left:70px;top:240px;font-size:300px;color:#0f3f50" id="say">0</div><div class="a el" style="left:380px;top:300px;font-size:92px;line-height:1;color:#0f3f50">yabancı<br>müşteri, günde</div><div class="a" id="adam" style="left:70px;top:600px;width:900px"></div></div>
+<div class="a an kg" id="acma" style="left:150px;top:600px;font-size:200px;color:#fffdf4;background:#e2402b;padding:6px 60px 22px">AÇMA!</div></div>
+<div id="sif"><div class="a an" style="left:70px;top:230px;font-size:350px;color:#0f3f50">0 TL</div><div class="a el" style="left:84px;top:620px;font-size:96px;color:#0f3f50">harcadın, cevabı aldın</div></div>
+<div class="a an" id="son" style="left:60px;top:240px;font-size:200px;color:#0f3f50">SENİN<br>FİKRİN NE?</div>
+</div>
+<script>
+const dalga=(id,y,g,r,p,h)=>{const e=$(id);const pt=document.createElementNS('http://www.w3.org/2000/svg','path');pt.setAttribute('fill',r);e.append(pt);const c=document.createElementNS('http://www.w3.org/2000/svg','path');c.setAttribute('fill','none');c.setAttribute('stroke','rgba(255,255,255,.28)');c.setAttribute('stroke-width',7);e.append(c);
+ FR.push(t=>{let d='';for(let x=-60;x<=1140;x+=30)d+=(x==-60?'M':'L')+x+' '+(y+Math.sin(x/170+t*h+p)*g+Math.sin(x/71+t*h*1.6+p*2)*g*.35).toFixed(1);pt.setAttribute('d',d+'L1140 4200L-60 4200Z');c.setAttribute('d',d)})};
+const gemiSvg=(ad,k=1)=>`<g transform="scale(${k})"><path d="M-30 -60L-10 -330L150 -70Z" fill="#fff6dd"/><path d="M-30 -60L-10 -330L-150 -70Z" fill="#e9d9b4"/><path d="M-290 -120L290 -120L190 70L-190 70Z" fill="#fffaea"/><path d="M-290 -120L-120 -120L-190 70Z" fill="#eadbb8"/><path d="M290 -120L120 -120L190 70Z" fill="#f3e6c6"/><text x="0" y="6" text-anchor="middle" font-family="Anton" font-size="${ad.length>9?66:84}" fill="#e2402b">${ad}</text></g>`;
+kur(()=>{
+ dalga('#d1',1010,20,'#2a8c9c',0,1.3);dalga('#d2',1070,24,'#1f7485',1.4,-1.5);dalga('#d3',1165,26,'#165c6d',2.6,1.7);dalga('#d4',1240,28,'#0f4655',.7,-1.9);
+ $('#gemi').innerHTML='<g id="gg">'+gemiSvg('EV YEMEĞİ')+'<g id="del"></g></g>';
+ const D=[[-190,-62],[205,-66],[0,42]];$('#del').innerHTML=D.map(([x,y])=>`<g transform="translate(${x} ${y})"><g class="dk"><path d="M-34 -8L-16 -30L6 -22L30 -30L36 2L22 28L-6 22L-30 26Z" fill="#0f4655"/></g></g>`).join('');
+ $('#simit').innerHTML='<g id="sm"><ellipse rx="330" ry="92" fill="none" stroke="#fffaea" stroke-width="86"/><g stroke="#e2402b" stroke-width="88" fill="none"><path d="M-330 0A330 92 0 0 0 -200 73"/><path d="M200 73A330 92 0 0 0 330 0"/></g></g>';
+ $('#simit').style.zIndex=0;
+ const BA=[[1500,1,95,'#f08a4b',.0],[1610,-1,70,'#2a8c9c',.4],[1740,1,60,'#ffd23f',.7],[1800,-1,110,'#1f7485',.15]];
+ $('#balik').innerHTML=BA.map(b=>`<g><path d="M-1 0C-.5 -.55 .5 -.5 1 0C.5 .5 -.5 .55 -1 0Z" fill="${b[3]}"/><path d="M-.85 0L-1.5 -.42L-1.36 0L-1.5 .42Z" fill="${b[3]}"/><circle cx=".6" cy="-.08" r=".08" fill="#0b2f3d"/></g>`).join('');const bg=$$('#balik>g');FR.push(t=>bg.forEach((e,i)=>{const b=BA[i],u=((t*.055*(1+i*.18)+b[4])%1)*1500-200;e.setAttribute('transform',`translate(${b[1]>0?u:1080-u} ${b[0]+Math.sin(t*2+i*2)*14}) rotate(${Math.sin(t*2.4+i)*5}) scale(${b[1]*b[2]} ${b[2]})`)}));
+ // zaman
+ const vur=W(0,'batırt'),b2=W(7,'batıralım'),k=[W(4,'Kira'),W(4,'Günde'),W(4,'Annen')],del=S(3),can=S(5),yuk=can+.25;
+ const bat=t=>{let z=0;k.forEach((a,i)=>z+=ss(a+.15,a+1.1,t)*[45,85,240][i]);z+=ss(del,del+.4,t)*30;return z*(1-ss(yuk,yuk+.9,t))};
+ FR.push(t=>{const h=t<vur?0:Math.exp(-(t-vur)*2.4)*Math.sin((t-vur)*9)*15;let y=1085+Math.sin(t*1.7)*14+bat(t),x=540+Math.sin(t*.6)*26,r=Math.sin(t*1.4)*3.5+h+ss(k[0],k[2]+1,t)*13*(1-ss(yuk,yuk+.6,t));
+  const kc=ss(.0,.5,t)*0+1;$('#gg').setAttribute('transform',`translate(${x} ${y}) rotate(${r}) scale(${1.12})`);
+  $('#sm').setAttribute('transform',`translate(${x} ${lerp(-300,1140,geri((t-can)/.5))+Math.sin(t*1.7)*14}) rotate(${Math.sin(t*1.4)*3})`)});
+ goster('#gemi',0,S(7));goster('#simit',can,S(7));
+ tl.fromTo('.dk',{scale:0},{scale:1.25,duration:.22,ease:'back.out(3)',stagger:.22,transformOrigin:'50% 50%'},W(3,'üç')-.1);[0,1,2].forEach(i=>ses(W(3,'üç')-.1+i*.22,'delik'));tl.to('.dk',{scale:0,duration:.2},yuk+.3);
+ // kapak yazisi
+ tl.fromTo('#bas b',{rotation:0,y:0},{rotation:11,y:70,duration:.7,ease:'bounce.out'},vur+.06);goster('#bas',0,S(1)-.02);
+ // gulle
+ const G=(t0,x,hy)=>{const e=$('#gulle');FR.push(t=>{if(t<t0-.4||t>t0+.6)return;const q=(t-t0+.32)/.32;e.style.transform=`translate(${lerp(x+520,x,q)}px,${lerp(-100,hy,q*q)}px)`;e.style.visibility=q>0&&q<1.05?'inherit':'hidden'});ses(t0-.3,'islik');ses(t0,'gum');
+  const s=$('#su');const R=rs(t0*99|0),P=[...Array(26)].map(()=>[R()*2-1,R()*.8+.5,R()*26+12]);const g=document.createElementNS('http://www.w3.org/2000/svg','g');s.append(g);FR.push(t=>{const u=t-t0;g.innerHTML=u<0||u>1.1?'':P.map(([a,v,r],i)=>`<circle cx="${x+a*360*u*1.5}" cy="${hy+40-v*1500*u+1900*u*u}" r="${r*(1-u*.6)}" fill="${i%3?'#d9f3f3':'#7cc6cf'}"/>`).join('')})};
+ $('#gulle').style.visibility='hidden';G(vur+.05,600,1040);
+ tl.to('#kam',{x:10,y:-14,duration:.05,repeat:7,yoyo:true},vur+.05);tl.set('#kam',{x:0,y:0},vur+.5);
+ // satir 1
+ const q=[W(1,'nasıl')-.1,W(1,'diye')+.1,W(1,'soruyor')+.2];goster('#bl',q[0],S(2)-.05);$$('.bal').forEach((e,i)=>pat(e,q[i],{r:[-4,3,-2][i]}));
+ const yem=document.createElement('div');yem.className='a an';yem.id='yem';yem.style.cssText='left:70px;top:250px;font-size:190px;color:#0f3f50';yem.innerHTML='ANNENİN<br>YEMEKLERİ';$('#s').append(yem);goster(yem,S(1)-.02,q[0]);pat(yem,S(1),{r:-2});
+ // satir 2: not kagidi, kelime kelime
+ const n=$('#not'),ws=Z.satir[2].slice(3);n.innerHTML=ws.map(w=>`<span>${w.w}</span>`).join(' ').replace('</span> <span>Bu','</span><br><span style="color:#e2402b">Bu').replace(/<span>(fikir|batarsa|neden|batar\?)/g,'<span style="color:#e2402b">$1');goster(n,S(2),S(3)+.1);pat(n,S(2),{r:-2,ses:'kagit'});$$('span',n).forEach((e,i)=>{tl.fromTo(e,{opacity:0},{opacity:1,duration:.06},ws[i].t-.03);ses(ws[i].t,'kalem',.6)});cik(n,S(3)-.15,{y:-900,rotation:8},.3);
+ // etiketler
+ goster('#etk',S(4)-.1,can+.05);$$('.et').forEach((e,i)=>{pat(e,k[i]-.05,{r:[-3,2,-2][i],y:-300,s:.8,ses:'kagit'});ses(k[i]+.3,'su')});cik('.et',can-.25,{y:-1200},.3);
+ // deneme
+ ses(can+.35,'su',1.4);const g5=W(5,'Beş')-.05,g15=W(5,'Günde')-.05,ac=W(5,'açma')-.08;
+ const nas=document.createElement('div');nas.className='a an';nas.style.cssText='left:70px;top:260px;font-size:210px;color:#0f3f50';nas.innerHTML='ÖNCE<br>DENE';$('#s').append(nas);goster(nas,can,g5);pat(nas,can+.05,{r:-2});
+ goster('#d5',g5,g15);pat('#d5',g5,{r:-2});goster('#on5',g15,S(6));goster('#acma',ac,S(6));pat('#acma',ac,{r:-7,s:2.4,dr:6,ses:'damga'});
+ $('#adam').innerHTML=[...Array(15)].map(()=>`<svg width="104" height="150" style="margin:0 8px 14px 0" viewBox="0 0 104 150"><g class="ad"><circle cx="52" cy="38" r="30" fill="#0f3f50"/><path d="M8 148C8 96 28 78 52 78S96 96 96 148Z" fill="#0f3f50"/></g></svg>`).join('');
+ const sa=W(5,'on'),sb=ac-.35;tl.fromTo('.ad',{opacity:.16},{opacity:1,duration:.05,stagger:(sb-sa)/15},sa);for(let i=0;i<15;i++)ses(sa+(sb-sa)/15*i,'tik',.6);FR.push(t=>$('#say').textContent=cl(Math.floor((t-sa)/(sb-sa)*15)+1,0,15));
+ goster('#sif',S(6),S(7));pat('#sif .an',S(6),{r:-2,s:1.8,ses:'damga'});pat('#sif .el',W(6,'öğrendin')-.3,{r:1});
+ // filo
+ goster('#son',S(7),99);pat('#son',S(7),{r:-2});goster('#filo',S(7),99);const F=[['KAFE',200,960,.42],['BUTİK',860,990,.46],['KUAFÖR',330,1130,.55],['SENİNKİ',735,1120,.74]];
+ $('#filo').innerHTML=F.map(f=>`<svg class="a kg" style="left:0;top:0;overflow:visible" width="10" height="10"><g>${gemiSvg(f[0])}</g></svg>`).join('');const fg=$$('#filo svg>g');
+ FR.push(t=>{if(t<S(7)-.1)return;fg.forEach((e,i)=>{const f=F[i],u=t-S(7)-i*.12;const h=i==3&&t>b2?Math.exp(-(t-b2)*2)*Math.sin((t-b2)*9)*18+ss(b2,b2+1.2,t)*12:0;e.setAttribute('transform',`translate(${lerp(i%2?1500:-400,f[1],1-(1-cl(u/.7))**3)} ${f[2]+Math.sin(t*1.8+i)*12+(i==3?ss(b2+.1,b2+1.4,t)*130:0)}) rotate(${Math.sin(t*1.5+i)*4+h}) scale(${f[3]})`)})});
+ G(b2+.1,760,1050);ses(0,'su',.8);
+});
+</script></html>

@@ -1,0 +1,27 @@
+Beş dakikalık ses mesajını dinleme, oku. Bedava bir program sesi yazıya çeviriyor.
+
+Adı Buzz. Şunlarda işe yarıyor:
+🎧 Uzun ses mesajları
+🎓 Ders kaydı
+🤝 Toplantı ve röportaj
+🎬 Videona altyazı (SRT dosyası veriyor)
+
+Nasıl kullanılıyor?
+1️⃣ sourceforge.net/projects/buzz-captions sayfasından indir, kur
+2️⃣ Ses dosyasını içine at
+3️⃣ Dili Türkçe seç, başlat
+
+✅ Bedava ve açık kaynak
+✅ Windows, Mac ve Linux'ta çalışıyor
+✅ Ses bilgisayarından çıkmıyor
+
+⚠️ İlk açılışta dil dosyasını indirmek için bir kez internet ister. Windows "bilinmeyen uygulama" uyarısı verebilir. Yeni sürüm eski Intel Mac'lerde çalışmıyor. Özel isimleri karıştırabilir, göndermeden önce oku.
+
+⚠️ Başkasının sesini, toplantısını kaydetmeden önce izin al.
+
+😅 Uzun ses atan arkadaşını etiketle, artık kaçışı yok.
+📌 Kaydet, lazım olacak.
+
+🎵 Müzik: "Fluffing a Duck" Kevin MacLeod (incompetech.com), CC BY 4.0
+
+#yapayzeka #sesiyazıyaçevirme #altyazı #ücretsizprogram #dersnotu
