@@ -4,7 +4,7 @@ await document.fonts.load("60px PS", "Tıkla ğşİ"); await document.fonts.read
 TL.END = CUTS[CUTS.length - 1][2]; const CUT = [...CUTS.map(c => [c[0], c[1], 0]), ["son", 99]];
 const SRC = Object.fromEntries((await (await fetch("kaynak.json")).json()).map(c => [c[0], [Math.ceil(c[1] * FPS - 1e-6), Math.ceil(c[2] * FPS - 1e-6)]])); // render edilen kareler; ses gelince yalnız cut.json değişir
 const GEC = { h2: 2, otuzbes: 2, dere: 2, neden: 1, nasil: 1, fark: 1, park: 1, logo: 1 }; // 1: buhar kaplar ve açılır, 2: suya dalış kabarcıkları
-const GS = [["kapan", .20], ["park", .26], ["agiz", .18], ["iki", .16], ["harita", .20]];
+const GS = [["kapan", .22], ["park", .24], ["agiz", .16], ["iki", .16], ["harita", .22]];
 const RD = Array.from({ length: 90 }, (_, i) => { const r = k => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); }; return [r(1), r(2), r(3), r(4)]; });
 const IM = {};
 async function img(src) { if (IM[src] !== undefined) return IM[src]; const i = new Image(); i.src = src; try { await i.decode(); IM[src] = i; } catch (e) { IM[src] = null; } const k = Object.keys(IM).filter(s => s.startsWith("bg/")); if (k.length > 6) delete IM[k[0]]; return IM[src]; }
