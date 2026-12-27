@@ -1,0 +1,20 @@
+Sen de bir karakter çiz, yürüt. Aracın adı Animated Drawings, ücretsiz, adresi aşağıda.
+
+Bu sarımsak kağıda kalemle çizildi. Yapay zeka fotoğrafından kollarını ve bacaklarını buldu, sonra oynattı. Domuzda ise kuyruğu kol sandı.
+
+Çizimini canlandırmak için:
+
+✏️ Çizgisiz beyaz kağıda iki ayaklı bir karakter çiz, kolları gövdesine değmesin
+📷 Gölge düşürmeden fotoğrafını çek
+💻 Tarayıcına yaz: sketch.metademolab.com
+Fotoğrafı yükle, eklem yerlerini kontrol et, hareketini seç
+
+Bilmen gerekenler:
+Site yalnızca kişisel kullanım için. 18 yaşından büyük olman ve kendi çizimini yüklemen gerekiyor. Üstüne isim yazma.
+Ben videoda sitenin kendisini değil, aynı aracın bilgisayara kurulan açık kaynak sürümünü kullandım. Çizimler de o sürümün örneklerinden. Masa, telefon ve kamera hareketi sonradan eklendi.
+
+Bu akşam denemek için kaydet.
+
+Araç ve çizimler: Meta, Animated Drawings (MIT lisansı). Müzik: "Funkorama" Kevin MacLeod (incompetech.com), CC BY 4.0
+
+#yapayzeka #çizim #animasyon
