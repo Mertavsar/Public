@@ -9,7 +9,8 @@ while i<len(v):
         while j<len(v) and v[j:j+12].any():j+=1
         P.append([max(0,i-3),min(len(v),j+5)]);i=j
     i+=1
-o=[];HIZ=1.17
+import os
+o=[];HIZ=float(os.environ.get('HIZ','1.17'))
 for k,(i,j) in enumerate(P):
     x=a[i*H:j*H].copy();n=int(.012*SR);x[:n]*=np.linspace(0,1,n);x[-n:]*=np.linspace(1,0,n)
     r=np.sqrt((x**2).mean());x*=np.clip(.1/r,.8,1.35)      # cumleler ayni guclulukte

@@ -1,4 +1,4 @@
-Bu Kız Kulesi'ni Claude'a tek cümleyle yaptırdım. Güzeldi ama yanlıştı. Sonra fotoğrafını gösterdim.
+Yapay zeka istediğini yapmıyorsa uzun uzun yazma, fotoğrafını göster. Bu Kız Kulesi fotoğraf değil, Claude'a iki cümleyle yaptırdım.
 
 İlk cümle: "Bana Blender'da Kız Kulesi yap, gerçekçi olsun."
 Direği kısa çıktı, duvarları pencereyle doldurdu, yandaki binayı da uydurdu.
@@ -6,7 +6,9 @@ Direği kısa çıktı, duvarları pencereyle doldurdu, yandaki binayı da uydur
 İkinci cümle: "Bu gerçek fotoğrafı. Kız Kulesi'ni buna benzet."
 Bu sefer oldu.
 
-Kendi yerin için böyle dene:
+Aynı şey odan, dükkânın, tasarımın için de denenir: beğendiğin örneği göster, "buna benzet" de.
+
+Kız Kulesi gibi bir yer yaptırmak istersen:
 
 📷 Yapmak istediğin yerin net bir fotoğrafını bul
 💬 Claude Code'a fotoğrafı ver, şunu yaz:
