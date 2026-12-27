@@ -1,6 +1,6 @@
 # captions.json -> cut.json + tl.json (sahneler sese oturur)
 import json, re
-W = json.load(open('../ses/captions.json')); src = open('../blender/plan.py').read(); P = eval(src[src.index('P = [')+4:src.index('\nt = 0')]); i = 0; S = []; ch = []
+W = json.load(open('../ses/captions.json')); src = open('../blender/plan.py').read(); P = eval(src[src.index('P = [')+4:src.index('\nt = 0')]); P = [p for p in P if p[0] not in ('beni', 'kangal')]; i = 0; S = []; ch = []
 for n, x, b in P:
     k = len(x.split()); w = W[i:i+k]; assert [a['w'] for a in w] == x.split(), (n, x, [a['w'] for a in w]); i += k; S.append((n, w[0]['s'])); cur = []
     for a in w:

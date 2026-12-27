@@ -4,7 +4,7 @@
 
 [calm] Kangal balığı doğada en çok, taşların üstündeki minik yosunlarla besleniyor. Sıcak havuzlarda ise doğal besin çok az. [amazed] İnsan suya girince, derisi onlar için kolay bir besin oluyor. [curious] Peki bunu nasıl yapıyorlar?
 
-[excited] Beni balığı, deriyi sert ağız hareketleriyle didikliyor. [calm] Kangal balığı ise, yumuşamış deriyi yiyor. [curious] Kangal balığının ağzı, başının altında. [amazed] Ağzının hemen altındaki yapışkan diskle taşlara tutunuyor. [curious] Peki deredeki akrabalarından farkları ne?
+[curious] Kangal balığının ağzı, başının altında. [amazed] Ağzının hemen altındaki yapışkan diskle taşlara tutunuyor. [curious] Peki deredeki akrabalarından farkları ne?
 
 [calm] Kangal balığı, kaplıcanın yakınındaki serin derede de yaşıyor. [amazed] Ama kaplıcadakiler, deredekilerden daha kısa kalıyor. [warm] Bugün burası bir tabiat parkı. [amazed] Yani dışarıda kar yağarken bile, bu küçük balıklar sıcak suda yüzüyor.
 
