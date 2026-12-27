@@ -5,6 +5,7 @@ Seçmeli mini diziler. İzleyici yorumla karar verir, sonraki bölüm ona göre 
 ## Hazır olanlar
 - Logo: `profil.png`, `yazili-logo.png` (`logo.js`). Anlamı: bölünmüş oynat tuşu; beyaz bizim hikâye, sarı izleyicinin seçtiği son.
 - Ad ve biyografi: `profil.txt`
+- YouTube üst kapağı: `youtube/ust-kapak.jpg` (`cephe.py` çizer, `ust-kapak.js` yazıyı koyar). Kanal geneli içindir, diziye özel öge konmaz.
 - Kapak kalıbı: `node kapak.js <bölüm>/kapak.json`. Bütün kapaklar logo renklerinde (siyah, kırık beyaz, sarı).
 - Son Sipariş 1. bölüm: `../videolar/hikaye/1-son-siparis`. Yayınlandı. Oylama: GİR / KAÇ.
 
