@@ -1,0 +1,20 @@
+# DijitalPazarlAI: kanalın durumu (27 Aralık 2026)
+
+Yapay zekanın tamamını basitçe öğreten kanal. Reklam ajansı içeriği yok. Profil ve konu listesi: `sayfa.md`.
+
+## Videolar
+| Video | Durum |
+|---|---|
+| seri/1 - 7 | Beğenilmedi, yayınlanmaz. Bu görünüme dönme: düz çizgi film, kalın yazı, tek zemin |
+| seri/8-sil (Herkesi sildim, IOPaint) | Yayınlandı. Yorumda silinen yerin bozukluğuyla dalga geçildi |
+| seri/9-kizkulesi | Sesli hâli bitti: ana fikir "uzun uzun yazma, fotoğrafını göster" |
+
+## Beğenilen kalıp
+Gerçek araç, gerçek çıktı, gerçek önce ve sonra. Her 2-3 saniyede yeni görüntü. Koyu, sade, ince yazı. Aracın beceremediği de söylenir. Sayfa numarası, ilerleme çubuğu, etiket yok.
+
+## Sıradaki iş
+Kız Kulesi videosunun sonunda "Sıradaki neresi olsun?" diye soruldu. Yeni konu yorumlara ya da `fikir-bankasi.md` ve `sayfa.md` listesine göre seçilir. Her konu önce burada denenir, çalışmayan yayınlanmaz.
+
+## Video nasıl yapılıyor
+`videolar/seri/KURULUM.md`. Seslendirmeyi kullanıcı HeyGen'de kendi klonlanmış sesiyle yapıp gönderir. `ortak/ses_duzelt.py` sesi temizler (HIZ ile hızlandırır), `ortak/dinle.py` yazıya döker.
+Görüntü kaynakları repoda değil; 9. videonun Blender sahnesi `videolar/seri/9-kizkulesi/kaynak` altındadır.
