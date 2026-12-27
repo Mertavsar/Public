@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><link rel="stylesheet" href="/ortak/motor.css"><script src="/kit/vendor/gsap.min.js"></script><script src="/ortak/motor.js"></script>
+<style>
+@font-face{font-family:IT;font-weight:100 900;src:url(/ortak/font/inter-tight-latin-ext-wght-normal.woff2);unicode-range:U+0100-02FF,U+20BA}
+@font-face{font-family:IT;font-weight:100 900;src:url(/ortak/font/inter-tight-latin-wght-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+#s{background:#000;font-family:IT;font-weight:600;color:#fff}
+#alt{font:700 78px/1.1 IT;letter-spacing:-2px;-webkit-text-stroke:0;top:262px;filter:none;text-shadow:0 3px 8px #000,0 0 40px #000c}#alt .v{color:#fff}#alt span{color:rgba(255,255,255,.62);transform:none!important;margin:0!important}
+.k{overflow:hidden}.k>img,.sal>img{position:absolute;width:1080px;height:1920px;left:0;top:0}.sal{position:absolute;inset:0;transform-origin:50% 55%}
+.ek{position:absolute;left:0;top:0;width:688px;height:1528px;transform-origin:0 0;background:#101216;border-radius:46px;overflow:hidden;font-weight:500;letter-spacing:-.02em}
+.ek:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff1,#fff0 38%,#0002)}
+.sa{position:absolute;left:52px;top:34px;font-size:34px;font-weight:600}.pi{position:absolute;right:52px;top:40px;width:50px;height:25px;border:3px solid #fffb;border-radius:7px}.pi:after{content:"";position:absolute;left:3px;top:3px;bottom:3px;width:11px;background:#ff5a4a;border-radius:2px}
+.b{position:absolute;left:48px;right:48px}.kc{color:#9aa1ac;font-size:36px}.by{font-size:62px;line-height:1.1;font-weight:700;letter-spacing:-.035em}
+.kt{position:absolute;left:34px;right:34px;background:#1d2027;border-radius:34px;padding:36px 38px}
+.sr{color:#ffc53d}
+#yag{position:absolute;inset:0;mix-blend-mode:screen}
+#gr{position:absolute;inset:-128px;opacity:.13;mix-blend-mode:overlay;z-index:60}#vi{position:absolute;inset:0;z-index:59;background:radial-gradient(ellipse 72% 66% at 50% 50%,#0000 55%,#000c)}
+#kar{position:absolute;inset:0;background:#000;z-index:58}
+.sec{position:absolute;width:1080px;text-align:center;font-weight:800;font-size:210px;letter-spacing:-.05em;line-height:1;text-shadow:0 6px 40px #000,0 0 90px #000}
+</style>
+<div id="s">
+<div class="k" id="A"><div class="sal" id="as"><img src="/gecici/motor.jpg"><div class="ek" id="ae">
+ <div class="sa">02:47</div><div class="pi"></div>
+ <div class="b" style="top:150px"><div class="kc">Gecenin son siparişi</div><div class="by" style="margin-top:12px">Yeni sipariş</div></div>
+ <div class="kt" id="a1" style="top:350px"><div class="kc">Teslimat adresi</div><div class="by" style="margin-top:16px">Gül Sokak 12<br>Kat 2, Daire 6</div><div class="sr" id="a2" style="font-size:44px;margin-top:26px;font-weight:600">Ev adresinle aynı</div></div>
+ <div class="kt" id="a3" style="top:760px;background:#2a2417"><div class="sr" style="font-size:38px;font-weight:600">Sipariş notu</div><div class="by" style="margin-top:18px;line-height:1.16"><span id="a4">Zili çalma,</span><br><span id="a5">içerideki<br>uyanmasın.</span></div></div>
+ <div class="kt" style="top:1290px;background:#ffc53d;color:#17130a;text-align:center;font-size:50px;font-weight:700;padding:42px">Yola çık</div>
+</div></div></div>
+<div class="k" id="B"><div class="sal" id="bs" style="transform-origin:50% 34.5%"><img src="/gecici/bina.jpg"></div></div>
+<div class="k" id="C"><div class="sal" id="cs"><img id="ci"></div></div>
+<canvas id="yag" width="1080" height="1920"></canvas>
+<div class="k" id="D"><div class="sal" id="ds"><img id="di"></div></div>
+<div class="k" id="E"><div class="sal" id="es"><img src="/gecici/el.jpg"><div class="ek" id="ee">
+ <div class="sa">02:58</div><div class="pi"></div>
+ <div class="b" style="top:140px;display:flex;gap:26px;align-items:center"><div style="width:92px;height:92px;border-radius:50%;background:#343943"></div><div><div style="font-size:48px;font-weight:700">Müşteri</div><div class="kc" id="e0">çevrimiçi</div></div></div>
+ <div style="position:absolute;left:0;right:0;top:272px;height:2px;background:#ffffff18"></div>
+ <div class="kt" id="e1" style="top:330px;left:40px;right:auto;border-radius:12px 40px 40px 40px;background:#262a33;padding:34px 40px"><div class="by" style="font-size:74px">Seni gördüm.</div></div>
+ <div class="kt" id="e2" style="top:520px;left:40px;right:auto;border-radius:12px 40px 40px 40px;background:#262a33;padding:30px 40px;font-size:60px;letter-spacing:.12em;color:#9aa1ac">•••</div>
+</div></div></div>
+<div class="k" id="F"><div class="sal" id="fs"><img id="fi"></div></div>
+<div class="k" id="G"><div class="sal" id="gs" style="transform-origin:50% 45%"><img src="/gecici/ayak.jpg"></div></div>
+<div class="k" id="H"><div class="sal" id="hs"><img src="/gecici/el2.jpg"><div class="ek" id="he">
+ <div class="sa">03:01</div><div class="pi"></div>
+ <div class="b" style="top:150px"><div class="by">Sipariş detayı</div></div>
+ <div class="kt" style="top:300px"><div class="kc">Kurye</div><div class="by" style="margin-top:14px">Kerem A.</div></div>
+ <div class="kt" id="h1" style="top:540px;background:#2a2417"><div class="sr" style="font-size:38px;font-weight:600">Siparişi veren</div><div class="by" style="margin-top:14px;font-size:92px" id="h2">Kerem A.</div></div>
+ <div class="kt" style="top:830px"><div class="kc">Teslimat adresi</div><div style="margin-top:14px;font-size:48px;font-weight:600">Gül Sokak 12, Daire 6</div></div>
+</div></div></div>
+<div class="k" id="I"><div class="sal" id="is"><img src="/gecici/son1.jpg" id="i1"><img src="/gecici/son2.jpg" id="i2"></div>
+ <div class="sec" id="i3" style="top:1010px">GİR</div><div class="sec" id="i4" style="top:1290px;color:#ff4b3a">KAÇ</div><div class="sec" id="i5" style="top:1235px;font-size:58px;font-weight:500;letter-spacing:-.02em;color:#fffc">ya da</div></div>
+<div id="kar"></div><div id="vi"></div><canvas id="gr" width="668" height="1088" style="width:1336px;height:2176px"></canvas>
+</div><script src="sahne.js"></script></html>
