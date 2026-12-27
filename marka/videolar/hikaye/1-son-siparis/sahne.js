@@ -1,4 +1,4 @@
-window.ALTTOP=t=>t<S(1)-.08?-400:236;const KO=43,KP=49,KG=73;
+let KR=1e9;window.ALTTOP=t=>t<S(1)-.08||(t>KR&&t<S(8)-.2)?-400:t>=W(5,'Ama')-.06&&t<S(6)-.06?850:236;const KO=41,KP=47,KG=71;
 kur(async()=>{
  // telefon ekranini 3D telefonun koselerine oturt
  const oturt=async(q,f)=>{const [p0,p1,p2,p3]=await(await fetch('/gecici/'+f+'.json')).json(),w=688,h=1528;
@@ -28,7 +28,7 @@ kur(async()=>{
  // 5 isim
  goster('#H',s6,s7);const ka=W(6,'Kendi')-.05;kamera('#hs',s6,s7,1.02,1.11,6,[ka]);tl.fromTo('#h2',{opacity:0},{opacity:1,duration:.12},ka);ses(ka,'vurus',1);
  // 6 golge, karanlik, golge yaklasti
- const kr=bit(7)+.25,r=s8-.28;goster('#I',s7,999);kamera('#is',s7,kr,1.08,1.42,5,[]);kamera('#is',r,Z.dur,1.12,1.24,6,[r]);ses(s7,'ugul',1);
+ const kr=bit(7)+.25,r=s8-.28;KR=kr;goster('#I',s7,999);kamera('#is',s7,kr,1.08,1.42,5,[]);kamera('#is',r,Z.dur,1.12,1.24,6,[r]);ses(s7,'ugul',1);
  FR.push(t=>{$('#i2').style.opacity=t>=r-.05?1:0});ses(kr,'anahtar',1);ses(kr+.3,'kalp',1);ses(r,'anahtar',.8);ses(r+.02,'vurus',1.2);ses(Z.dur-1,'kalp',.8);
  tl.fromTo('#i3',{opacity:0},{opacity:1,duration:.12},W(8,'Girer'));tl.fromTo('#i5',{opacity:0},{opacity:1,duration:.12},W(8,'kaçar')-.1);tl.fromTo('#i4',{opacity:0},{opacity:1,duration:.12},W(8,'kaçar'));
  // isik kesintileri: [bas, son]
