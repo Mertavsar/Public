@@ -18,12 +18,12 @@ kur(async()=>{
  // 2 bina + jenerik, sonra pencere
  const p=s3;goster('#B',s2,p);kamera('#bs',s2,p,1.02,1.2,5);goster('#C',p,s4);kamera('#cs',p,s4,1.04,1.12,5);goster('#yag',0,s4);ses(s2,'vurus',.5);
  const jt=bit(2)+.2;goster('#J',jt,p);tl.fromTo('#j1',{opacity:0,letterSpacing:'.12em'},{opacity:1,letterSpacing:'.2em',duration:1.1,ease:'power2.out'},jt);tl.fromTo('#j2',{opacity:0},{opacity:1,duration:.4},jt+.35);ses(jt,'vurus',1);
- klip('#ci','/gecici/pe/',KP,p+.1,15);ses(W(3,'Çıkarken'),'kalp',.8);
+ klip('#ci','/gecici/ype/',KP,p+.1,15);ses(W(3,'Çıkarken'),'kalp',.8);
  // 3 koridor, mesaj
- const m=W(4,'Telefon')-.06;goster('#D',s4,m);klip('#di','/gecici/ko/',KO,m-1.7,24);kamera('#ds',s4,m,1.03,1.03,4);for(let i=0;s4+.1+i*.42<m-.1;i++)ses(s4+.1+i*.42,'adim',.7);
+ const m=W(4,'Telefon')-.06;goster('#D',s4,m);klip('#di','/gecici/yko/',KO,m-1.7,24);kamera('#ds',s4,m,1.03,1.03,4);for(let i=0;s4+.1+i*.42<m-.1;i++)ses(s4+.1+i*.42,'adim',.7);
  goster('#E',m,s5);const sg=W(4,'Seni')-.12;kamera('#es',m,s5,1.02,1.12,6,[m,sg]);ses(m,'titre',1);gel('#e1',sg);ses(sg,'vurus',.9);const y=sg+1.15;gel('#e2',y);FR.push(t=>$('#e0').textContent=t>=y?'yazıyor…':'çevrimiçi');
  // 4 kapi acilir, bakis ayakkabiya iner, sonra kendi ayagi
- const g=W(5,'Ama')-.06;goster('#F',s5,g);klip('#fi','/gecici/gi/',KG,s5+.1,Math.max(16,KG/(g-s5-.25)));kamera('#fs',s5,g,1.03,1.06,4);ses(s5+.02,'gicir',1);
+ const g=W(5,'Ama')-.06;goster('#F',s5,g);klip('#fi','/gecici/ygi/',KG,s5+.1,Math.max(16,KG/(g-s5-.25)));kamera('#fs',s5,g,1.03,1.06,4);ses(s5+.02,'gicir',1);
  goster('#G',g,s6);kamera('#gs',g,s6,1.04,1.16,6);ses(g,'vurus',1);ses(g+.6,'kalp',.9);ses(g+1.4,'kalp',.9);
  // 5 isim
  goster('#H',s6,s7);const ka=W(6,'Kendi')-.05;kamera('#hs',s6,s7,1.02,1.11,6,[ka]);tl.fromTo('#h2',{opacity:0},{opacity:1,duration:.12},ka);ses(ka,'vurus',1);

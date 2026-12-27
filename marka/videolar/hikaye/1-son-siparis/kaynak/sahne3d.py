@@ -234,6 +234,7 @@ if SC=='koridor':
 elif SC=='giris':
     dunya((20,30,40),.012);pv=daire(0,float(env('SEN','0')),1.,float(env('GOL')) if env('GOL') else None);lamba('SPOT',(.55,-1.8,1.55),float(env('FEN','70')),(210,225,255),.03,(math.radians(62),0,0),spot_size=1.0,spot_blend=.9)
     c=kam((.47,-1.75,1.60),(.47,0,1.32),25)
+    if env('ON'):lamba('SPOT',(.30,-.2,1.9),float(env('ON')),(200,218,255),.02,(math.radians(82),0,math.radians(-4)),spot_size=.42,spot_blend=.9)
     def an(t):
         # 0-.45 kapi aralanir, .5-1 bakis ayakkabiya iner
         k=min(1,t/.5);k=1-(1-k)**2.2;pv.rotation_euler[2]=math.radians(82*k);q=max(0,min(1,(t-.5)/.42));q=q*q*(3-2*q);yon(c,(.47+.01*math.sin(t*9),-1.75+.95*q,1.60-.12*q),(.47,.0+.66*q+ .0,1.32-1.24*q),.01*math.sin(t*7))
