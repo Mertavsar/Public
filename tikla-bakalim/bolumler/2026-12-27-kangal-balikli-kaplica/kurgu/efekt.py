@@ -16,12 +16,12 @@ def ekle(a, an, db):
     O[i:i + len(a)] += a[:len(O) - i]
 def parca(f, b, e, an, db, hiz=1.): a = yuk(f, hiz)[int(b * SR):int(e * SR)].copy(); m = int(.04 * SR); a[:m] *= np.linspace(0, 1, m)[:, None]; a[-m:] *= np.linspace(1, 0, m)[:, None]; ekle(a, an, db)
 D = C['h1'][1] - C['h1'][0]
-koy('kvus', on('h1', .10), -27, .75); koy('kvus', on('h1', .62 * D), -21, .85); koy('kdalis', on('h2', .02), -16, 1.)           # uzaydan iniş: derin hava akışı, sonra suya dalış
+koy('kvus', on('h1', .10), -27, .75); koy('kvus', on('h1', .62 * D), -25, .85); koy('kdalis', on('h2', .02), -16, 1.)           # uzaydan iniş: derin hava akışı, sonra suya dalış
 koy('kvus', on('harita', .9), -30, .7); koy('kesinti', on('kaplica', .3), -30, .9)                                                  # uçuşlar
-for n, db, hz in (('otuzbes', -22, 1.12), ('dere', -21, .92)): koy('kdalis', on(n, .10), db, hz)                                   # suya dalış geçişleri
-for n, db, hz in (('neden', -26, 1.), ('nasil', -27, 1.15), ('fark', -26, .88), ('park', -25, .78), ('logo', -26, .95)): koy('kesinti', on(n, .28), db, hz)   # buhar: yumuşak esinti
+for n, db, hz in (('otuzbes', -24, 1.12), ('dere', -21, .92)): koy('kdalis', on(n, .10), db, hz)                                   # suya dalış geçişleri
+for n, db, hz in (('neden', -29, 1.), ('nasil', -29, 1.15), ('fark', -26, .88), ('park', -25, .78), ('logo', -26, .95)): koy('kesinti', on(n, .28), db, hz)   # buhar: yumuşak esinti
 for n, d, k, db in (('h2', .9, 4., -30), ('deri', .8, 11., -31), ('soru', 1.0, 17., -29)): parca('ksicak', k, k + 1.6, on(n, d), db)  # sıcak suyun kaynaması
-koy('kdalis', on('soru', .75), -25, 1.25, .8)
+koy('kdalis', on('soru', .75), -28, 1.25, .8)
 parca('kabarcik', 16.0, 16.35, on('soru', 2.62), -26, 1.5)                                                                          # yorum balonu
 r = yuk('kgeri', 1.15); L = min(len(r), int((C['rewind'][1] - C['rewind'][0]) * SR)); r = r[:L].copy(); w_ = yuk('kruzgar')[:L][::-1]; r = r / np.abs(r).max() * .55 + w_ / np.abs(w_).max() * np.linspace(.2, .8, L)[:, None]; m = int(.05 * SR); r[:m] *= np.linspace(0, 1, m)[:, None]; r[-m * 3:] *= np.linspace(1, 0, m * 3)[:, None]; k = int(C['rewind'][0] * SR); O[k:k + L] += r.astype(np.float32) * 10 ** (-17 / 20)   # geri sarma: plak + ters rüzgâr
 n = int(E * SR)
@@ -30,6 +30,6 @@ def yatak(f, tab, gec=.18):
     for k, db in tab.items(): g[int(C[k][0] * SR):int(C[k][1] * SR)] = 10 ** (db / 20)
     w = int(gec * SR); cs = np.cumsum(np.r_[np.zeros(w), g, np.zeros(w)]); g = (cs[w:] - cs[:-w])[w // 2:w // 2 + n] / w; O[:n] += np.tile(d, (n // len(d) + 1, 1))[:n] * g[:, None]
 yatak('kdere', dict(h2=-37, harita=-38, kaplica=-31, park=-34))                                                                    # orman deresi, kuş
-yatak('kruzgar', dict(kapan=-36, soru=-41, logo=-35, park=-40)); yatak('ksicak', {k: -42 for k in ('h2', 'otuzbes', 'dayan', 'iki', 'az', 'deri', 'kapan')})
+yatak('kruzgar', dict(kapan=-39, soru=-41, logo=-35, park=-40)); yatak('ksicak', {k: -42 for k in ('h2', 'otuzbes', 'dayan', 'iki', 'az', 'deri', 'kapan')})
 O = O[:n]; O[-int(.6 * SR):] *= np.linspace(1, 0, int(.6 * SR))[:, None]
 wavfile.write('fx.wav', SR, np.clip(O, -1, 1).astype(np.float32)); print('fx', round(E, 2), 'tepe %.1f dB' % (20 * np.log10(np.abs(O).max())))
