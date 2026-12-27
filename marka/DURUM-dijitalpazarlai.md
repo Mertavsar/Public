@@ -8,6 +8,7 @@ Yapay zekanın tamamını basitçe öğreten kanal. Reklam ajansı içeriği yok
 | seri/1 - 7 | Beğenilmedi, yayınlanmaz. Bu görünüme dönme: düz çizgi film, kalın yazı, tek zemin |
 | seri/8-sil (Herkesi sildim, IOPaint) | Yayınlandı. Yorumda silinen yerin bozukluğuyla dalga geçildi |
 | seri/9-kizkulesi | Sesli hâli bitti: ana fikir "uzun uzun yazma, fotoğrafını göster" |
+| seri/10-cizim | Konu onaylandı, araç denendi, metin hazır. Kullanıcının kağıt çizimi ve sesi bekleniyor |
 
 ## Beğenilen kalıp
 Gerçek araç, gerçek çıktı, gerçek önce ve sonra. Her 2-3 saniyede yeni görüntü. Koyu, sade, ince yazı. Aracın beceremediği de söylenir. Sayfa numarası, ilerleme çubuğu, etiket yok.
