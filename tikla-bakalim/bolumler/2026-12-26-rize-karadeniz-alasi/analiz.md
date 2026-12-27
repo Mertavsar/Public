@@ -13,10 +13,10 @@ M1, M2, M3, M4 makalelerinin tam metni okundu; (ö) işaretliler yalnız arama �
 | Yavruda kırmızı ve siyah benek; denize geçerken solar, gümüşe döner | M3 | M2, M4 (derinin gümüşleşmesi) |
 | Vücut tuzlu suya hazırlanıyor (smoltlaşma) | M4 | M2, M3 |
 | Denizde balıkla besleniyor, hızla büyüyor | M2 (besin) | M3 (hızlı gelişme) |
-| Dere ağzındaki acı suda tatlı suya alışıyor | M2 | (tek kaynak) |
+| Yumurta zamanı denizden dereye giriyor ("dere ağzına varıyor") | M1 | M3 |
 | Yolda büyük engelleri aşıyor | M1 | Wikipedia "Black Sea salmon" (ö) |
 | Çakıllı yere yumurtluyor | M2 | M1 |
-| Dişi kuyruğuyla çukur kazıp üstünü örtüyor | animaldiversity.org (ö) | wildtrout.org (ö) |
+| Dişi kuyruğuyla çukur kazıp üstünü örtüyor | Springer s00114-010-0656-0, S. trutta (ö) | animaldiversity.org, wildtrout.org (ö) |
 | Bugün görmek zor | M3 ("almost impossible to come across") | M2 (doğal stok azaldı) |
 | Bazıları ömür boyu derede kalıyor, benekleri kalıyor | M3 | M2 |
 
@@ -28,3 +28,5 @@ M1, M2, M3, M4 makalelerinin tam metni okundu; (ö) işaretliler yalnız arama �
 - Yeni açılış: "Rize'de akıntıya karşı yüzen bu balık, Karadeniz'den geliyor. Oysa denizde değil, derede doğdu." Dayanak: M1-M4 (derede doğar, denizde büyür, yumurtlamak için dereye döner).
 - Yeni sahneler: açılış, geçmişe dönüş, harita, doğum, yavru, değişim, engel, derede kalan. Köprü, taşlar ve balık boyları temsilidir.
 - Harita: il ve ülke sınırları gerçek veri (amCharts geodata, turkeyHigh); kabartma temsili.
+
+- 2026-12-27 yeniden kontrol: "dere ağzında tatlı suya alışıyor" ikinci kaynakta bulunamadı, metinden çıkarıldı. Yuva kazma bilgisi yakın akraba Salmo trutta içindir; Karadeniz alası için ayrı kaynak bulunamadı.
