@@ -137,23 +137,36 @@ def ekrankose(M):
     json.dump(r,open(OUT.rsplit('.',1)[0]+'.json','w'));print('ekran',r)
 def eldiven(M):
     """sol el telefonu arkadan kavrar"""
-    mt=mat('eld',lambda k:bsdf(k,k.mix(k.rg(k.noise(40,4),.4,.7),lin(20,20,22),lin(40,40,43)),.62,0.,k.m('ADD',k.noise(55,5),k.m('MULTIPLY',k.noise(500,2),.3)),.55,.004))
+    mt=mat('eld',lambda k:bsdf(k,lin(13,13,15),k.rg(k.noise(60,4),.35,.65,.34,.55),0.,k.m('ADD',k.noise(900,2),k.m('MULTIPLY',k.noise(90,5),.8)),.35,.0012))
     o=[]
-    for i,(z,l,r) in enumerate(((.030,.0,.0098),(.008,.003,.0102),(-.014,.001,.0100),(-.035,-.004,.0088))):
-        o.append(boru([(-.012,.034,z-.012),(.022,.031,z-.004),(.043,.018,z),(.0475+l*.2,.002,z+.002),(.0415+l*.3,-.0085,z+.003),(.034+l,-.0105,z+.004)],[r*1.1,r*1.08,r,r,r*.93,r*.8],mt))
-    o.append(boru([(-.02,.036,-.07),(-.041,.026,-.045),(-.050,.008,-.016),(-.0465,-.006,.012),(-.0405,-.0115,.031)],[.017,.0155,.0125,.0112,.0088],mt))
+    for i,(z,l,r) in enumerate(((.026,.0,.0086),(.006,.003,.0090),(-.0145,.001,.0087),(-.0335,-.004,.0076))):
+        o.append(boru([(-.012,.034,z-.012),(.022,.031,z-.004),(.041,.019,z),(.0465+l*.2,.004,z+.002),(.0425+l*.3,-.0065,z+.003),(.036+l,-.0098,z+.004)],[r*1.15,r*1.12,r*1.03,r*1.06,r*.98,r*.88],mt));o.append(top(mt,(.0355+l,-.0098,z+.004),r*.9,(1.25,.9,1)))
+    o.append(boru([(-.02,.036,-.07),(-.041,.026,-.045),(-.049,.010,-.016),(-.0462,-.003,.010),(-.0415,-.0095,.028)],[.0165,.0145,.0112,.0104,.0092],mt));o.append(top(mt,(-.0408,-.0098,.030),.0095,(.95,.85,1.35)))
     o.append(top(mt,(0,.036,-.03),.03,(1.35,.5,1.6)));o.append(top(mt,(-.012,.036,-.066),.03,(1.1,.62,1.2)))
     o.append(boru([(-.008,.036,-.07),(-.004,.044,-.12),(0,.056,-.17)],[.03,.029,.031],mt))
-    g=birles(o,.0016,mt,5);kol=orgu(boru([(-.002,.05,-.135),(.004,.07,-.2),(.02,.11,-.34)],[.044,.052,.062],kumas('mont',(24,27,34))))
+    g=birles(o,.0010,mt,4);kol=orgu(boru([(-.002,.05,-.135),(.004,.07,-.2),(.02,.11,-.34)],[.044,.052,.062],kumas('mont',(24,27,34))))
     q=kol.modifiers.new('s','SUBSURF');q.render_levels=2;d=bpy.data.textures.new('kir','CLOUDS');d.noise_scale=.03;q=kol.modifiers.new('d','DISPLACE');q.texture=d;q.strength=.016
     bpy.context.view_layer.update()
     for x in(g,kol):x.matrix_world=M@x.matrix_world
 def kaskli(x,y,z,mt,rz=0.):
-    """kaskli insan golgesi, 1.80 m"""
-    p=[top(mt,(0,0,1.655),.155,(.88,1.02,1.0)),kutu(0,-.10,1.60,.20,.14,.16,mt,.05),boru([(0,.01,1.55),(0,.01,1.4)],.07,mt),
-       boru([(0,0,1.44),(0,0,1.25),(0,0,1.02),(0,0,.86)],[.16,.205,.175,.175],mt),boru([(-.14,0,1.41),(0,0,1.45),(.14,0,1.41)],[.085,.10,.085],mt)]
-    for s in(-1,1):p+=[boru([(s*.165,0,1.42),(s*.222,.01,1.22),(s*.232,.0,1.06),(s*.222,-.05,.86),(s*.212,-.07,.74)],[.082,.068,.057,.05,.045],mt),boru([(s*.075,0,.92),(s*.085,0,.5),(s*.09,.01,.08)],[.11,.088,.074],mt),top(mt,(s*.115,-.06,.05),.06,(.85,2.0,.8))]
-    o=birles(p,.012,mt,5);o.location=(x,y,z);o.rotation_euler[2]=rz;return o
+    """kaskli, sirtinda siparis cantasi olan kurye golgesi, 1.80 m, -y'ye bakar"""
+    mo=kumas('mont2',(26,28,34),300);g=[]
+    v=birles([boru([(0,.01,1.52),(0,.01,1.44),(0,.0,1.30),(.005,0,1.12),(.01,0,.98),(.01,0,.84)],[.075,.135,.195,.185,.178,.172],mo),boru([(-.175,.01,1.385),(-.08,.01,1.455),(.08,.01,1.45),(.175,.01,1.375)],[.075,.095,.095,.075],mo),
+      boru([(-.185,.01,1.40),(-.245,.02,1.24),(-.268,.03,1.08),(-.262,-.03,.93),(-.25,-.07,.82)],[.078,.075,.066,.060,.052],mo),boru([(.185,.01,1.39),(.24,.02,1.22),(.258,.03,1.06),(.245,-.05,.92),(.225,-.10,.81)],[.078,.075,.066,.060,.052],mo),
+      top(mo,(-.247,-.085,.775),.045,(.8,1,1.25)),top(mo,(.22,-.115,.765),.045,(.8,1,1.25))],.009,mo,3)
+    d=bpy.data.textures.new('kv','CLOUDS');d.noise_scale=.07;q=v.modifiers.new('d','DISPLACE');q.texture=d;q.strength=.03;g.append(v)
+    for s,yy in((-1,0),(1,-.07)):
+        b=birles([boru([(s*.088,0,.90),(s*.105,yy*.4,.68),(s*.112,yy*.8,.48),(s*.12,yy,.10)],[.105,.092,.074,.066],mo),top(mo,(s*.125,yy-.05,.045),.06,(.8,2.1,.75))],.009,mo,3);q=b.modifiers.new('d','DISPLACE');q.texture=d;q.strength=.02;g.append(b)
+    ks=duz('kask',(14,14,16),.18);kx=bpy.data.objects.new('kx',None);C.objects.link(kx);kx.location=(0,0,1.53);kx.rotation_euler=(math.radians(6),math.radians(13),0)
+    h=birles([top(ks,(0,.012,.135),.14,(.93,1.08,1.0)),top(ks,(0,-.055,.055),.095,(1.0,1.05,.75)),top(ks,(0,.05,.06),.105,(1.0,1.0,.8))],.006,ks,6)
+    vz=top(duz('vizor',(4,4,5),.05),(0,-.03,.135),.128,(.93,1.05,.52))
+    for o in(h,vz):o.parent=kx
+    ca=kutu(0,.33,1.30,.48,.38,.58,duz('canta',(34,30,28),.55),.03);se=kutu(0,.33,1.595,.49,.39,.02,duz('canta',(34,30,28),.55),.008)
+    rf=mat('refl',lambda k:bsdf(k,lin(190,196,190),.3));k4=kutu(0,-.186,1.13,.33,.004,.028,rf,0)
+    ob0=bpy.data.objects.new('kurye',None);C.objects.link(ob0)
+    for o in g+[kx,ca,se]:o.parent=ob0
+    bpy.data.objects.remove(k4,do_unlink=True)
+    ob0.location=(x,y,z);ob0.rotation_euler[2]=rz;return ob0
 # ================= sahneler
 def daire(acik=0.,sensor=1.,ic=1.,golge=None):
     """apartman sahanligi (y<0) + daire holu (y>0). kapi y=0, x 0..0.95"""
@@ -233,7 +246,7 @@ elif SC=='ayak':
     c=kam((.475,-.17,1.5),(.475,.10,0),25);an=lambda t:None
 elif SC=='el':
     dunya((20,30,40),.02);daire(0,float(env('SEN','1')),0.)
-    M=Matrix.Translation((.475,-1.86,1.47))@Matrix.Rotation(math.radians(-14),4,'X')@Matrix.Rotation(.05,4,'Y');telefon(M,2.2);eldiven(M);lamba('AREA',(.475,-1.90,1.48),.35,(170,190,210),.1,(math.radians(-100),0,0))
+    M=Matrix.Translation((.475,-1.86,1.47))@Matrix.Rotation(math.radians(-14),4,'X')@Matrix.Rotation(.05,4,'Y');telefon(M,2.2);eldiven(M);lamba('AREA',(.475,-1.90,1.48),.35,(170,190,210),.1,(math.radians(-100),0,0));lamba('AREA',(.80,-2.05,1.62),1.0,(255,196,140),.12,(math.radians(20),math.radians(60),0))
     c=kam((.47,-2.17,1.55),(.476,-1.86,1.473),43,f=2.8,odak=.32);an=lambda t:None
 elif SC=='motor':
     dunya((14,20,34),.6)
@@ -300,7 +313,7 @@ elif SC=='bina':
         # balkon demiri orta sutun disinda
     for x in(-6.6,6.6):sil(duz('oluk',(120,116,108),.5,.3),(x,Y-.08,9),.06,18)
     for kt in(2,3,4):kutu(-7.2,Y-.45,kt*KT+.3,1.4,1.0,.14,dv,.01)
-    g=kaskli(LX+float(env('GX','.0')),Y+.52,LZ-1.32,duz('golge',(9,9,10),.8),float(env('GR','0')))
+    g=kaskli(LX,Y+.52,LZ-1.32,duz('golge',(9,9,10),.8),float(env('GR','0')))
     # sokak lambasi, agac, park etmis kutular
     sil(dem,(-3.6,-.1,3),.06,6);boru([(-3.6,-.1,5.9),(-3.5,-.35,6.3),(-3.2,-1.1,6.4)],.045,dem);kutu(-3.1,-1.3,6.38,.22,.5,.09,dem,.03);kutu(-3.1,-1.3,6.325,.17,.42,.02,isik('sok',(255,166,84),45),0)
     lamba('SPOT',(-3.1,-1.3,6.3),1500,(255,160,80),.15,(0,0,0),spot_size=2.5,spot_blend=.6);lamba('AREA',(10,-9,12),260,(110,140,220),5,(math.radians(50),0,math.radians(48)))
@@ -310,7 +323,7 @@ elif SC=='bina':
     def an(t):
         x=float(env('G0','-.62'));y=float(env('G1','.18'));e=min(1,t/.6);e=e*e*(3-2*e);g.location[0]=LX+x+(y-x)*e;g.location[2]=LZ-1.32+.012*abs(math.sin(e*8));g.rotation_euler[2]=math.radians(80*(1-max(0,min(1,(t-.5)/.25)))) 
 # ================= cizim
-R=S.render;R.engine='CYCLES';y=S.cycles;y.device='CPU';y.samples=SPP;y.use_denoising=True;y.denoiser='OPENIMAGEDENOISE';y.use_adaptive_sampling=True;y.adaptive_threshold=.03;y.max_bounces=6;y.diffuse_bounces=3;y.transparent_max_bounces=8;y.sample_clamp_indirect=4;y.caustics_reflective=False;y.caustics_refractive=False
+R=S.render;R.engine='CYCLES';y=S.cycles;y.device='CPU';y.samples=SPP;y.use_denoising=True;y.denoiser='OPENIMAGEDENOISE';y.use_adaptive_sampling=True;y.adaptive_threshold=.03;y.max_bounces=int(env("SEK","6"));y.diffuse_bounces=min(3,int(env("SEK","6"))-1);y.transparent_max_bounces=8;y.sample_clamp_indirect=4;y.caustics_reflective=False;y.caustics_refractive=False
 R.resolution_x,R.resolution_y=W,H;R.image_settings.file_format='JPEG';R.image_settings.quality=95;R.use_persistent_data=True
 S.view_settings.view_transform='AgX';S.view_settings.look=env('LOOK','AgX - Medium High Contrast');S.view_settings.exposure+=float(env('EXP','0'))
 if env('KIRP'):a=[float(v) for v in env('KIRP').split(',')];R.use_border=True;R.use_crop_to_border=True;R.border_min_x,R.border_max_x,R.border_min_y,R.border_max_y=a

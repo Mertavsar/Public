@@ -1,9 +1,9 @@
-window.ALTTOP=()=>262;
+window.ALTTOP=()=>236;
 kur(async()=>{
  // telefon ekranini 3D telefonun koselerine oturt
  const oturt=async(q,f)=>{const [p0,p1,p2,p3]=await(await fetch('/gecici/'+f+'.json')).json(),w=688,h=1528;
   const [x0,y0]=p0,[x1,y1]=p1,[x2,y2]=p2,[x3,y3]=p3,dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3,n=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/n,k=(dx1*sy-sx*dy1)/n;
-  const a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;const z=document.createElement('div');z.style.cssText='position:absolute;left:0;top:0;width:688px;height:1528px;background:#050506;transform-origin:0 0';$(q).before(z);z.style.transform=$(q).style.transform=`matrix3d(${a/w},${d/w},0,${g/w},${b/h},${e/h},0,${k/h},0,0,1,0,${x0},${y0},0,1)`};
+  const a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;const z=document.createElement('div');z.style.cssText='position:absolute;left:-7px;top:-7px;width:702px;height:1542px;background:#050506;transform-origin:7px 7px';$(q).before(z);z.style.transform=$(q).style.transform=`matrix3d(${a/w},${d/w},0,${g/w},${b/h},${e/h},0,${k/h},0,0,1,0,${x0},${y0},0,1)`};
  await oturt('#ae','motor');await oturt('#ee','el');await oturt('#he','el2');
  const n=(t,s)=>Math.sin(t*1.7+s)*.5+Math.sin(t*2.9+s*2.3)*.3+Math.sin(t*5.3+s*1.1)*.12;
  // elde kamera: a..b arasi z0->z1 yaklasma + titreme
@@ -11,19 +11,19 @@ kur(async()=>{
  const gel=(q,t)=>tl.fromTo(q,{opacity:0,y:36},{opacity:1,y:0,duration:.3,ease:'power3.out'},t);
  const [s3,s4,s5,s6,s7]=[3,4,5,6,7].map(i=>S(i)-.06);
  // 1 motor
- goster('#A',0,s3);kamera('#as',0,s3,1.05,1.17,6,[0.02]);ses(0,'vurus',.8);ses(0,'titre',.8);
+ goster('#A',0,s3);kamera('#as',0,s3,1.02,1.10,6,[0.02]);ses(0,'vurus',.8);ses(0,'titre',.8);
  gel('#a2',W(0,'evimdi')-.35);ses(W(0,'evimdi')-.35,'tik',.8);gel('#a3',S(2)+.15);ses(S(2)+.15,'titre',.6);
  // 2 bina, sonra pencere
  const p=W(3,'Salonun')-.08;goster('#B',s3,p);kamera('#bs',s3,p,1.03,1.16,5);goster('#C',p,s4);kamera('#cs',p,s4,1.04,1.10,5);goster('#yag',0,s4);
  klip('#ci','/gecici/pe/',48,p+.1,18);ses(p,'vurus',.75);ses(W(3,'Çıkarken'),'kalp',.7);
  // 3 koridor
  const m=W(4,'Telefon')-.06;goster('#D',s4,m);klip('#di','/gecici/ko/',42,m-1.75,24);kamera('#ds',s4,m,1.03,1.03,4);for(let i=0;i<4;i++)ses(s4+.1+i*.42,'adim',.7);
- goster('#E',m,s5);kamera('#es',m,s5,1.03,1.13,6,[m,W(4,'Seni')]);ses(m,'titre',1);gel('#e1',W(4,'Seni')-.12);ses(W(4,'Seni')-.12,'vurus',.9);const y=W(4,'gördüm')+.55;gel('#e2',y);FR.push(t=>$('#e0').textContent=t>=y?'yazıyor…':'çevrimiçi');
+ goster('#E',m,s5);kamera('#es',m,s5,1.02,1.10,6,[m,W(4,'Seni')]);ses(m,'titre',1);gel('#e1',W(4,'Seni')-.12);ses(W(4,'Seni')-.12,'vurus',.9);const y=W(4,'gördüm')+.55;gel('#e2',y);FR.push(t=>$('#e0').textContent=t>=y?'yazıyor…':'çevrimiçi');
  // 4 kapi aciliyor, bakis ayakkabiya iner
  const g=W(5,'Ayağımdakinin')-.08;goster('#F',s5,g);klip('#fi','/gecici/gi/',72,s5+.1,Math.max(16,72/(g-s5-.35)));kamera('#fs',s5,g,1.03,1.04,4);ses(s5+.02,'gicir',1);
  goster('#G',g,s6);kamera('#gs',g,s6,1.04,1.16,6);ses(g,'vurus',1);ses(g+.55,'kalp',.9);ses(g+1.35,'kalp',.9);
  // 5 isim
- goster('#H',s6,s7);kamera('#hs',s6,s7,1.03,1.16,6,[W(6,'Kendi')]);tl.fromTo('#h2',{opacity:0},{opacity:1,duration:.12},W(6,'Kendi')-.05);ses(W(6,'Kendi')-.05,'vurus',1);
+ goster('#H',s6,s7);kamera('#hs',s6,s7,1.02,1.11,6,[W(6,'Kendi')]);tl.fromTo('#h2',{opacity:0},{opacity:1,duration:.12},W(6,'Kendi')-.05);ses(W(6,'Kendi')-.05,'vurus',1);
  // 6 secim: isik gider gelir, golge yaklasir
  const q=W(7,'Yoruma')-.05,r=W(7,'İkinci');goster('#I',s7,999);kamera('#is',s7,Z.dur,1.03,1.12,5,[r+.2]);ses(s7,'ugul',1);
  FR.push(t=>{$('#i2').style.opacity=t>=r+.2?1:0});
