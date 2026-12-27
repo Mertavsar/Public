@@ -140,3 +140,14 @@ Kullanıcı: "Başlangıç neden bir önceki Van ile aynı", "balıklar küçük
 - Müzik, geçiş sesi, geri sarma sesi ve görüntüsü her videoda yeni (CC0, sayfasından doğrula).
 - Harita: `2026-12-26-rize-karadeniz-alasi/blender/harita2.py`. Türkiye canlı, komşular soluk, ülke sınırı kalın beyaz, iller ince beyaz, konu ili kırmızı.
 - **Ses gelince önce sonunu kontrol et** (27.12.2026): mp3 "Sizin orada bu balı-" diye kelime ortasında kesikti; sentalign bunu fark etmedi, bütün cümleleri yanlış yere yaydı. Çok sayıda ŞÜPHELİ HIZ = metin sesle aynı değil. Son 0,3 sn sessiz değilse kesiktir; Descript dökümüyle (srt) doğrula.
+
+## İstisnayı baştan söyle (27.12.2026, Rize yorumları)
+- İzleyici, videonun ortasında söylenen istisnayı görmeden "yanlış" diye yazıyor. Tür başka yerde de varsa ya da bazıları farklı davranıyorsa bunu ilk 25 saniyede söyle.
+
+## Gerçek yerden aç (27.12.2026, Kangal)
+Kullanıcı: "gerçekten konumu bul, oraya zoom ile girelim", "balıkları ve ortamı gerçekten oralar gibi yap", "gerçek görüntüyü animasyonlaştır, kafandan atma", "sağlıkla ilgili yorum yapmayalım".
+- Yer videosu Türkiye'den gerçek konuma inen tek çekimle açılır; kanca cümlesi inerken söylenir. Örnek: `bolumler/2026-12-27-kangal-balikli-kaplica/blender/` (`vadi.py` gerçek vadi, `yer_doku.py` uydu dokuları, `sahneler.py` `s_h1` iniş, `s_harita` yol üstünde uçuş).
+- Kaynaklar (ağda açık): Sentinel-2 `sentinel-cogs.s3.us-west-2.amazonaws.com` (bulutsuz günü json'dan seç, 10 m), yükselti `s3.amazonaws.com/elevation-tiles-prod/terrarium`, yerleşim `tile.openstreetmap.org` (dere, yol, bina, havuz konumu elle okunur). Açıklamaya "Copernicus Sentinel-2, © OpenStreetMap" yazılır.
+- Hayvanın rengi makalelerdeki fotoğraftan alınır (`pdfimages`). Kangal balığı ilk çizimde fazla açık renkti, gerçekte koyu ve benekli.
+- Fotoğrafı görülmeyen ayrıntı (cephe, pencere, taş deseni) çizilmez; sade kütle bırakılır, kamera yakına girmez.
+- Kaynaklar sayıda ayrışıyorsa (Kangal uzaklığı 10/13/14/17 km) sayı söylenmez.
