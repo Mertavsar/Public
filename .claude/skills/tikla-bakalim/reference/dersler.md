@@ -151,3 +151,8 @@ Kullanıcı: "gerçekten konumu bul, oraya zoom ile girelim", "balıkları ve or
 - Hayvanın rengi makalelerdeki fotoğraftan alınır (`pdfimages`). Kangal balığı ilk çizimde fazla açık renkti, gerçekte koyu ve benekli.
 - Fotoğrafı görülmeyen ayrıntı (cephe, pencere, taş deseni) çizilmez; sade kütle bırakılır, kamera yakına girmez.
 - Kaynaklar sayıda ayrışıyorsa (Kangal uzaklığı 10/13/14/17 km) sayı söylenmez.
+
+## Tartışmalı bilgiyi tek görüşle anlatma (27.12.2026, Rize yorumları)
+- Olan: Makalede dere alabalığını ayrı tür sayan görüş (Salmo rizeensis, Turan ve ark. 2010) yazıyordu; video yalnız "aynı türün iki grubu" görüşünü anlattı. Yöre halkı "kırmızı benekli denize inmez, uydurma" diye yazdı.
+- Metin yazılmadan önce ayrıca aranır: (1) bilim insanları bu konuda anlaşamıyor mu, (2) yöre halkı bu adla hangi hayvanı kastediyor. Çıkan sonuç metinle birlikte kullanıcıya söylenir.
+- Görüş ayrılığı varsa ya metnin başında açıkça söylenir ya da o cümle hiç kurulmaz.
