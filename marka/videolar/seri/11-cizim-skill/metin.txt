@@ -1,0 +1,9 @@
+Çocuklarınızın çizimini hareket ettiren bir Claude skill'i var.
+Kağıttaki karakter kalkıp zıplıyor.
+Önce çizimin fotoğrafını çek.
+Sonra skill'i Claude'a ekle, fotoğrafı yükle, bunu zıplat yaz.
+Claude resme bakıp kolları, bacakları buluyor. Skill de oynatıyor.
+Çizimi baştan yapmıyor. Çocuğun ne çizdiyse o hareket ediyor.
+El sallıyor, yürüyor, dans ediyor.
+Üç boyutlu yapmıyor, ses de eklemiyor.
+Yorumlara çizim yaz, skill'i sana göndereyim.

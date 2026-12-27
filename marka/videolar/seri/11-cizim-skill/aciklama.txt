@@ -1,0 +1,17 @@
+Yorumlara ÇİZİM yaz, çocuğunun çizimini hareket ettiren Claude skill'ini sana göndereyim.
+
+Çocuk çizimi canlandırmak için kağıda çizdiği karakterin fotoğrafı yetiyor. Claude kolların ve bacakların yerini buluyor, skill de çizimi zıplatıp dans ettiriyor. Çizim baştan yapılmıyor, çocuğun kalemi olduğu gibi kalıyor.
+
+Nasıl kullanılır:
+
+1. Claude'da Customize > Skills bölümünden dosyayı ekle. Skills görünmüyorsa ayarlardan kod çalıştırmayı aç
+2. Yeni sohbette çizimin fotoğrafını yükle
+3. "Bunu zıplat" yaz. El sallat, yürüt ya da dans ettir de diyebilirsin
+
+İyi sonuç için beyaz kağıt, tek karakter, gövdeden ayrı kollar ve gölgesiz bir fotoğraf seç. Kağıtta çocuğunun adı yazıyorsa fotoğrafa alma.
+
+Skill düz bir video veriyor. Buradaki masayı, telefonu ve müziği ben ekledim.
+
+Örnek çizimler: Meta Animated Drawings (MIT lisansı). Müzik: "Funkorama" Kevin MacLeod (incompetech.com), CC BY 4.0
+
+#yapayzeka #claude #çocukçizimi

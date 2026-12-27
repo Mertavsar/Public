@@ -8,7 +8,8 @@ Yapay zekanın tamamını basitçe öğreten kanal. Reklam ajansı içeriği yok
 | seri/1 - 7 | Beğenilmedi, yayınlanmaz. Bu görünüme dönme: düz çizgi film, kalın yazı, tek zemin |
 | seri/8-sil (Herkesi sildim, IOPaint) | Yayınlandı. Yorumda silinen yerin bozukluğuyla dalga geçildi |
 | seri/9-kizkulesi | Sesli hâli bitti: ana fikir "uzun uzun yazma, fotoğrafını göster" |
-| seri/10-cizim | Sessiz (müzikli) dikey hâli, kapak ve açıklama hazır. Kullanıcının HeyGen sesi bekleniyor |
+| seri/10-cizim | Masal hâli beğenilmedi, yerine 11 geçti |
+| seri/11-cizim-skill | "Çocuğunun çizimini hareket ettiren Claude skill'i". Müzikli video, kapak, açıklama ve skill hazır. HeyGen sesi bekleniyor. Yayından önce skill Claude hesabında denenmeli |
 
 ## Beğenilen kalıp
 Gerçek araç, gerçek çıktı, gerçek önce ve sonra. Her 2-3 saniyede yeni görüntü. Koyu, sade, ince yazı. Aracın beceremediği de söylenir. Sayfa numarası, ilerleme çubuğu, etiket yok.
