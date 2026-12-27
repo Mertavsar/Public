@@ -139,3 +139,4 @@ Kullanıcı: "Başlangıç neden bir önceki Van ile aynı", "balıklar küçük
 - Kanca cümlesinin kalıbını da değiştir ("Bu balık ... Ama ..." iki kez üst üste gelmesin); geri sarmadan sonraki sıra da (ad → harita) aynı kalmasın.
 - Müzik, geçiş sesi, geri sarma sesi ve görüntüsü her videoda yeni (CC0, sayfasından doğrula).
 - Harita: `2026-12-26-rize-karadeniz-alasi/blender/harita2.py`. Türkiye canlı, komşular soluk, ülke sınırı kalın beyaz, iller ince beyaz, konu ili kırmızı.
+- **Ses gelince önce sonunu kontrol et** (27.12.2026): mp3 "Sizin orada bu balı-" diye kelime ortasında kesikti; sentalign bunu fark etmedi, bütün cümleleri yanlış yere yaydı. Çok sayıda ŞÜPHELİ HIZ = metin sesle aynı değil. Son 0,3 sn sessiz değilse kesiktir; Descript dökümüyle (srt) doğrula.
