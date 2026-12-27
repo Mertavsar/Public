@@ -1,0 +1,27 @@
+Bu Kız Kulesi'ni Claude'a tek cümleyle yaptırdım. Güzeldi ama yanlıştı. Sonra fotoğrafını gösterdim.
+
+İlk cümle: "Bana Blender'da Kız Kulesi yap, gerçekçi olsun."
+Direği kısa çıktı, duvarları pencereyle doldurdu, yandaki binayı da uydurdu.
+
+İkinci cümle: "Bu gerçek fotoğrafı. Kız Kulesi'ni buna benzet."
+Bu sefer oldu.
+
+Kendi yerin için böyle dene:
+
+📷 Yapmak istediğin yerin net bir fotoğrafını bul
+💬 Claude Code'a fotoğrafı ver, şunu yaz:
+
+"Bilgisayarımdaki Blender'da bu fotoğraftaki yeri 3 boyutlu yap. Fotoğrafla yan yana koyup karşılaştır, benzeyene kadar düzelt."
+
+🖼 Bitince çıkan resme kendin de bak, yanlış yeri tek tek söyle
+
+Bilmen gerekenler:
+Blender ücretsiz. Claude Code ücretli planla geliyor.
+Cümlelerin yanına dosya yeri ve resim boyutu gibi teknik notlar da ekledim.
+Fotoğraftan sonra Claude sonucu kendi karşılaştırıp birkaç tur düzeltti.
+
+Sıradaki neresi olsun? Yoruma yaz, onu da yaptırayım.
+
+Fotoğraf: Ercan Uğur Yaşar, Pexels. Müzik: "Chill Wave" Kevin MacLeod (incompetech.com), CC BY 4.0
+
+#yapayzeka #kızkulesi #blender
