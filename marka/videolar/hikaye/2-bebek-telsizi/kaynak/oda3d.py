@@ -18,9 +18,9 @@ def gozler(par,r,dx,y,z,ir,bak=(0,0)):
 def bebek(loc,rz,kol=False,ir=True,egim=-18):
     """besikte ayakta duran 11 aylik bebek, -y'ye bakar"""
     tu=kumas('tulum',(206,196,176),700)
-    g=birles([boru([(0,.01,.50),(0,.0,.42),(0,.0,.32),(0,.005,.24)],[.05,.078,.092,.098],tu)]+[boru([(s*.045,.005,.25),(s*.055,-.01,.14),(s*.058,-.0,.04)],[.058,.05,.043],tu) for s in(-1,1)]+[top(tu,(s*.06,-.02,.03),.04,(.9,1.45,.75)) for s in(-1,1)],.006,tu,5);o=[g]
+    g=birles([boru([(0,.01,.50),(0,.0,.42),(0,.0,.32),(0,.005,.24)],[.05,.078,.092,.098],tu),boru([(-.085,.002,.452),(-.04,.004,.478),(.04,.004,.478),(.085,.002,.452)],[.040,.046,.046,.040],tu)]+[boru([(s*.045,.005,.25),(s*.055,-.01,.14),(s*.058,-.0,.04)],[.058,.05,.043],tu) for s in(-1,1)]+[top(tu,(s*.06,-.02,.03),.04,(.9,1.45,.75)) for s in(-1,1)],.006,tu,5);o=[g]
     for s in(-1,1):
-        p=[(s*.06,.0,.46),(s*.125,-.05,.53),(s*.14,-.10,.65)] if kol else [(s*.06,.0,.46),(s*.12,-.05,.40),(s*.10,-.15,.43)]
+        p=[(s*.075,.0,.455),(s*.125,-.05,.53),(s*.14,-.10,.65)] if kol else [(s*.075,.0,.455),(s*.118,-.05,.39),(s*.10,-.15,.43)]
         o.append(boru(p,[.037,.034,.028],tu));e=p[-1];o.append(top(ten,(e[0],e[1]-(.0 if kol else .02),e[2]+(.03 if kol else 0)),.027,(1,.8,1.15)))
         for j in range(4 if kol else 0):o.append(boru([(e[0]+(j-1.5)*.011,e[1],e[2]+.04),(e[0]+(j-1.5)*.017,e[1]-.004,e[2]+.072)],.0062,ten))
     kx=bpy.data.objects.new('kx',None);C.objects.link(kx);kx.location=(0,-.008,.492);kx.rotation_euler=(rad(egim),0,rad(4))
@@ -175,7 +175,7 @@ elif SB in('cihaz','telefon','yatak'):
         lamba('POINT',(0,-.2,.2),1.1,(120,190,160),.05);lamba('AREA',(-3.2,-1.2,1.9),30,(140,156,200),.7,(rad(50),0,rad(-75)))
         kam((-.1,-2.25,1.25),(-.86,.05,.05),27)
     else:
-        bpy.context.view_layer.update();T=Matrix.Translation((0,-1.2,.42))@Matrix.Rotation(rad(-64),4,'X')@Matrix.Rotation(rad(5),4,'Y')
+        bpy.context.view_layer.update();T=Matrix.Translation((0,-1.2,.428))@Matrix.Rotation(rad(-80),4,'X')@Matrix.Rotation(rad(5),4,'Y')
         q=kutu(0,-1.2,.30,2.2,1.6,.2,ga,.08);telefon(T,1.5);kam((0,-1.40,.83),(0,-1.2,.42),64,0.,2.8)
         lamba('AREA',(0,-1.32,.62),.6,(170,190,220),.1,(rad(-25),0,0));ekrankose(T)
     S.view_settings.exposure=.7
