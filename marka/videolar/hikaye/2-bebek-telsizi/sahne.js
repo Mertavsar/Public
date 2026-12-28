@@ -13,14 +13,14 @@ kur(async()=>{
  const sesli=t=>{let k=.06;[0,4].forEach(i=>{if(t>=S(i)-.03&&t<bit(i)+.1)k=i?.55:1});if(t>=S(4)&&t<S(5))k=Math.max(k,.5);return k};
  FR.push(t=>{const k=sesli(t),f=Math.floor(t*14);cu.forEach((e,i)=>{const r=rs(f*31+i)(),v=k*(1-Math.abs(i-(N-1)/2)/8)*(.45+.55*r);e.style.transform=`scaleY(${Math.max(.05,v)})`;e.style.background=v>.55?'#ff5a3c':v>.3?'#ffc53d':'#7fae9c'})});
  // 0-1 telsiz
- goster('#A',0,B(2));kamera('#as',0,B(1),1.42,1.5,6,[0],150,150);kamera('#as',B(1),B(2),1.2,1.08,5,[],60,0);ses(0,'parazit',.8);ses(0,'nefes',.8);ses(B(1),'vurus',.9);
+ FR.push(t=>{$('#A').style.display=t<B(2)||(t>=B(4)&&t<B(5))?'block':'none'});kamera('#as',0,B(1),1.42,1.5,6,[0],150,150);kamera('#as',B(1),B(2),1.2,1.08,5,[],60,0);ses(0,'parazit',.8);ses(0,'nefes',.8);ses(B(1),'vurus',.9);
  // 2-3 yatak odasi, jenerik, goz kapaklari
  goster('#yk',B(2),B(4));kamera('#ys',B(2),B(3),1.02,1.12,5);kamera('#ys',B(3),B(4),1.16,1.3,14,[],0,40,0,-60);
  const jt=bit(2)+.25;goster('#J',jt,B(3)-.1);tl.fromTo('#j1',{opacity:0,letterSpacing:'.10em'},{opacity:1,letterSpacing:'.16em',duration:1.1,ease:'power2.out'},jt);tl.fromTo('#j2',{opacity:0},{opacity:1,duration:.4},jt+.35);ses(jt,'vurus',1);
  FR.push(t=>{const a=B(3),b=B(4),u=cl((t-a)/(b-a));let k=0;if(t>=a){k=.35+.25*Math.sin(u*9)+.4*Math.exp(-(((u-.45)/.07)**2))+.5*Math.exp(-(((u-.97)/.05)**2))+.4*Math.exp(-(((u-.02)/.05)**2))}$('#g1').style.transform=`translateY(${lerp(-960,0,cl(k))}px)`;$('#g2').style.transform=`translateY(${lerp(960,0,cl(k))}px)`;$('#ys').style.filter=t>=a?`blur(${2+7*cl(k)}px)`:'none'});
  ses(B(3),'kalp',.9);ses(W(3,'Başım'),'kalp',1);ses(W(3,'Başım')+.8,'kalp',1);ses(W(3,'gözümü')+.2,'kalp',.9);
  // 4 ninni
- goster('#A',B(4),B(5));kamera('#as',B(4),B(5),1.05,1.42,6,[],0,130);ses(B(4),'ninni',1);ses(S(11)-.35,'ninnison',1);
+ kamera('#as',B(4),B(5),1.05,1.42,6,[],0,130);ses(B(4),'ninni',1);ses(S(11)-.35,'ninnison',1);
  // 5-7 telefon
  const kes=B(7);goster('#T',B(5),B(8));kamera('#ts',B(5),kes,1.05,1.2,6);kamera('#ts',kes,B(8),1.22,1.26,6,[kes]);ses(B(5),'cal',.8);ses(kes,'hat',1);
  const ac=W(5,'Eve')-.2;FR.push(t=>{const s=Math.max(0,Math.floor((t-ac)*1.0));$('#td').textContent=t<ac?'aranıyor…':t<kes?`00:0${Math.min(9,s)}`:'Arama sonlandı';$('#td').style.color=t<kes?'#a3a9b2':'#ff5a4a'});ses(W(6,'O')-.1,'ugul',1);
@@ -31,13 +31,13 @@ kur(async()=>{
  // 12-14 kamera doner
  const pk=W(13,'Kapıda');goster('#pa',B(12),pk+.25);FR.push(t=>{if(t<B(12)-.05||t>pk+.3)return;const u=cl((t-B(12)-.5)/(pk-B(12)-.5)),i=Math.round(u*39);const im=$('#pi'),s=`gorsel/pan/${String(i).padStart(4,'0')}.jpg`;if(im.dataset.s!==s){im.dataset.s=s;im.src=s;BEK.push(im.decode().catch(()=>{}))}});
  pz(B(12),.12,.5);for(let t=B(12)+.5;t<pk-.2;t+=.62)ses(t,'servo',.8);ses(pk,'anahtar',.8);
- goster('#kp',pk+.25,B(16));kamera('#kp .sal',pk+.25,B(15),1.0,1.12,0,[],0,-40);kamera('#kp .sal',B(15),B(16),1.3,1.42,0,[B(15)],-130,-150);pz(pk+.25,.15,.6);ses(B(15),'nefes',1);ses(B(15),'vurus',.9);
+ goster('#kp',pk+.25,B(16));kamera('#kp .sal',pk+.25,B(15),1.08,1.2,0,[],-70,-150);kamera('#kp .sal',B(15),B(16),1.3,1.42,0,[B(15)],-130,-150);pz(pk+.25,.15,.6);ses(B(15),'nefes',1);ses(B(15),'vurus',.9);
  // 16-17 kapi acilir
  const o=B(16),y=W(17,'Arkama')-.08;goster('#oda',o,B(18));FR.push(t=>{$('#o2').style.opacity=t>=y?1:0});kamera('#os',o,y,1.02,1.2,7);kamera('#os',y,B(18),1.04,1.14,7,[y],20,40);ses(o,'gicir',1);ses(y,'vurus',.9);ses(y+.7,'kalp',1);ses(y+1.4,'kalp',1);
  // 18-20 ekranda iki kisi
  const e=B(18),r=B(19),u=B(20);goster('#k1',e,r);kamera('#k1 .sal',e,r,1.0,1.14,0);pz(e,.2,.7);
  goster('#k2',r,u);const ku=W(19,'Kulağıma')-.1;kamera('#k2 .sal',r,ku,1.0,1.1,0,[r]);kamera('#k2 .sal',ku,u,1.75,1.95,0,[ku],270,300,40,40);pz(r-.12,.2,1.2);ses(r,'vurus',1.3);ses(r,'ciglik',.7);
- goster('#k3',u,999);kamera('#k3 .sal',u,B(21),1.06,1.32,0,[u],20,120,30,120);kamera('#k3 .sal',B(21),Z.dur,1.34,1.55,0,[],120,200,120,170);pz(u-.1,.16,1.2);ses(u,'nefes',1);ses(u+.05,'vurus',1.3);ses(bit(20)+.3,'kalp',1);ses(B(21),'ugul',1);
+ goster('#k3',u,999);kamera('#k3 .sal',u,B(21),1.06,1.32,0,[u],20,120,30,120);kamera('#k3 .sal',B(21),Z.dur,1.34,1.5,0,[],120,40,120,150);pz(u-.1,.16,1.2);ses(u,'nefes',1);ses(u+.05,'vurus',1.3);ses(bit(20)+.3,'kalp',1);ses(B(21),'ugul',1);
  goster('#Q',B(21),999);[['#i3',W(21,'Arkama')],['#i5',W(21,'kızıma')-.1],['#i4',W(21,'kızıma')]].forEach(([q,t])=>tl.fromTo(q,{opacity:0},{opacity:1,duration:.12},t));ses(Z.dur-1,'kalp',.8);
  // telsiz ekrani ustu
  const IR=[[ir,o],[e,B(21)]];FR.push(t=>{$('#hud').style.display=IR.some(([a,b])=>t>=a&&t<b)?'flex':'none';$('#hs').textContent=t<e?'02:51':'02:53';$('#hud i').style.opacity=t%1<.6?1:.15});

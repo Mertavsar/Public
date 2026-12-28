@@ -13,7 +13,7 @@ def dondur(obs,loc,rz=0.,s=1.):
 def gozler(par,r,dx,y,z,ir,bak=(0,0)):
     a=mat('ak',lambda k:bsdf(k,lin(236,232,226),.12));p=isik('parla',(255,255,255),5.) if ir else duz('bebek',(14,10,9),.06);o=[]
     for s in(-1,1):
-        o.append(top(a,(s*dx,y,z),r));o.append(top(p,(s*dx+bak[0]*r*.5,y-r*.72,z+bak[1]*r*.5),r*(.42 if ir else .62),(1,.6,1)))
+        o.append(top(a,(s*dx,y,z),r));o.append(top(p,(s*dx+bak[0]*r*.5,y-r*.72,z+bak[1]*r*.5),r*(.42 if ir else .90),(1,.6,1)))
     return o
 def bebek(loc,rz,kol=False,ir=True,egim=-18):
     """besikte ayakta duran 11 aylik bebek, -y'ye bakar"""
@@ -26,7 +26,7 @@ def bebek(loc,rz,kol=False,ir=True,egim=-18):
     kx=bpy.data.objects.new('kx',None);C.objects.link(kx);kx.location=(0,-.008,.492);kx.rotation_euler=(rad(egim),0,rad(4))
     b=birles([top(ten,(0,.012,.105),.098,(.93,1.,.98)),top(ten,(0,-.028,.062),.072,(1.08,.85,.8)),top(ten,(-.043,-.052,.058),.032),top(ten,(.043,-.052,.058),.032),top(ten,(0,-.066,.030),.022,(1.2,.8,.8)),top(ten,(0,0,.0),.04,(1,1,1.2)),top(ten,(0,-.092,.074),.0125,(1.15,1,.9)),top(ten,(-.092,.015,.078),.021,(.5,.9,1.2)),top(ten,(.092,.015,.078),.021,(.5,.9,1.2))],.004,ten,5)
     h=[b]+gozler(None,.0165 if ir else .0128,.034,-.074 if ir else -.079,.092,ir,(0,.5 if ir else .1))
-    ag=duz('agiz',(60,18,20),.5);h.append(boru([(-.027,-.090,.050),(-.014,-.099,.040),(0,-.101,.037),(.014,-.099,.040),(.027,-.090,.050)],[.002,.006,.0075,.006,.002],ag) if ir else boru([(-.016,-.094,.043),(0,-.101,.044),(.016,-.094,.043)],[.001,.0028,.001],ag))
+    ag=duz('agiz',(60,18,20),.5);h.append(boru([(-.027,-.090,.050),(-.014,-.099,.040),(0,-.101,.037),(.014,-.099,.040),(.027,-.090,.050)],[.002,.006,.0075,.006,.002],ag) if ir else boru([(-.013,-.0945,.041),(0,-.0985,.043),(.013,-.0945,.041)],[.003,.0055,.003],duz('dud',(176,112,100),.5)))
     sc=duz('ince',(74,50,34),.6)
     for i in range(260):
         a=random.uniform(0,2*pi);f=random.uniform(0,1.05);n=V((math.sin(f)*math.cos(a),math.sin(f)*math.sin(a)*.95+.25,math.cos(f))).normalized();p=V((0,.012,.105))+V((n.x*.092,n.y*.099,n.z*.097));t=V((random.uniform(-.012,.012),random.uniform(-.004,.02),-.004))
@@ -142,9 +142,9 @@ if SB=='ir':
         if KISI>=2:kadin((3.17,1.15,.06),rad(-90+(40 if KISI==2 else 16)),(16,-14,0) if KISI==2 else (20,-24,0),7,True,KISI==3)
     if env('SAC'):
         sc=isik('sacc',(0,0,0),0.);bpy.context.view_layer.update();M=S.camera.matrix_world
-        for i in range(420):
-            x=random.gauss(.045,.020);z=-random.uniform(.28,.40);L=random.uniform(.06,.24);y=.36*abs(z)/.38
-            boru([tuple(M@V((x,y+.12,z))),tuple(M@V((x+random.uniform(-.006,.006),y-L*.45,z))),tuple(M@V((x+random.uniform(-.016,.016),y-L,z)))],[.0006,.0006,.0002],sc)
+        for i in range(900):
+            tut=random.choice((.012,.028,.043,.055,.068));x=random.gauss(tut,.0045);z=-random.uniform(.28,.40);L=random.uniform(.05,.12)+(.10 if tut in(.043,.055) else .03);y=.36*abs(z)/.38;fa=tut*90;am=random.uniform(.0015,.004);k=random.uniform(-.008,.008)
+            boru([tuple(M@V((x*(1-.25*u)+am*math.sin(fa+u*4.2)+k*u*u,y+.12-(L+.12)*u,z))) for u in(0,.2,.4,.6,.8,1.)],[.0005,.0005,.0005,.00045,.0003,.0001],sc)
     def an(t):
         if env('KARE'):pan(t);l.rotation_euler=c.rotation_euler
     S.view_settings.exposure=.1
@@ -152,9 +152,10 @@ elif SB=='oda':
     dunya((30,44,80),.12);oda(False,-96)
     bebek((.86,2.62,.42),rad(52),False,False,-10)
     lamba('AREA',(.85,4.6,2.6),260,(150,180,255),.5,(rad(-65),0,0));lamba('POINT',(2.75,3.2,2.1),1.2,(255,170,90),.1);lamba('AREA',(3.6,.9,1.35),.9,(190,215,205),.15,(0,rad(90),0))
+    if env('YAKIN'):[bpy.data.objects.remove(o) for o in list(C.objects) if o.type=='LIGHT' and o.location.y<4];lamba('AREA',(.95,3.32,1.7),7,(150,180,255),.6,(rad(-75),0,0))
     if env('YAKIN'):kam((2.5,1.42,1.32),(.90,2.62,1.0),46,0.,2.0)
     else:kam((3.3,.92,1.56),(1.05,2.55,.98),27)
-    S.view_settings.exposure=.9
+    S.view_settings.exposure=-1.15 if env('YAKIN') else .5
 elif SB in('cihaz','telefon','yatak'):
     dunya((18,26,48),.10);ks=ahsap('kom',(96,62,38),(58,34,20),0,.35);kutu(0,.1,-.03,.62,.5,.06,ks,.01)
     ga=kumas('duv',(120,112,104),200);kutu(0,.75,.4,9,.1,4.4,mat('ydv',lambda k:bsdf(k,k.mix(k.rg(k.noise(1.4,6),.3,.75),lin(140,136,130),lin(112,108,104)),.8,0.,k.noise(160,4),.1,.002)),0)
