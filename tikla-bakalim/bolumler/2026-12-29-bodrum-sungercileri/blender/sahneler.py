@@ -23,6 +23,7 @@ class Toz:
     def __init__(s, n=110, seed=1, r=(.015, .05)):
         q = s.q = np.random.default_rng(seed); s.V0, F0 = top((0, 0, 0), (1, 1, .7), None, 6, 8); s.n = n; s.d = q.normal(0, 1, (n, 3)) * [1, 1, .35]; s.r = q.uniform(*r, n); m, g = new_mat('toz'); e = g.add('ShaderNodeEmission'); g.set(e, 0, (.40, .47, .40, 1)); mx = g.add('ShaderNodeMixShader'); s.al = g.add('ShaderNodeValue'); g.set(mx, 0, g.math('MULTIPLY', g.math('POWER', g.math('SUBTRACT', 1., g.add('ShaderNodeLayerWeight', i_0=.5).outputs['Facing']), 1.5), s.al.outputs[0])); g.l.new(g.add('ShaderNodeBsdfTransparent').outputs[0], mx.inputs[1]); g.l.new(e.outputs[0], mx.inputs[2]); finish(g, mx.outputs[0]); s.o = mesh('toz', np.zeros((n * len(s.V0), 3)), (F0[None] + np.arange(n)[:, None, None] * len(s.V0)).reshape(-1, 4), m); s.o.visible_shadow = False
     def set(s, w, c):
+        s.o.hide_render = True; return  # kapalı: saydam küreler kum gibi durmadı
         if w <= 0: setco(s.o, np.zeros((s.n * len(s.V0), 3)) - 90); return
         y = 1 - math.exp(-w * 2.6); P = np.asarray(c) + s.d * [.42 * y + .06, .42 * y + .06, .35 * y] + [0, 0, .05 + .06 * w]; setco(s.o, (P[:, None] + s.V0[None] * (s.r * (1 + 2.2 * y))[:, None, None]).reshape(-1, 3)); s.al.outputs[0].default_value = .15 * math.exp(-w * .9)
 class Ag:
