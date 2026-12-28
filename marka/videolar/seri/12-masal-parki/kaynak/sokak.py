@@ -76,7 +76,7 @@ for h in getattr(yol,'geoms',[yol]):
 adl=[]
 for r,g in oku('yol'):
     if r['subtype']!='road' or not g.intersects(kut):continue
-    ad=(r.get('names')or{}).get('primary');cls=r['class'];gn=gen.get(cls,3);g=g.intersection(kut)
+    ad=(r.get('names')or{}).get('primary');cls=r['class'];s34=ad=='34. Sokak';gn=10 if s34 else gen.get(cls,3);g=g.intersection(kut)
     for q in getattr(g,'geoms',[g]):
         if q.length<12:continue
         def yer(s,d):
@@ -87,7 +87,7 @@ for r,g in oku('yol'):
             s=U(6,9)
             while s<q.length-7:
                 p,u=yer(s,sg*(gn/2-1.02));sp_=shapely.Point(p.x,p.y)
-                if rs.random()<(.8 if cls=='residential' and sg>0 or cls=='tertiary' else .0) and all(k_.distance(sp_)>8 for k_ in kav) and all(o.distance(sp_)>5.2 for o in oz) and uygun(p,2.35):
+                if rs.random()<((.62 if sg>0 else .4) if s34 else .8 if cls=='residential' and sg>0 or cls=='tertiary' else .0) and all(k_.distance(sp_)>8 for k_ in kav) and all(o.distance(sp_)>5.2 for o in oz) and uygun(p,2.35):
                     kk(rs.choice(ARB),p,math.atan2(u.y,u.x)+(0 if sg<0 else math.pi)+U(-.02,.02))
                 s+=U(5.0,7.5)
             s=U(4,12)
@@ -98,7 +98,7 @@ for r,g in oku('yol'):
                 s+=26
             s=U(10,20)
             while s<q.length-6:   # cop, bank, baba
-                p,u=yer(s,sg*(gn/2+.7));sp_=shapely.Point(p.x,p.y);n=V((-u.y,u.x,0))*sg;t=rs.random()
+                p,u=yer(s,sg*(gn/2+.7));sp_=shapely.Point(p.x,p.y);n=V((-u.y,u.x,0))*sg;t=rs.random()*(.35 if s34 else 1)
                 if not yol.buffer(.2).contains(sp_) and bin_.distance(sp_)>.7 and uygun(p,.8):
                     if t<.35:
                         eh.box(p,u,n,1.25,.95,.25,1.15,(.03,.16,.07));eh.box(p,u,n,1.32,1.02,1.15,1.26,(.02,.1,.045))
@@ -114,7 +114,7 @@ for r,g in oku('yol'):
         while s<q.length-4:
             p,u=yer(s,U(-1,1)*gn*.25);n=V((-u.y,u.x,0))
             if rs.random()<.5:kpk.poly([p+V((.33*math.cos(a),.33*math.sin(a),.009)) for a in [i*.349 for i in range(18)]])
-            else:k_=U(.025,.075);a_,b_=U(.7,2.8),U(.4,1);yama.poly([p+u*x*a_+n*y*b_+Z*.004 for x,y in((-1,-1),(1,-.95),(.97,1),(-1,.93))],(k_,k_,k_*1.03))
+            else:k_=U(.11,.14);a_,b_=U(.7,2.8),U(.4,1);yama.poly([p+u*x*a_+n*y*b_+Z*.004 for x,y in((-1,-1),(1,-.95),(.97,1),(-1,.93))],(k_,k_,k_*1.03))
             s+=U(5,11)
         # yaya gecidi
         if cls=='tertiary' and q.length>30:

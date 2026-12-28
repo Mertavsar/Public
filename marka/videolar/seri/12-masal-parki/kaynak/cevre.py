@@ -9,7 +9,7 @@ SK=[float(x) for x in sys.argv[6].split(',')] if len(sys.argv)>6 and ',' in sys.
 yollar=[];park=None
 gen={'secondary':8,'tertiary':8.5,'residential':6.5}
 for r,g in oku('yol'):
-    if r['subtype']=='road' and g.intersects(cev):yollar.append(g.intersection(cev).buffer(gen.get(r['class'],3)/2))
+    if r['subtype']=='road' and g.intersects(cev):yollar.append(g.intersection(cev).buffer((10 if (r.get('names')or{}).get('primary')=='34. Sokak' else gen.get(r['class'],3))/2))
 for r,g in oku('lu'):
     if (r.get('names')or{}).get('primary')=='Masal Parkı':park=g
 yol=shapely.unary_union(yollar);kald=yol.buffer(2.6).difference(yol)
@@ -26,7 +26,7 @@ def duz(ad,g,z,m,kal=0):
                 for a,b in zip(c,c[1:]):q.poly([V((*a,z-kal)),V((*b,z-kal)),V((*b,z)),V((*a,z))])
     return q.yap()
 duz('zemin',cev.buffer(700),-.03,mat('toprak',(.2,.19,.15),.95,var=.3,vs=.3))
-duz('asfalt',yol,0,mat('asfalt',(.085,.085,.088),.9,var=.22,vs=7,bump=(90,.6,False)))
+duz('asfalt',yol,0,mat('asfalt',(.15,.15,.152),.9,var=.22,vs=7,bump=(90,.6,False)))
 
 KM=mat('kald',(.33,.31,.29),.85);n_=KM.node_tree.nodes;l_=KM.node_tree.links;br=n_.new('ShaderNodeTexBrick');tq=n_.new('ShaderNodeTexCoord');l_.new(tq.outputs['Object'],br.inputs['Vector'])
 br.inputs['Color1'].default_value=(.36,.33,.3,1);br.inputs['Color2'].default_value=(.27,.235,.21,1);br.inputs['Mortar'].default_value=(.1,.095,.085,1);br.inputs['Scale'].default_value=2.2;br.inputs['Mortar Size'].default_value=.012
@@ -46,10 +46,16 @@ for r,g in oku('yol'):
 sr.yap()
 # ---------- binalar
 sv=G('siva',mat('siva',vc=True,ro=.85,var=.13,vs=.5,bump=(60,.15,False)));cr=G('cerceve',mat('pvc',vc=True,ro=.45));cam=G('cam',mat('cam',(.035,.05,.065),.06,var=.3,vs=.4));km=G('demir',mat('demir',vc=True,ro=.45));kr=G('kiremit',mat('kiremit',(.36,.1,.05),.85,var=.3,vs=2,bump=(14,1,False)));pr=G('perde',mat('perde',vc=True,ro=.9))
-RENK=[(.62,.6,.57),(.68,.52,.38),(.72,.66,.52),(.58,.62,.66),(.7,.45,.34),(.66,.64,.6)];VUR=[(.35,.12,.07),(.3,.31,.33),(.62,.27,.16),(.18,.1,.06)]
+RENK=[(.68,.67,.64),(.6,.61,.62),(.7,.65,.55),(.55,.58,.62),(.72,.71,.69),(.62,.57,.48)];VUR=[(.3,.31,.33),(.42,.43,.45),(.36,.3,.25)]
+# 34. Sokak: kat sayisi uydudaki cephe ve golge boyundan olculdu (zemin haric). renk: uyduda gorunen dogu cephesi. ad: haritadaki isyerinin turu (kisi/firma adi yazilmaz)
+BYZ=(.74,.73,.71);GRI=(.55,.57,.6);AGRI=(.64,.65,.66);KREM=(.68,.57,.42)
+ELLE={547:(5,BYZ,'FİZYOTERAPİ'),548:(5,GRI,0),549:(5,BYZ,0),538:(6,AGRI,0),539:(6,GRI,0),540:(5,BYZ,0),569:(4,KREM,0),543:(4,BYZ,'ZÜCCACİYE'),544:(3,KREM,0),545:(3,BYZ,0),546:(3,AGRI,0),537:(2,KREM,0),570:(4,AGRI,0),573:(4,AGRI,0),578:(4,AGRI,0),651:(4,GRI,0),652:(4,BYZ,0),572:(3,KREM,0),571:(2,BYZ,0),579:(3,AGRI,'REKLAM'),581:(3,GRI,0),582:(4,BYZ,0),621:(4,KREM,0),580:(3,BYZ,0),574:(5,GRI,0),577:(5,AGRI,0),576:(5,BYZ,0),583:(4,KREM,0),622:(3,KREM,0),623:(5,GRI,'MARKET'),618:(5,AGRI,0),514:(0,KREM,0),515:(0,KREM,0),516:(0,KREM,0),-1:(3,KREM,0)}
+SK34=shapely.unary_union([g for r_,g in oku('yol') if (r_.get('names')or{}).get('primary')=='34. Sokak'])
+_u=lambda x,y:(x/9.41-47.6,5.5-y/9.41)   # uydu karesi -> metre
+KOSE=shapely.Polygon([_u(245,960),_u(368,886),_u(449,1068),_u(318,1145)])
 Z=V((0,0,1))
 DUK=['MARKET','FIRIN','BERBER','ECZANE','EMLAK','ÇAY EVİ','KASAP','MANAV','TERZİ','KIRTASİYE','ÇİĞ KÖFTE','PASTANE','TUHAFİYE','NALBUR','KURUYEMİŞ','LOKANTA'];ODAK=V((SK[0],SK[1],0))
-def cephe(a,b,kat,renk,vur,zem,seed,dukkan):
+def cephe(a,b,kat,renk,vur,zem,seed,dukkan,tabela=None):
     rn=random.Random(seed);u=(b-a);L=u.length;u.normalize();n=V((u.y,-u.x,0));KH=2.95;ZH=3.4;top=ZH+kat*KH
     sv.poly([a,b,b+Z*top,a+Z*top],renk)
     if L<2.6:return
@@ -90,10 +96,10 @@ def cephe(a,b,kat,renk,vur,zem,seed,dukkan):
                 q=m+u*min(1.15,dx/2-.3)+n*.2;cr.box(q,u,n,.75,.3,z+.2,z+.75,(.7,.7,.68));km.box(q+n*.16,u,n,.45,.02,z+.27,z+.68,(.12,.12,.12))
         # zemin kat
         w=dx-.5
-        if dukkan:
+        if (dukkan if tabela is None else (tabela and i==k//2)):
             cam.poly([m-u*w/2+n*.02+Z*.35,m+u*w/2+n*.02+Z*.35,m+u*w/2+n*.02+Z*2.5,m-u*w/2+n*.02+Z*2.5]);tc=rn.choice(((.5,.03,.03),(.03,.12,.35),(.55,.3,.03),(.05,.25,.1),(.12,.12,.13)));sv.box(m+n*.15,u,n,dx-.12,.3,2.6,3.25,tc)
             if (m-ODAK).length<95:
-                ya=rn.choice(DUK);c_=bpy.data.curves.new('tb','FONT');c_.body=ya;c_.size=.42;c_.extrude=.015;c_.align_x='CENTER';c_.align_y='CENTER';c_.font=ft;c_.materials.append(bpy.data.materials['beyaz']);o_=bpy.data.objects.new('tb',c_);C.objects.link(o_);o_.matrix_world=Matrix.Translation(m+n*.32+Z*2.93)@Matrix.Rotation(math.atan2(u.y,u.x),4,'Z')@Matrix.Rotation(math.pi/2,4,'X')@Matrix.Scale(min(1,(dx-.5)/(len(ya)*.29)),4)
+                ya=tabela or rn.choice(DUK);c_=bpy.data.curves.new('tb','FONT');c_.body=ya;c_.size=.42;c_.extrude=.015;c_.align_x='CENTER';c_.align_y='CENTER';c_.font=ft;c_.materials.append(bpy.data.materials['beyaz']);o_=bpy.data.objects.new('tb',c_);C.objects.link(o_);o_.matrix_world=Matrix.Translation(m+n*.32+Z*2.93)@Matrix.Rotation(math.atan2(u.y,u.x),4,'Z')@Matrix.Rotation(math.pi/2,4,'X')@Matrix.Scale(min(1,(dx-.5)/(len(ya)*.29)),4)
             cr.box(m+u*w*.25+n*.05,u,n,w*.4,.06,.15,.35,(.25,.25,.25));km.box(m+u*w*.1+n*.1,u,n,.03,.05,1.0,1.4,(.7,.7,.7))
             if rn.random()<.55:
                 for e in range(8):
@@ -106,7 +112,7 @@ def cephe(a,b,kat,renk,vur,zem,seed,dukkan):
             cam.poly([m-u*.7+n*.02+Z*1.1,m+u*.7+n*.02+Z*1.1,m+u*.7+n*.02+Z*2.5,m-u*.7+n*.02+Z*2.5])
             for s in range(8):km.box(m+u*(s*.2-.7)+n*.08,u,n,.02,.02,1.1,2.5,(.1,.1,.1))
     km.box(a+u*.18+n*.07,u,n,.09,.09,0,top,(.55,.55,.55))
-def cati(p,z,rn,m):
+def cati(p,z,rn,m,elle=False):
     c=V((p.centroid.x,p.centroid.y,0));o=p.buffer(.55,join_style='mitre')
     if o.geom_type!='Polygon':return
     k=[V((x,y,0)) for x,y in list(shapely.geometry.polygon.orient(o).exterior.coords)[:-1]];d=2.0
@@ -116,25 +122,27 @@ def cati(p,z,rn,m):
         sv.poly([a+Z*z,b+Z*z,b+Z*(z+.2),a+Z*(z+.2)],(.65,.63,.6));f=.62
         a2=a+(c-a)*f;b2=b+(c-b)*f;m.poly([a+Z*(z+.2),b+Z*(z+.2),b2+Z*(z+.2+d),a2+Z*(z+.2+d)])
     m.poly([q+(c-q)*.62+Z*(z+.2+d) for q in k])
-    if p.area>90:
+    if p.area>90 and not elle:
         for _ in range(rn.randint(1,4)):
             q=c+V((rn.uniform(-.3,.3)*p.area**.5,rn.uniform(-.3,.3)*p.area**.5,0));zz=z+.2+d
             if not p.buffer(-2.2).contains(shapely.Point(q.x,q.y)):continue
             cr.box(q+V((0,.9,0)),V((1,0,0)),V((0,1,0)),1.7,.5,zz+1.1,zz+1.6,(.72,.72,.72));cam.poly([q+V((-.9,-1,zz+.15)),q+V((.9,-1,zz+.15)),q+V((.9,.6,zz+1.2)),q+V((-.9,.6,zz+1.2))])
             for xx in(-.8,.8):cr.box(q+V((xx,.9,0)),V((1,0,0)),V((0,1,0)),.05,.05,zz,zz+1.1,(.5,.5,.5))
-    for _ in range(3):
+    for _ in range(6 if elle else 3):
         q=k[rn.randrange(len(k))];q=q+(c-q)*rn.uniform(.35,.6);sv.box(q,V((1,0,0)),V((0,1,0)),.7,.5,z+.5,z+3.1,(.45,.2,.13));cr.box(q,V((1,0,0)),V((0,1,0)),.85,.65,z+3.1,z+3.2,(.5,.5,.5))
 camera2=shapely.Point(KAM.x,KAM.y);bak=shapely.Point(B.x,B.y)
 say=0
-for i,(r,g) in enumerate(oku('bina')):
+for i,(r,g) in [*enumerate(oku('bina')),(-1,({},KOSE))]:
     g=g.simplify(.3)
     if g.geom_type!='Polygon' or not g.intersects(cev) or g.area<12 or g.intersects(camera2.buffer(10)):continue
     v=V((g.centroid.x-KAM.x,g.centroid.y-KAM.y,0));bk=V((B.x-KAM.x,B.y-KAM.y,0));aci=math.degrees(v.angle(bk))
     if MOD=='kus' and (aci>62 or v.length>260):continue
     if MOD=='sokak' and (g.centroid.x<-45 or v.length>230):continue
-    rn=random.Random(i*13+5);kat=0 if g.area<45 else rn.choice((4,4,5,5)) if g.area>150 else rn.choice((2,3,4));renk=rn.choice(RENK);vur=rn.choice(VUR);k=[V((x,y,0)) for x,y in list(shapely.geometry.polygon.orient(g).exterior.coords)[:-1]]
-    for j,(a,b) in enumerate(zip(k,k[1:]+k[:1])):cephe(a,b,kat,renk,vur,0,i*50+j,g.area>130 and yol.distance(g)<9)
-    cati(g,3.4+kat*2.95,rn,kr);say+=1
+    rn=random.Random(i*13+5);kat=0 if g.area<45 else rn.choice((4,4,5,5)) if g.area>150 else rn.choice((2,3,4));renk=rn.choice(RENK);vur=rn.choice(VUR);k=[V((x,y,0)) for x,y in list(shapely.geometry.polygon.orient(g).exterior.coords)[:-1]];el=ELLE.get(i)
+    if el:kat,renk=el[:2];vur=(.33,.34,.36)
+    for j,(a,b) in enumerate(zip(k,k[1:]+k[:1])):cephe(a,b,kat,renk,vur,0,i*50+j,g.area>130 and yol.distance(g)<9,None if not el else (el[2] if el[2] and (b-a).length>7 and ((SK34 if i!=623 else yol).distance(shapely.LineString([a.xy,b.xy]).centroid)<(16 if i!=623 else 9)) else ''))
+    if i in(570,573):sv.poly([q+Z*(3.4+kat*2.95+.02) for q in k],(.6,.59,.57))
+    else:cati(g,3.4+kat*2.95,rn,kr,bool(el));say+=1
 print('bina',say,'yuz',len(sv.f)+len(cr.f)+len(km.f))
 for q in(sv,cr,cam,km,kr,pr):q.yap()
 # ---------- bitki
@@ -233,6 +241,11 @@ for r,g in oku('yol'):
                 s+=R(9,15)
 # aydinlatma diregi
 lm=G('lamba',mat('galv',(.42,.43,.44),.4,met=.6),True);boru(lm,[V((0,0,0)),V((0,0,4)),V((0,0,8.6))],lambda t:.09-.03*t,lambda t:(1,1,1));lm.yap().matrix_world=D@Matrix.Translation(V((3.1,6.5,0)))
+# 34. Sokak agaclari, uydudaki yerlerinde
+for x,y,t,sc in((1160,740,L3,1.1),(790,735,L3,.9),(800,810,L3,1),(850,875,A2,.8),(1150,925,A2,.9),(1270,905,A1,.7),(1365,815,A2,.9),(1560,725,A1,.65),(1605,690,A1,.7),(590,1062,A1,.6),(480,1090,A1,.55),(385,1180,A2,.7),(1100,1165,A2,.45)):
+    p=_u(x,y)
+    if shapely.Point(p).distance(yol)<.5:p=min(((p[0]+dx_*.5,p[1]+dy_*.5) for dx_ in range(-8,9) for dy_ in range(-8,9) if not yol.buffer(.6).contains(shapely.Point(p[0]+dx_*.5,p[1]+dy_*.5))),key=lambda q:(q[0]-p[0])**2+(q[1]-p[1])**2,default=p)
+    for m_ in(t if isinstance(t,tuple) else(t,)):koy(m_,(*p,.1),x*7%6.3,sc)
 exec(open('sokak.py').read())
 # ---------- gok + gunes
 w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;n=w.node_tree.nodes;l=w.node_tree.links;bg=n['Background']
@@ -245,7 +258,8 @@ cb.inputs[2].default_value=3.7;nz=n.new('ShaderNodeTexNoise');nz.inputs['Scale']
 cr2=n.new('ShaderNodeValToRGB');l.new(nz.outputs[0],cr2.inputs[0]);cr2.color_ramp.elements[0].position=.5;cr2.color_ramp.elements[1].position=.66
 mm=n.new('ShaderNodeMix');mm.data_type='RGBA';l.new(cr2.outputs[0],mm.inputs[0]);l.new(rp.outputs[0],mm.inputs[6]);mm.inputs[7].default_value=(.95,.96,1,1);l.new(mm.outputs[2],bg.inputs[0]);bg.inputs[1].default_value=.95
 su=bpy.data.lights.new('g','SUN');su.energy=4.2;su.angle=.012;su.color=(1,.93,.82);o=bpy.data.objects.new('g',su);C.objects.link(o)
-gd=D.to_3x3()@V((.62,.95,-.95));o.rotation_euler=gd.to_track_quat('-Z','Y').to_euler()
+gd=V((-.47,.88,-1.07)) if MOD=='sokak' else D.to_3x3()@V((.62,.95,-.95));  # sokakta gunes uydudaki yonde
+o.rotation_euler=gd.to_track_quat('-Z','Y').to_euler()
 # ---------- kamera
 c=bpy.data.cameras.new('k');k=bpy.data.objects.new('k',c);C.objects.link(k);S.camera=k;c.sensor_fit='VERTICAL';c.sensor_height=36;c.lens=30
 k.rotation_euler=(D@V((.12,0,2.75))-KAM).to_track_quat('-Z','Y').to_euler();k.location=KAM;c.dof.use_dof=not HAVA;c.dof.focus_distance=8;c.dof.aperture_fstop=5.6
