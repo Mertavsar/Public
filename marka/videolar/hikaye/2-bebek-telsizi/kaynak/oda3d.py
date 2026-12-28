@@ -42,30 +42,39 @@ def kadin(loc,rz,bas=(0,0,0),egil=0.,ir=True,yuz=False):
         if i:
             for j in range(N):p=(i-1)*N;q=i*N;f.append((p+j,p+(j+1)%N,q+(j+1)%N,q+j))
     me=bpy.data.meshes.new('g');me.from_pydata(v,[],f);me.shade_smooth();g=ob(me,'g',ge);q=g.modifiers.new('s','SUBSURF');q.render_levels=2;o.append(g)
-    for s in(-1,1):o+=[boru([(s*.16,.0,1.42),(s*.21,.01,1.2),(s*.215,-.03,1.0),(s*.20,-.07,.84)],[.05,.042,.034,.026],ge),boru([(s*.20,-.07,.86),(s*.197,-.085,.76),(s*.19,-.10,.66)],[.022,.024,.012],so)]
+    for s in(-1,1):o+=[boru([(s*.16,.0,1.42),(s*.21,.01,1.2),(s*.215,-.03,1.0),(s*.20,-.07,.84)],[.05,.042,.034,.026],ge),top(ge,(s*.150,.0,1.425),.054,(1.15,1.,.9)),boru([(s*.20,-.07,.86),(s*.198,-.08,.79)],[.021,.019],so),*el(s*.196,-.085,.765,s,so,1.35)]
     kx=bpy.data.objects.new('kk',None);C.objects.link(kx);kx.location=(0,0,1.47);kx.rotation_euler=tuple(rad(a) for a in bas)
     h=[birles([top(so,(0,.005,.155),.092,(.86,1.,1.16)),top(so,(0,-.03,.09),.058,(.9,.9,1.05)),top(so,(0,-.093,.135),.012,(.8,1.1,1.6)),boru([(0,.02,-.06),(0,.01,.08)],[.05,.046],so)],.005,so,5)]
     cu=duz('cukur',(20,16,16),.9)
     for s in(-1,1):h.append(top(cu,(s*.032,-.076,.158),.021,(1.05,.55,.85)));h.append(top(isik('kgoz',(255,255,255),6. if yuz else .15),(s*.032,-.088,.157),.0062))
-    h.append(boru([(-.024,-.080,.085),(0,-.088,.082),(.024,-.080,.085)],[.002,.0055,.002],cu))
     sc=mat('sac',lambda k:bsdf(k,lin(16,13,13),.42))
-    for i in range(520):
+    for i in range(760):
         a=random.uniform(0,2*pi);on=math.sin(a)<-.35
-        if on and abs(math.cos(a))<(.42 if yuz else .16):continue
+        if on and abs(math.cos(a))<(.33 if yuz else .10):continue
         x,y=math.cos(a),math.sin(a);r=random.uniform(.96,1.12);L=random.uniform(.42,.62);dx=random.uniform(-.03,.03)
         h.append(boru([(x*.02,.01+y*.02,.268),(x*.070*r,.005+y*.080*r,.232),(x*.094*r,.005+y*.105*r,.14),(x*.105*r+dx*.4,.0+y*.105*r,.0),(x*.115*r+dx,y*.115*r-.01,.155-L)],[.0025,.0032,.0034,.003,.0012],sc))
     h.append(top(sc,(0,.022,.168),.094,(.93,1.,1.14)))
     for x in h:x.parent=kx
     e=dondur(o+[kx],loc,rz);e.rotation_euler[0]=rad(egil);return e
+def el(x,y,z,s,mt,L=1.):
+    o=[top(mt,(x,y,z),.036,(.55,1.,1.25))]
+    for j in range(4):
+        a=y+(j-1.5)*.017;o.append(boru([(x,a,z-.025),(x-s*.004,a*1.0,z-.062*L),(x-s*.016,a,z-(.092-.008*abs(j-1.3))*L)],[.0098,.0088,.0062],mt))
+    o.append(boru([(x-s*.006,y-.030,z+.012),(x-s*.012,y-.047,z-.022),(x-s*.018,y-.046,z-.05)],[.011,.010,.007],mt));return [birles(o,.0035,mt,3)]
 def baba(loc,rz):
     """kapida duran baba, elinde telsiz"""
     ti=kumas('tisort',(120,126,132),500);es=kumas('esof',(60,64,72),500);o=[]
     o.append(birles([boru([(-.16,.01,1.395),(-.07,.01,1.44),(.07,.01,1.44),(.16,.01,1.395)],[.075,.085,.085,.075],ti),boru([(0,.01,1.50),(0,.01,1.42),(0,.0,1.28),(0,0,1.10),(0,0,.94)],[.07,.13,.175,.165,.165],ti)]+[boru([(s*.14,.01,1.41),(s*.225,.0,1.30),(s*.25,-.01,1.17)],[.07,.066,.06],ti) for s in(-1,1)],.009,ti,4))
     o.append(birles([boru([(s*.085,0,.98),(s*.10,-.01,.68),(s*.105,0,.40),(s*.11,.01,.08)],[.105,.088,.07,.06],es) for s in(-1,1)]+[top(es,(s*.115,-.06,.045),.055,(.85,2.,.75)) for s in(-1,1)],.009,es,4))
-    o+=[boru([(-.25,-.01,1.2),(-.27,.0,1.02),(-.25,-.05,.84)],[.045,.04,.03],ten),top(ten,(-.247,-.06,.79),.042,(.7,1,1.25)),boru([(.25,-.01,1.2),(.25,-.08,1.07),(.12,-.25,1.13)],[.045,.04,.03],ten),top(ten,(.10,-.275,1.135),.042)]
-    o+=[kutu(.06,-.30,1.17,.15,.02,.10,siyah(),.008,(rad(-25),0,0)),kutu(.06,-.287,1.175,.12,.002,.072,isik('kucuk',(190,210,200),3.5),0,(rad(-25),0,0))]
-    kx=bpy.data.objects.new('kb',None);C.objects.link(kx);kx.location=(0,0,1.5);kx.rotation_euler=(rad(24),0,0);sc=duz('bsac',(30,22,18),.8)
+    o+=[boru([(-.25,-.01,1.2),(-.27,.0,1.02),(-.25,-.05,.84)],[.045,.04,.03],ten),*el(-.247,-.058,.80,-1,ten),boru([(.25,-.01,1.2),(.25,-.08,1.07),(.12,-.25,1.13)],[.045,.04,.03],ten),top(ten,(.135,-.262,1.13),.036,(1.2,.8,.9))]+[boru([(.15,-.275,1.125+j*.017),(.142,-.312,1.137+j*.017),(.115,-.318,1.140+j*.017)],[.0095,.009,.007],ten) for j in range(4)]
+    o+=[kutu(.06,-.30,1.17,.15,.02,.10,duz('arka',(120,120,116),.75),.008,(rad(-25),0,0)),sil(duz('arka',(120,120,116),.75),(.0,-.285,1.245),.006,.07,(rad(-25),0,0)),kutu(.06,-.287,1.175,.12,.002,.072,isik('kucuk',(190,210,200),3.5),0,(rad(-25),0,0))]
+    kx=bpy.data.objects.new('kb',None);C.objects.link(kx);kx.location=(0,0,1.5);kx.rotation_euler=(rad(20),0,rad(5));sc=duz('bsac',(30,22,18),.8);kr=duz('kirpik',(26,18,16),.8);dd=duz('dudak',(150,92,80),.6)
     h=[birles([top(ten,(0,.01,.15),.097,(.85,1.,1.18)),top(ten,(0,-.03,.075),.062,(.95,.95,.9)),top(ten,(0,-.098,.125),.014,(.8,1.2,1.4)),boru([(0,.02,-.05),(0,.01,.08)],[.058,.055],ten)],.005,ten,5),birles([top(sc,(0,.03,.175),.101,(.9,.98,1.1)),top(sc,(0,-.02,.235),.07,(1.05,1.1,.6))],.005,sc,2)]
+    for q in(-1,1):
+        h+=[top(ten,(q*.034,-.080,.142),.0165,(1.2,.7,.85)),boru([(q*.018,-.089,.136),(q*.034,-.0945,.1325),(q*.050,-.084,.137)],[.0012,.0022,.0012],kr),boru([(q*.016,-.092,.163),(q*.034,-.093,.170),(q*.054,-.080,.164)],[.003,.0045,.002],kr),top(ten,(q*.084,.015,.135),.022,(.4,.9,1.4))]
+    h.append(boru([(-.022,-.086,.075),(0,-.0945,.077),(.022,-.086,.075)],[.0015,.0045,.0015],dd))
+    for i in range(420):
+        a=random.uniform(0,2*pi);f=random.uniform(.05,1.25);n=V((math.sin(f)*math.cos(a),math.sin(f)*math.sin(a),math.cos(f)));p=V((0,.03,.175))+V((n.x*.089,n.y*.096,n.z*.108));h.append(boru([tuple(p),tuple(p+n*.010+V((.006,-.010,.002)))],[.0024,.0008],sc))
     for x in h:x.parent=kx
     return dondur(o+[kx],loc,rz)
 def besik(x,y):
@@ -126,6 +135,7 @@ if SB=='ir':
     PN=float(env('PAN','0'));pan(PN)
     if env('BAK'):yon(c,KAM,tuple(float(q) for q in env('BAK').split(',')),rad(1.5))
     l.rotation_euler=c.rotation_euler
+    if KISI:l.data.energy=62;l.data.spot_size=.95;lamba('POINT',(2.815,.82,1.27),.75,(255,255,255),.06)
     if KISI==0:lamba('AREA',(3.5,.9,.6),14,(255,255,255),.5,(0,0,0));lamba('POINT',(3.25,.9,.05),1.2,(255,255,255),.05)
     else:
         baba((3.02,.88,0),rad(-90+14))
