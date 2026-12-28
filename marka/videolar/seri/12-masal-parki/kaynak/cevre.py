@@ -48,7 +48,7 @@ sr.yap()
 sv=G('siva',mat('siva',vc=True,ro=.85,var=.13,vs=.5,bump=(60,.15,False)));cr=G('cerceve',mat('pvc',vc=True,ro=.45));cam=G('cam',mat('cam',(.035,.05,.065),.06,var=.3,vs=.4));km=G('demir',mat('demir',vc=True,ro=.45));kr=G('kiremit',mat('kiremit',(.36,.1,.05),.85,var=.3,vs=2,bump=(14,1,False)));pr=G('perde',mat('perde',vc=True,ro=.9))
 RENK=[(.62,.6,.57),(.68,.52,.38),(.72,.66,.52),(.58,.62,.66),(.7,.45,.34),(.66,.64,.6)];VUR=[(.35,.12,.07),(.3,.31,.33),(.62,.27,.16),(.18,.1,.06)]
 Z=V((0,0,1))
-DUK=['MARKET','FIRIN','BERBER','ECZANE','EMLAK','ÇAY EVİ','KASAP','MANAV','TERZİ','KIRTASİYE','ÇİĞ KÖFTE','PASTANE','TUHAFİYE','NALBUR','KURUYEMİŞ','LOKANTA'];ODAK=V((55,35,0))
+DUK=['MARKET','FIRIN','BERBER','ECZANE','EMLAK','ÇAY EVİ','KASAP','MANAV','TERZİ','KIRTASİYE','ÇİĞ KÖFTE','PASTANE','TUHAFİYE','NALBUR','KURUYEMİŞ','LOKANTA'];ODAK=V((SK[0],SK[1],0))
 def cephe(a,b,kat,renk,vur,zem,seed,dukkan):
     rn=random.Random(seed);u=(b-a);L=u.length;u.normalize();n=V((u.y,-u.x,0));KH=2.95;ZH=3.4;top=ZH+kat*KH
     sv.poly([a,b,b+Z*top,a+Z*top],renk)

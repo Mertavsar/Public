@@ -57,7 +57,7 @@ def kk(kl,p,r):
     o=bpy.data.objects.new('ar',None);o.instance_type='COLLECTION';o.instance_collection=kl;o.location=p;o.rotation_euler=(0,0,r);C.objects.link(o)
 # ---- sokak esyasi
 direk=G('sdirek',mat('sdirek',(.33,.34,.35),.45,met=.5),True);tas=G('bordur',mat('bordur',vc=True,ro=.9,var=.2,vs=3));eh=G('esya',mat('esya',vc=True,ro=.45,var=.1));cz=G('cizgi',mat('cizgi',(.68,.68,.66),.75,var=.35,vs=6));kpk=G('kapak',mat('kapak',(.04,.04,.042),.7,bump=(60,1,False)));yama=G('yama',mat('yama',vc=True,ro=.9,bump=(120,.3,False)));ampul=G('ampul',mat('ampul',(.8,.8,.75),.3));tel=G('tel',siy)
-kut=shapely.box(-130,-130,200,170) if HAVA else shapely.box(-60,-70,230,130);dolu=[(V((SK[0],SK[1],0)),3.2),(V((SK[0],SK[1],0))+(V((SK[3]-SK[0],SK[4]-SK[1],0)).normalized()*4.5),1.6)]
+kut=shapely.box(-130,-130,200,170) if HAVA else shapely.box(-60,-150,230,130);dolu=[(V((SK[0],SK[1],0)),3.2),(V((SK[0],SK[1],0))+(V((SK[3]-SK[0],SK[4]-SK[1],0)).normalized()*4.5),1.6)]
 def uygun(p,r):
     if any((p-q).length<r+s for q,s in dolu):return False
     dolu.append((p.copy(),r));return True
