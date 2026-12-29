@@ -11,8 +11,8 @@ Seçmeli mini diziler. İzleyici yorumla karar verir, sonraki bölüm ona göre 
 
 ## Yeni dizi: Bebek Telsizi
 - 1. bölüm "Baban Uyudu", seçim DÖN / KOŞ. Dosyalar: `../videolar/hikaye/2-bebek-telsizi/` (3D sahneler `kaynak/oda3d.py`).
-- Görüntü, ses tasarımı, kapak ve açıklama hazır; ses kaydı bekleniyor. Kayıt gelince: cumlecik.json yaz, `MUZIK=... BAS=20 ./yap.sh ses.mp3`.
-- "Şşş. Baban uyudu.", "Uyumamış.", "Uyu." kadın sesi, kalanı Callum.
+- Seslendirmeli hâli hazır (81 sn). Yeniden kurmak için: `MUZIK=... BAS=20 ./yap.sh ses.mp3`. Yorumlardaki DÖN ve KOŞ sayısı bekleniyor.
+- Hepsini Callum (Eleven v4) okudu; kadının üç fısıltısı `ses_isle.py` ile telsiz sesine çevrildi.
 
 ## Sıradaki iş
 1. Yorumlardaki GİR ve KAÇ sayısını kullanıcıdan al.

@@ -16,7 +16,7 @@ kur(async()=>{
  FR.push(t=>{$('#A').style.display=t<B(2)||(t>=B(4)&&t<B(5))?'block':'none'});kamera('#as',0,B(1),1.42,1.5,6,[0],150,150);kamera('#as',B(1),B(2),1.2,1.08,5,[],60,0);ses(0,'parazit',.8);ses(0,'nefes',.8);ses(B(1),'vurus',.9);
  // 2-3 yatak odasi, jenerik, goz kapaklari
  goster('#yk',B(2),B(4));kamera('#ys',B(2),B(3),1.02,1.12,5);kamera('#ys',B(3),B(4),1.16,1.3,14,[],0,40,0,-60);
- const jt=bit(2)+.25;goster('#J',jt,B(3)-.1);tl.fromTo('#j1',{opacity:0,letterSpacing:'.10em'},{opacity:1,letterSpacing:'.16em',duration:1.1,ease:'power2.out'},jt);tl.fromTo('#j2',{opacity:0},{opacity:1,duration:.4},jt+.35);ses(jt,'vurus',1);
+ const jt=bit(2)+.08;goster('#J',jt,B(3)-.1);tl.fromTo('#j1',{opacity:0,letterSpacing:'.10em'},{opacity:1,letterSpacing:'.16em',duration:.45,ease:'power2.out'},jt);tl.fromTo('#j2',{opacity:0},{opacity:1,duration:.3},jt+.15);ses(jt,'vurus',1);
  FR.push(t=>{const a=B(3),b=B(4),u=cl((t-a)/(b-a));let k=0;if(t>=a){k=.35+.25*Math.sin(u*9)+.4*Math.exp(-(((u-.45)/.07)**2))+.5*Math.exp(-(((u-.97)/.05)**2))+.4*Math.exp(-(((u-.02)/.05)**2))}$('#g1').style.transform=`translateY(${lerp(-960,0,cl(k))}px)`;$('#g2').style.transform=`translateY(${lerp(960,0,cl(k))}px)`;$('#ys').style.filter=t>=a?`blur(${2+7*cl(k)}px)`:'none'});
  ses(B(3),'kalp',.9);ses(W(3,'Başım'),'kalp',1);ses(W(3,'Başım')+.8,'kalp',1);ses(W(3,'gözümü')+.2,'kalp',.9);
  // 4 ninni
@@ -29,7 +29,7 @@ kur(async()=>{
  goster('#b2',g,B(10));kamera('#b2 .sal',g,B(10),1.0,1.22,0,[],0,30);ses(g,'vurus',.8);
  goster('#b3',B(10),B(12));kamera('#b3 .sal',B(10),B(12),1.0,1.07,0);pz(B(10),.12,.6);ses(S(11)+.4,'kalp',1);ses(S(11)+1.3,'kalp',1);
  // 12-14 kamera doner
- const pk=W(13,'Kapıda');goster('#pa',B(12),pk+.25);FR.push(t=>{if(t<B(12)-.05||t>pk+.3)return;const u=cl((t-B(12)-.5)/(pk-B(12)-.5)),i=Math.round(u*39);const im=$('#pi'),s=`gorsel/pan/${String(i).padStart(4,'0')}.jpg`;if(im.dataset.s!==s){im.dataset.s=s;im.src=s;BEK.push(im.decode().catch(()=>{}))}});
+ const pk=W(13,'Kapıda');goster('#pa',B(12),pk+.25);FR.push(t=>{if(t<B(12)-.05||t>pk+.3)return;const N=[[B(12)+.5,0],[W(13,'Beşiği')+.1,9],[W(13,'Dolabı')-.1,17],[W(13,'Dolabı')+.7,25],[pk,39]];let i=0;for(let k=0;k<4;k++){const [a,x]=N[k],[b,y]=N[k+1];if(t>=a)i=Math.round(lerp(x,y,cl((t-a)/(b-a))))}const im=$('#pi'),s=`gorsel/pan/${String(i).padStart(4,'0')}.jpg`;if(im.dataset.s!==s){im.dataset.s=s;im.src=s;BEK.push(im.decode().catch(()=>{}))}});
  pz(B(12),.12,.5);for(let t=B(12)+.5;t<pk-.2;t+=.62)ses(t,'servo',.8);ses(pk,'anahtar',.8);
  goster('#kp',pk+.25,B(16));kamera('#kp .sal',pk+.25,B(15),1.08,1.2,0,[],-70,-150);kamera('#kp .sal',B(15),B(16),1.3,1.42,0,[B(15)],-130,-150);pz(pk+.25,.15,.6);ses(B(15),'nefes',1);ses(B(15),'vurus',.9);
  // 16-17 kapi acilir
