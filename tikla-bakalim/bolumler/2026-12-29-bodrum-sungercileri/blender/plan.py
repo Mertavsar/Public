@@ -4,7 +4,7 @@ P = [('h1', "Bodrum'da bu süngerciler, bir hayvan için onlarca metre derine in
 ('hayvan', "O hayvan, banyoda kullanılan doğal deniz süngeri.", .4), ('bitki', "Bitkiye benziyor ama hayvan. Siniri yok, kası yok.", .4), ('suz', "Deniz suyunu içinden geçirip, sudaki minik besinleri süzüyor.", .4),
 ('soru1', "Peki süngerciler bu hayvanı nasıl topluyordu?", .4), ('tas', "Eskiden dalgıç nefesini tutuyor, eline ağır bir taş alıp dibe iniyordu.", .3), ('ip', "Nefesi azalınca ipi çekiyor, teknedekiler onu yukarı alıyordu.", .4),
 ('skaf', "Sonra skafander geldi, yani başlıklı dalgıç elbisesi.", .3), ('pompa', "Teknedeki pompa, hortumla başlığın içine hava basıyordu.", .3), ('yuru', "Dalgıç, ağır ayakkabılarla dipte yürüyor,", .1), ('topla', "daha uzun süre kalıp, daha çok sünger topluyordu.", .4),
-('siyah', "Denizden çıkan sünger koyu renkliydi, neredeyse siyah.", .3), ('yika', "Yıkanıp temizlenince, geriye bu sarı, yumuşak iskeleti kalıyordu.", .3), ('iskele', "Sonra Bodrum'da iskeleye serilip kurutuluyordu.", .4),
+('siyah', "Denizden çıkan sünger koyu renkliydi, neredeyse siyah.", .3), ('yika', "Yıkanıp temizlenince, geriye yumuşak iskeleti kalıyordu.", .3), ('iskele', "Bodrum'da iskeleye serilip kurutuluyordu.", .4),
 ('batik', "Bodrumlu süngerciler, Antalya'da Gelidonya Burnu açıklarında, batık bir geminin yükünü de buldu.", .3), ('kulce', "Yükünün çoğu bakır külçeydi.", .3), ('gemi', "Gemi ise yaklaşık üç bin iki yüz yıllıktı.", .4),
 ('muze', "O yükten çıkan parçalar bugün,", .1), ('kale', "Bodrum Kalesi'ndeki müzede duruyor.", .5),
 ('soru', "Senin evinde hiç gerçek deniz süngeri oldu mu? Yorumlara yaz.", .3), ('cta', "Videolarımızı paylaşarak ve abone olarak bize destek verebilirsiniz.", .3), ('logo', "Merak ettiysen, tıkla bakalım.", 1.)]

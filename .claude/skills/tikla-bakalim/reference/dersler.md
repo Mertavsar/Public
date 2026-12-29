@@ -163,3 +163,5 @@ Kullanıcı: "gerçekten konumu bul, oraya zoom ile girelim", "balıkları ve or
 - Su altında kum tozu için saydam küre kullanma, mavi baloncuk gibi duruyor.
 - Arka plan görevi 2 saatte durur; 2000 kare ≈ 2 sa 20 dk. `render.sh` kaldığı yerden sürer.
 - İlk 100 karede kontak sayfasına bak: kusur erken yakalanırsa yeniden çizim birkaç dakika.
+- Kaynakla cümle cümle son karşılaştırma metni kullanıcıya VERMEDEN önce yapılır. Burada sonra yapıldı, iki cümle (sarı renk, kurutma sırası) ses kaydından sonra düzeltildi.
+- Ses eski metinle geldiyse yanlış söz `ses/kes.py` gibi kesilebilir: sınırı spektrogramda sessiz ünsüzde seç, 18 ms geçiş ver. WAV yaz, mp3 kodlayıcı çöküyor.
