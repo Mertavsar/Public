@@ -183,7 +183,7 @@ def s_cta():
 def s_logo():
     """gün batımında kanaldan süzülen tekne, arkada Kaunos"""
     m = nehir_kiyi((8, 250), (.008, .045, .048), .12, (0, 90, 0)); sunlight(5.2, (1.20, 0, .75), .02, (1, .60, .32)); K = KanalTekne(); T = K.r; A = oturan(T, (-2.2, .5, .80), 0., (.7, .68, .6), seed=2)
-    def fr(t, u): m.time = 5 + t; x = t * 1.0; PR = K.yuz(t, .6, .10, (-3.0 + x, 22)); A(t, PR); e = sm(u); camera((lerp(5, 1, e), lerp(3, -4, e), lerp(2.6, 5.5, e)), (lerp(0, 0, e), 40, lerp(9.0, 12., e)), 27)
+    def fr(t, u): m.time = 5 + t; x = t * 1.0; PR = K.yuz(t, .6, .10, (-3.0 + x, 22)); A(t, PR); e = sm(u); camera((lerp(5, 1, e), lerp(3, -4, e), lerp(2.6, 5.5, e)), (lerp(0, 0, e), 40, lerp(4.5, 7.0, e)), 27)
     return fr
 def kur(nm, a, b, D0, W_, th):
     DUR[0] = b - a; CAUS.clear(); CIMG.clear(); FOG.clear(); FOG.update(D0); S = reset(W_, W_ * 16 // 9, int(os.environ.get('SPP', 3)))

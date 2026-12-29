@@ -6,7 +6,7 @@ def rms(a): n = len(a) // 2400; return np.sqrt((a[:n * 2400].reshape(n, -1) ** 2
 def koy(f, an, db, hiz=1., son=None, bas=0.):
     a = yuk(f, hiz)[int(bas * SR):]; r = rms(a); p = int(r.argmax() * 2400); a = a * 10 ** (db / 20) / max(r.max(), np.abs(a).max() / 3.2)
     if f == 'splash': q = max(0, p - int(.10 * SR)); a = a[q:]; p -= q; a[:int(.05 * SR)] *= np.linspace(0, 1, int(.05 * SR))[:, None]; son = son or .55
-    if son: k = min(len(a), p + int(son * SR)); a = a[:k]; n = int(.12 * SR); a[-n:] *= np.linspace(1, 0, n)[:, None]
+    if son: k = min(len(a), p + int(son * SR)); a = a[:k]; n = min(len(a), int(.12 * SR)); a[-n:] *= np.linspace(1, 0, n)[:, None]
     i = int(an * SR) - p
     if i < 0: a = a[-i:]; i = 0
     O[i:i + len(a)] += a[:len(O) - i]
@@ -23,7 +23,7 @@ for k, d in enumerate((1.75, 2.2, 2.65)): koy('splash', on('birak', d), -23 - k,
 koy('suhareket', on('yuz', .8), -27, 1.1, .9); koy('suhareket', on('goc', 1.4), -28, .9, 1.); koy('splash', on('tur', .75), -27, 1.25)
 parca('kabarcik', 16.0, 16.35, on('soru', 2.62), -26, 1.5)                                                                                          # yorum balonu
 a_, b_ = C['rewind']                                                                                                                                # geri sarma: dia makinesi tıkları + ters sayfa
-for q in range(5): koy('sayfa', a_ + (b_ - a_) * (q + .5) / 5, -23, 1.1 + .05 * q, .12, 2.05)
+for q in range(5): koy('sayfa', a_ + (b_ - a_) * (q + .5) / 5, -23, 1.1 + .04 * q, .14, 1.78)
 r = yuk('sayfa', .8)[::-1]; L = min(len(r), int((b_ - a_) * SR)); r = r[-L:].copy(); r /= np.abs(r).max(); m = int(.05 * SR); r[:m] *= np.linspace(0, 1, m)[:, None]; r[-m:] *= np.linspace(1, 0, m)[:, None]; O[int(a_ * SR):int(a_ * SR) + L] += r * 10 ** (-20 / 20)
 parca('dia', 0., (b_ - a_), (a_ + b_) / 2, -30)
 n = int(E * SR)
