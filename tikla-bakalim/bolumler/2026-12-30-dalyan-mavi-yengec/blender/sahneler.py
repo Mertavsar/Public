@@ -108,7 +108,7 @@ def s_yasa():
 def s_kurek():
     """arkadan yakın plan: kürek ayaklar"""
     E = dip(renk=KANAL, grass=True, fish=0, seed=8); Y = Yengec(True)
-    def fr(t, u): e = sm(u); Y.yuz(t, 1.05); Y.at((0, 0, 2.2 + .03 * math.sin(t * 6.6)), .9 + .10 * math.sin(t), -.28); R = rotm(.9 + .10 * math.sin(t)); c = R @ V3(lerp(-1.15, -1.0, e), lerp(.70, .15, e), 0) + V3(0, 0, 2.2 + lerp(.62, .75, e)); camera(c, tuple(R @ V3(-.20, 0, 0) + V3(0, 0, 2.17)), 38); uw_tick(E, t, c)
+    def fr(t, u): e = sm(u); Y.yuz(t, 1.05); Y.at((0, 0, 2.2 + .03 * math.sin(t * 6.6)), .9 + .10 * math.sin(t), -.28); R = rotm(.9 + .10 * math.sin(t)); c = R @ V3(lerp(-2.0, -1.65, e), lerp(.55, .0, e), 0) + V3(0, 0, 2.2 + lerp(.85, .95, e)); camera(c, tuple(R @ V3(-.30, 0, 0) + V3(0, 0, 1.98)), 30); uw_tick(E, t, c)
     return fr
 def s_yuz():
     """yan takip: yüzerek uzaklaşır"""
