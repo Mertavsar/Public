@@ -96,7 +96,7 @@ def mesh(name, V, F, mat=None, attrs=None, smooth_=True, parent=None):
     me.from_pydata([], [], []) ; me.vertices.add(len(V)); me.vertices.foreach_set('co', V.ravel())
     k = F.shape[1]; me.loops.add(F.size); me.loops.foreach_set('vertex_index', F.ravel()); me.polygons.add(len(F)); me.polygons.foreach_set('loop_start', np.arange(0, F.size, k, dtype=np.int32))
     me.update(calc_edges=True); me.validate()
-    if smooth_: me.polygons.foreach_set('use_smooth', np.ones(len(me.polygons), dtype=bool))
+    me.polygons.foreach_set('use_smooth', np.full(len(me.polygons), bool(smooth_)))
     for a, d in (attrs or {}).items():
         d = np.asarray(d, dtype=np.float32); vec = d.ndim == 2
         at = me.attributes.new(a, 'FLOAT_VECTOR' if vec else 'FLOAT', 'POINT'); at.data.foreach_set('vector' if vec else 'value', d.ravel())

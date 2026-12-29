@@ -14,7 +14,7 @@ def govde_ag():
     zu = zu + g(.03, .10, .055, .045, .011) + g(-.09, .11, .07, .05, .012) + g(-.10, 0, .08, .045, .008) + g(.10, .05, .05, .035, .007) + g(-.015, .245, .045, .06, .010) - g(-.028, .075, .012, .055, .010) - g(-.035, .165, .10, .010, .009) - g(.055, 0, .008, .10, .006) - g(-.10, .058, .06, .007, .005)
     al = np.clip(1 - el ** 3.2, 0, 1); zd = -.125 * al ** .55 * (1 - .6 * np.clip(-x - .08, 0, .2) / .2) - .004; F = grid_faces(len(s), m, True); T = np.stack([x, y, zu], -1).reshape(-1, 3); A = np.stack([x, y, np.minimum(zd, zu - .003)], -1).reshape(-1, 3); k = len(T); Fb = F[:, ::-1] + k
     last = (len(s) - 1) * m; q = np.arange(m); q2 = (q + 1) % m; Fr = np.stack([last + q, last + q2, k + last + q2, k + last + q], -1); Fr = Fr[:, ::-1]; e = S.ravel(); return np.r_[T, A], np.r_[F, Fb, Fr], np.r_[e, e], np.r_[np.zeros(k), np.ones(k)]
-MAV, YES, KIR, KRM, KOY = (.050, .185, .42), (.075, .105, .070), (.46, .125, .060), (.62, .60, .52), (.030, .040, .030)
+MAV, YES, KIR, KRM, KOY = (.050, .185, .42), (.075, .105, .070), (.46, .125, .060), (.62, .60, .52), (.040, .047, .026)
 def _r(a, b, w): w = np.clip(w, 0, 1)[:, None]; return a * (1 - w) + b * w
 def lofty(sec, m=20, n=30, ex=2.2): P, F, q, sn = loft(sec, m, n, ex); return P, F, q, sn
 def koni(p, d, L, r): d = np.asarray(d, float); d /= np.linalg.norm(d); return tup([p, np.asarray(p) + d * L * .55, np.asarray(p) + d * L], [r, r * .55, r * .08], None, (.3, .9, .2) if abs(d[1]) < .8 else (1, 0, .2), 7, 8)
@@ -27,7 +27,8 @@ def renk(P, q, sn, a, b, uc=None, u0=.8, u1=.95):
     """üst a (zeytin), alt/yan b (mavi), uca doğru uc"""
     C = _r(np.tile(np.array(a, float), (len(P), 1)), np.array(b, float)[None], smooth(-sn, -.55, .35)); return C if uc is None else _r(C, np.array(uc, float)[None], smooth(q, u0, u1))
 class Yengec:
-    def __init__(s, disi=True, pismis=False, yumurta=False, olcek=1., parlak=.30, yavru=False):
+    def __init__(s, disi=True, pismis=False, yumurta=False, olcek=1., parlak=.34, yavru=False, isik=0.):
+        s.isik = isik
         s.r = bpy.data.objects.new('yengec', None); bpy.context.scene.collection.objects.link(s.r); s.olc = olcek; s.r.scale = (olcek,) * 3; pal = dict(mav=MAV, yes=YES, uc=KIR if disi else (.16, .22, .42)); s.pal = pal; yes, mav, uc = pal['yes'], pal['mav'], pal['uc']
         V, F, e, alt = govde_ag(); x, y, z = V.T; ya = np.abs(y); C = np.tile(np.array(KOY), (len(V), 1)); C = _r(C, np.array([(.085, .105, .055)]), smooth(np.hypot((x + .13) / .10, (ya - .20) / .10), 1.1, .2) * .8); C = _r(C, np.array([(.035, .075, .11)]), smooth(np.hypot((x + .15) / .05, (ya - .16) / .05), 1., .1) * .8); C = _r(C, np.array([(.10, .13, .10)]), smooth(e, .86, .97) * .55); C = _r(C, np.array([KIR]), smooth(ya, .385, .45) * .95); C = _r(C, np.array([(.36, .16, .09)]), smooth(e, .955, .995) * (x > .03) * .8); k = np.array([KRM]); Ca = _r(np.tile(k, (len(V), 1)), np.array([(.20, .34, .46)]), smooth(e, .72, .95) * .75); Ca = _r(Ca, np.array([KIR]), smooth(ya, .41, .46)); C = np.where(alt[:, None] > .5, Ca, C)
         s.mat = s.kabuk_mat(pismis, parlak); s.govde = mesh('kabuk', V, F, s.mat, dict(rst=V, renk=C, pur=np.where(alt > .5, .25, 1.)), parent=s.r)
@@ -44,15 +45,16 @@ class Yengec:
         for nm in s.bag: V, F, C = s.P[nm[0]]; s.sira.append((nm[1], nm[2], V, b)); Fs.append(F + b); Cs.append(C); Rs.append(V + np.array([b * .0011, 0, 0])); b += len(V)
         s.N = b; s.uz = mesh('uzuv', np.concatenate(Rs), np.concatenate(Fs), s.mat, dict(rst=np.concatenate(Rs), renk=np.concatenate(Cs), pur=np.full(b, .35)), parent=s.r)
         if yumurta:
-            Vn, Fn = ikure_(2); q_ = np.random.default_rng(2); n = 2600; d = q_.normal(0, 1, (n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]; c = d * [.125, .165, .085] * (1 + q_.normal(0, .025, (n, 1))) + [-.055, 0, -.155]; c = c[c[:, 2] < -.085]; n = len(c); r = q_.uniform(.0075, .0100, n); m, g = new_mat('yumurta'); g_ = g.attr('t').outputs['Fac']; cc = g.mix(g_, (.72, .23, .022, 1), (.95, .46, .07, 1)); bb = g.add('ShaderNodeBsdfPrincipled'); g.set(bb, 'Base Color', cc); g.set(bb, 'Roughness', .22); g.set(bb, 'Subsurface Weight', .3); g.set(bb, 'Subsurface Radius', (.02, .01, .004))
+            Vn, Fn = ikure_(2); q_ = np.random.default_rng(2); n = 2600; d = q_.normal(0, 1, (n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]; c = d * [.135, .185, .100] * (1 + q_.normal(0, .025, (n, 1))) + [-.055, 0, -.155]; c = c[c[:, 2] < -.085]; n = len(c); r = q_.uniform(.0075, .0100, n); m, g = new_mat('yumurta'); g_ = g.attr('t').outputs['Fac']; cc = g.mix(g_, (.72, .23, .022, 1), (.95, .46, .07, 1)); bb = g.add('ShaderNodeBsdfPrincipled'); g.set(bb, 'Base Color', cc); g.set(bb, 'Roughness', .22); g.set(bb, 'Subsurface Weight', .3); g.set(bb, 'Subsurface Radius', (.02, .01, .004))
             if FOG['on']: g.set(bb, 'Emission Color', cc); g.set(bb, 'Emission Strength', g.math('MULTIPLY_ADD', caustic(g), .5, .10))
-            finish(g, bb.outputs[0]); s.yum = mesh('yumurta', (c[:, None] + Vn[None] * r[:, None, None]).reshape(-1, 3), (Fn[None] + np.arange(n)[:, None, None] * len(Vn)).reshape(-1, 3), m, dict(t=np.repeat(q_.random(n), len(Vn))), parent=s.r); mesh('yumic', *top((-.055, 0, -.150), (.120, .160, .080)), simple_mat('yi', (.42, .12, .015), .6), parent=s.r)
+            finish(g, bb.outputs[0]); s.yum = mesh('yumurta', (c[:, None] + Vn[None] * r[:, None, None]).reshape(-1, 3), (Fn[None] + np.arange(n)[:, None, None] * len(Vn)).reshape(-1, 3), m, dict(t=np.repeat(q_.random(n), len(Vn))), parent=s.r); mesh('yumic', *top((-.055, 0, -.150), (.130, .180, .095)), simple_mat('yi', (.42, .12, .015), .6), parent=s.r)
         s.yuru(0)
     def kabuk_mat(s, pis, parlak):
         m, g = new_mat('yengec'); R = g.attr('rst').outputs['Vector']; c = g.attr('renk').outputs['Vector']; pu = g.attr('pur').outputs['Fac']; n = g.noise(R, 11., 5, .6); n2 = g.noise(R, 60., 3); c = g.mix(1., c, g.ramp(n, [(.30, (.62, .62, .62)), (.55, (1., 1., 1.)), (.75, (1.45, 1.38, 1.15))]), 'MULTIPLY'); c = g.mix(g.math('MULTIPLY', g.ramp(n2, [(.50, (0, 0, 0)), (.70, (1, 1, 1))]), .22), c, (.20, .20, .13, 1))
         if pis: c = g.mix(.93, c, g.ramp(n, [(.3, (.52, .055, .012)), (.55, (.78, .13, .025)), (.75, (.90, .28, .07))]))
-        v = g.voro(R, 150., 'F1').outputs['Distance']; h = g.math('ADD', g.math('MULTIPLY', g.ramp(v, [(.0, (1, 1, 1)), (.45, (0, 0, 0))]), g.math('MULTIPLY', pu, .55)), g.math('MULTIPLY', g.noise(R, 38., 4), .5)); b = g.add('ShaderNodeBsdfPrincipled'); g.set(b, 'Base Color', c); g.set(b, 'Roughness', g.math('MULTIPLY_ADD', n2, .22, parlak - .05)); g.set(b, 'Normal', g.bump(h, .35, .006)); g.set(b, 'Specular IOR Level', .6); g.set(b, 'Coat Weight', .35); g.set(b, 'Coat Roughness', .12)
+        v = g.voro(R, 150., 'F1').outputs['Distance']; h = g.math('ADD', g.math('MULTIPLY', g.ramp(v, [(.0, (1, 1, 1)), (.45, (0, 0, 0))]), g.math('MULTIPLY', pu, .55)), g.math('MULTIPLY', g.noise(R, 38., 4), .5)); b = g.add('ShaderNodeBsdfPrincipled'); g.set(b, 'Base Color', c); g.set(b, 'Roughness', g.math('MULTIPLY_ADD', n2, .22, parlak - .05)); g.set(b, 'Normal', g.bump(h, .5, .008)); g.set(b, 'Specular IOR Level', .6); g.set(b, 'Coat Weight', .18); g.set(b, 'Coat Roughness', .2)
         if FOG['on']: g.set(b, 'Emission Color', c); g.set(b, 'Emission Strength', g.math('MULTIPLY_ADD', caustic(g), .8, .16))
+        elif s.isik: g.set(b, 'Emission Color', g.mix(.18, c, (.35, .5, .6, 1))); g.set(b, 'Emission Strength', s.isik)
         finish(g, b.outputs[0]); return m
     def _kur(s, yes, mav, uc):
         ac = (.30, .43, .50); s.bag = []
