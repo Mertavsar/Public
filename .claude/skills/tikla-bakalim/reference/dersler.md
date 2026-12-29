@@ -156,3 +156,10 @@ Kullanıcı: "gerçekten konumu bul, oraya zoom ile girelim", "balıkları ve or
 - Olan: Makalede dere alabalığını ayrı tür sayan görüş (Salmo rizeensis, Turan ve ark. 2010) yazıyordu; video yalnız "aynı türün iki grubu" görüşünü anlattı. Yöre halkı "kırmızı benekli denize inmez, uydurma" diye yazdı.
 - Metin yazılmadan önce ayrıca aranır: (1) bilim insanları bu konuda anlaşamıyor mu, (2) yöre halkı bu adla hangi hayvanı kastediyor. Çıkan sonuç metinle birlikte kullanıcıya söylenir.
 - Görüş ayrılığı varsa ya metnin başında açıkça söylenir ya da o cümle hiç kurulmaz.
+
+## Bodrum süngercileri (2026-12-29)
+- `PY` her Bash çağrısında yeniden tanımlanmalı; boş kalınca çizim sessizce 0 kare üretir. `render.sh` artık varsayılanı içeriyor.
+- Çizim başladıktan sonra `blender/plan.py` çalıştırılmaz: `cut.json` değişir, kareler kayar. Metin değişikliği yalnız `kurgu/` tarafında zamanlanır.
+- Su altında kum tozu için saydam küre kullanma, mavi baloncuk gibi duruyor.
+- Arka plan görevi 2 saatte durur; 2000 kare ≈ 2 sa 20 dk. `render.sh` kaldığı yerden sürer.
+- İlk 100 karede kontak sayfasına bak: kusur erken yakalanırsa yeniden çizim birkaç dakika.
