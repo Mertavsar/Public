@@ -92,3 +92,76 @@ Düz satır satır liste verme — kullanıcı "elevenlabs tarzında yaz" diye k
   müzik istenirse önce 2–3 seçenek sun, tek parçayı dayatma.
 - **PDF Mind analitiği:** Atlanta'dan aynı anda gelen, kaynağı "Veri yok", reklamı hiç yüklenemeyen kullanıcılar = Google Play
   ön lansman test botları (Firebase Test Lab). Ayırmak için `firebase.test.lab` == "true" kontrolü.
+
+## Anlatım (kullanıcı kararı 2026-12-21)
+- Her metin giriş → gelişme → sonuç; özne her cümlede açık, adım atlanmaz, bağlantılar (göl–nehir–deniz) adıyla
+  söylenir. Ayrıntı: `gunluk-3d.md` B.2 "Anlatım omurgası". Sebep: dalyan ve Bafa videolarına "anlamadım" yorumları.
+
+- **Ekranda etiket kutusu yok (2026-12-22, kullanıcı):** "üstteki yazıları sevmedim, profesyonel durmuyor". Renkli hap/etiket ("YAZ 2025", "İZTUZU KUMSALI", "NEFES ALIYOR" gibi) koyma; altyazı zaten söylüyor. Yalnız hook'taki büyük sayı, abone/beğen/yorum kartları ve logo kalır. Haritada yer adı kutusuz, sade beyaz yazı.
+
+- **Süslü merak kalıbı yok (2026-12-23, kullanıcı):** "asıl sır", "işte sır burada", "asıl şaşırtıcı kısım şimdi geliyor", "bir soru hâlâ cevapsız" gibi cümleleri metne koyma. Merakı bilginin kendisi ve sade sorular ("Peki neden hep bu koy?") taşısın.
+- **8 adımlık yapı (2026-12-23, kullanıcı örnek video attı: "videolarımızı ona göre ayarlayalım"):** her metin şu sırayla yazılır.
+  1. **Kanca (0–3 sn):** parmağı durduran tek bilgi + en güçlü görüntü.
+  2. **Giriş (3–10 sn):** kancayı büyütür, videonun neyi cevaplayacağını söyler. İlk 10 sn'de abone/paylaş/beğen YOK.
+  3. **Bilgi 1** → 4. **Merak** → 5. **Bilgi 2** → 6. **Merak** → 7. **Bilgi 3** (en güçlü cevap burada, sonda).
+  8. **Çağrı:** paylaş + abone + yorum sorusu, hepsi sonda, tek yerde. Sonra "Merak ettiysen, tıkla bakalım."
+  Merak cümlesi = bir sonraki bilgiyi soran sade, konuya özel soru ("Peki neden hep bu koy?"). Örnek videodaki "Ama asıl şaşırtıcı kısım bu değil" kalıbı KULLANILMAZ (yukarıdaki yasak geçerli).
+  Bu kural, "paylaş+abone kancadan hemen sonra" ve "beğeni ortada" diyen eski notların yerine geçer. Örneğin görsel tarzı (beyaz zemin, etiketler, ilerleme çubuğu) alınmaz; 3D tarzımız aynı kalır. Giriş–gelişme–sonuç bağlantısı da aynen geçerli.
+  **Aynı örnekten ölçülenler (44 sn, 7 bölüm):** ilk geçiş 2,8 sn'de; bölümler 3–10 sn; her bölümün TEK ana görseli var ve söylenen kelimeyle aynı anda değişiyor (kelime "on saniye" derken sayaç 10'a varıyor). Kanca, videonun ne vereceğini baştan söylüyor ("8 adım"). Çağrı, izleyicinin yapacağı hareketi ekranda gösteriyor ve onunla bitiyor.
+  **Bize uygulaması:** (a) kanca en geç 3 sn'de biter; (b) giriş, videonun ana sorusunu ilk 10 sn'de açıkça sorar; (c) her cümlede bir hareket, söylenen kelimeye denk gelir; (d) son bilgiyle çağrı arasında boşluk bırakılmaz. Teslimden önce bu dördü tek tek kontrol edilir.
+  **Eski düzendeki videoyu çevirmek:** `bolumler/2026-12-23-boncuk-koyu/kurgu/yeni_duzen.py` sesi, altyazıyı ve kareleri birlikte taşır; yeni render gerekmez.
+
+## Sesi bekleme (kullanıcı kuralı)
+- Kullanıcı: "bundan sonra sen videoyu bitir". Metin onaylanınca sahneleri çiz, tam render al, kurguyu yap ve videoyu teslim et; ses gelmesini bekleme. Zamanlama heceden tahmin edilir; ses gelince sahneler sese göre yeniden zamanlanır.
+
+## Bilgi kuralı (kullanıcı, kesin)
+- Kullanıcı: "her video kaliteli olacak, bilgiler gerçek kaynaklara dayanacak, sakın bilgi üretme".
+- Metni göstermeden ÖNCE her bilgi en az iki bağımsız kaynakta kontrol edilir; çürüten kaynak da aranır. Doğrulanmayan bilgi metne girmez.
+- Sayı aralıklarında kaynaklar ayrışıyorsa ortak olan söylenir ya da "birkaç dakika" gibi yazılır (Boğaz midyesinde "üç ile on dakika" tek kaynağa dayanıyordu, diğerleri 3–5 dk dedi).
+- Kaynak sayfası açılamayıp yalnız arama özeti görüldüyse, metinle birlikte bu açıkça söylenir; video bittikten sonra değil.
+
+## Efekt sesi (2026-12-25)
+- Kullanıcı: "etkili geçiş efekt sesleri de ekleyelim, videoyu daha canlı tutalım". Artık her videoda: konu değişen kesmelerde yumuşak vuuş, haritaya iniş/kapanışta hafif vuruş, sahnedeki gerçek olaylara (sıçrama, dere) kendi sesi. Her kesmeye konmaz.
+- Araç: `bolumler/2026-12-25-van-inci-kefali/kurgu/efekt.py`. Efektin tepe anı kesmeden 0,05 sn önceye, sesin sustuğu yere gelir; kelime altında sesten en az ~6 dB geride kalır (ölç).
+- Freesound sayfası ve önizlemesi `curl` ile açılıyor; lisansı sesin kendi sayfasından doğrula.
+
+## Render belleği (2026-12-25)
+- Büyük harita sahneleri (dunya, h2) işçi başına 4 GB'ı aşıyor; dört işçi aynı anda girince bellek doluyor ve işçi sessizce kapanıyor. Harita sahnelerini önce TEK işçiyle render et, sonra kalanı dört işçiyle. Bitişte eksik kare listesini mutlaka çıkar.
+
+## Açılış ve geri sarma (2026-12-25, kullanıcı düzeltmesi)
+- "İlk giriş hiç hook değil": ilk kare konunun EN hareketli anı olur (sıçrama, kaçış, çarpma), kamera hayvanla gider. Sadece yüzen balık ya da duran harita açılış olmaz.
+- "Geri sardığı bir şey yok": geri sarmada hikâyenin gerçek kareleri tersten oynar (balık şelaleden geri düşer), duran kare üstüne çizgi efekti konmaz. Bkz. van `kurgu.js` GS listesi.
+- "Göl burada, balık burada" gibi bilgi taşımayan bilmece cümlesi yazılmaz; geri sarmadan sonra doğrudan konuya girilir.
+
+## Her video öncekinden farklı görünmeli (26.12.2026, Rize alası)
+Kullanıcı: "Başlangıç neden bir önceki Van ile aynı", "balıklar küçüklüğü aynı, geçiş efektleri sesi aynı, her şey aynı", "TR haritası net çizgileri belli olsun".
+- Çizime başlamadan son iki videonun kare tablosunu yan yana koy. Açılış, yavru, engel, geri sarma, kapanış sahnesi benziyorsa değiştir.
+- Kanca cümlesinin kalıbını da değiştir ("Bu balık ... Ama ..." iki kez üst üste gelmesin); geri sarmadan sonraki sıra da (ad → harita) aynı kalmasın.
+- Müzik, geçiş sesi, geri sarma sesi ve görüntüsü her videoda yeni (CC0, sayfasından doğrula).
+- Harita: `2026-12-26-rize-karadeniz-alasi/blender/harita2.py`. Türkiye canlı, komşular soluk, ülke sınırı kalın beyaz, iller ince beyaz, konu ili kırmızı.
+- **Ses gelince önce sonunu kontrol et** (27.12.2026): mp3 "Sizin orada bu balı-" diye kelime ortasında kesikti; sentalign bunu fark etmedi, bütün cümleleri yanlış yere yaydı. Çok sayıda ŞÜPHELİ HIZ = metin sesle aynı değil. Son 0,3 sn sessiz değilse kesiktir; Descript dökümüyle (srt) doğrula.
+
+## İstisnayı baştan söyle (27.12.2026, Rize yorumları)
+- İzleyici, videonun ortasında söylenen istisnayı görmeden "yanlış" diye yazıyor. Tür başka yerde de varsa ya da bazıları farklı davranıyorsa bunu ilk 25 saniyede söyle.
+
+## Gerçek yerden aç (27.12.2026, Kangal)
+Kullanıcı: "gerçekten konumu bul, oraya zoom ile girelim", "balıkları ve ortamı gerçekten oralar gibi yap", "gerçek görüntüyü animasyonlaştır, kafandan atma", "sağlıkla ilgili yorum yapmayalım".
+- Yer videosu Türkiye'den gerçek konuma inen tek çekimle açılır; kanca cümlesi inerken söylenir. Örnek: `bolumler/2026-12-27-kangal-balikli-kaplica/blender/` (`vadi.py` gerçek vadi, `yer_doku.py` uydu dokuları, `sahneler.py` `s_h1` iniş, `s_harita` yol üstünde uçuş).
+- Kaynaklar (ağda açık): Sentinel-2 `sentinel-cogs.s3.us-west-2.amazonaws.com` (bulutsuz günü json'dan seç, 10 m), yükselti `s3.amazonaws.com/elevation-tiles-prod/terrarium`, yerleşim `tile.openstreetmap.org` (dere, yol, bina, havuz konumu elle okunur). Açıklamaya "Copernicus Sentinel-2, © OpenStreetMap" yazılır.
+- Hayvanın rengi makalelerdeki fotoğraftan alınır (`pdfimages`). Kangal balığı ilk çizimde fazla açık renkti, gerçekte koyu ve benekli.
+- Fotoğrafı görülmeyen ayrıntı (cephe, pencere, taş deseni) çizilmez; sade kütle bırakılır, kamera yakına girmez.
+- Kaynaklar sayıda ayrışıyorsa (Kangal uzaklığı 10/13/14/17 km) sayı söylenmez.
+
+## Tartışmalı bilgiyi tek görüşle anlatma (27.12.2026, Rize yorumları)
+- Olan: Makalede dere alabalığını ayrı tür sayan görüş (Salmo rizeensis, Turan ve ark. 2010) yazıyordu; video yalnız "aynı türün iki grubu" görüşünü anlattı. Yöre halkı "kırmızı benekli denize inmez, uydurma" diye yazdı.
+- Metin yazılmadan önce ayrıca aranır: (1) bilim insanları bu konuda anlaşamıyor mu, (2) yöre halkı bu adla hangi hayvanı kastediyor. Çıkan sonuç metinle birlikte kullanıcıya söylenir.
+- Görüş ayrılığı varsa ya metnin başında açıkça söylenir ya da o cümle hiç kurulmaz.
+
+## Bodrum süngercileri (2026-12-29)
+- `PY` her Bash çağrısında yeniden tanımlanmalı; boş kalınca çizim sessizce 0 kare üretir. `render.sh` artık varsayılanı içeriyor.
+- Çizim başladıktan sonra `blender/plan.py` çalıştırılmaz: `cut.json` değişir, kareler kayar. Metin değişikliği yalnız `kurgu/` tarafında zamanlanır.
+- Su altında kum tozu için saydam küre kullanma, mavi baloncuk gibi duruyor.
+- Arka plan görevi 2 saatte durur; 2000 kare ≈ 2 sa 20 dk. `render.sh` kaldığı yerden sürer.
+- İlk 100 karede kontak sayfasına bak: kusur erken yakalanırsa yeniden çizim birkaç dakika.
+- Kaynakla cümle cümle son karşılaştırma metni kullanıcıya VERMEDEN önce yapılır. Burada sonra yapıldı, iki cümle (sarı renk, kurutma sırası) ses kaydından sonra düzeltildi.
+- Ses eski metinle geldiyse yanlış söz `ses/kes.py` gibi kesilebilir: sınırı spektrogramda sessiz ünsüzde seç, 18 ms geçiş ver. WAV yaz, mp3 kodlayıcı çöküyor.

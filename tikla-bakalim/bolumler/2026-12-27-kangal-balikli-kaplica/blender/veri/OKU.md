@@ -1,0 +1,1 @@
+Sıra: tr.py (Türkiye mozaiği, ~7 dk) → trtemiz.py → orta.py yakin/orta → dem.py → ../yer_doku.py. Konum LA/LO sabitleri dosyaların başında. dem.py önce e_{z}_{x}_{y}.png yükselti karolarını ister (z14 ve z9, merkez çevresinde 7x7).

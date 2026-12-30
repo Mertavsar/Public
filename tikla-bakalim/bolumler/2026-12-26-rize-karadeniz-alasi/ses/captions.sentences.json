@@ -1,0 +1,226 @@
+[
+ {
+  "s": 0.1,
+  "e": 3.492,
+  "text": "Rize'de akıntıya karşı yüzen bu balık, Karadeniz'den geliyor.",
+  "syl": 22,
+  "rate": 6.47
+ },
+ {
+  "s": 3.891,
+  "e": 6.086,
+  "text": "Oysa denizde değil, derede doğdu.",
+  "syl": 12,
+  "rate": 5.45
+ },
+ {
+  "s": 6.804,
+  "e": 7.592,
+  "text": "Baştan anlatayım.",
+  "syl": 6,
+  "rate": 7.59
+ },
+ {
+  "s": 8.041,
+  "e": 9.967,
+  "text": "Burası Rize, Fırtına Deresi.",
+  "syl": 11,
+  "rate": 5.7
+ },
+ {
+  "s": 10.306,
+  "e": 11.703,
+  "text": "Bu, Karadeniz alası.",
+  "syl": 8,
+  "rate": 5.71
+ },
+ {
+  "s": 12.082,
+  "e": 13.169,
+  "text": "Onu görmek kolay değil.",
+  "syl": 8,
+  "rate": 7.34
+ },
+ {
+  "s": 13.618,
+  "e": 15.334,
+  "text": "Balık bu serin derede doğuyor.",
+  "syl": 11,
+  "rate": 6.4
+ },
+ {
+  "s": 15.793,
+  "e": 18.088,
+  "text": "Çakılların arasında, yumurtadan çıkıyor.",
+  "syl": 15,
+  "rate": 6.52
+ },
+ {
+  "s": 18.537,
+  "e": 20.881,
+  "text": "Küçükken üstü kırmızı ve siyah benekli.",
+  "syl": 14,
+  "rate": 5.96
+ },
+ {
+  "s": 21.549,
+  "e": 23.515,
+  "text": "Bir ile üç yıl arası derede büyüyor.",
+  "syl": 14,
+  "rate": 7.11
+ },
+ {
+  "s": 23.924,
+  "e": 26.937,
+  "text": "Peki bu küçük balık, tuzlu denizde nasıl yaşayacak?",
+  "syl": 18,
+  "rate": 5.96
+ },
+ {
+  "s": 27.416,
+  "e": 28.763,
+  "text": "Önce vücudu değişiyor.",
+  "syl": 9,
+  "rate": 6.67
+ },
+ {
+  "s": 29.162,
+  "e": 31.646,
+  "text": "Benekleri soluyor, rengi gümüşe dönüyor.",
+  "syl": 15,
+  "rate": 6.02
+ },
+ {
+  "s": 32.035,
+  "e": 34.509,
+  "text": "Hazır olunca, akıntıyla Karadeniz'e iniyor.",
+  "syl": 17,
+  "rate": 6.85
+ },
+ {
+  "s": 34.848,
+  "e": 38.031,
+  "text": "Denizde başka balıklarla besleniyor ve hızla büyüyor.",
+  "syl": 19,
+  "rate": 5.96
+ },
+ {
+  "s": 38.41,
+  "e": 41.473,
+  "text": "Peki denizde büyüyen balık, neden dereye geri dönüyor?",
+  "syl": 20,
+  "rate": 6.51
+ },
+ {
+  "s": 41.882,
+  "e": 44.885,
+  "text": "Çünkü yumurtalarını denize değil, dereye bırakıyor.",
+  "syl": 20,
+  "rate": 6.64
+ },
+ {
+  "s": 45.364,
+  "e": 47.997,
+  "text": "Zamanı gelince, denizden dere ağzına varıyor.",
+  "syl": 17,
+  "rate": 6.44
+ },
+ {
+  "s": 48.387,
+  "e": 50.322,
+  "text": "Sonra akıntıya karşı yukarı çıkıyor.",
+  "syl": 14,
+  "rate": 7.22
+ },
+ {
+  "s": 50.691,
+  "e": 52.327,
+  "text": "Önüne çıkan engelleri aşıyor.",
+  "syl": 12,
+  "rate": 7.32
+ },
+ {
+  "s": 52.696,
+  "e": 54.722,
+  "text": "Dişi, kuyruğuyla çakılları kazıyor.",
+  "syl": 13,
+  "rate": 6.4
+ },
+ {
+  "s": 55.121,
+  "e": 57.076,
+  "text": "Yumurtalarını bırakıp üstünü örtüyor.",
+  "syl": 15,
+  "rate": 7.65
+ },
+ {
+  "s": 57.525,
+  "e": 59.241,
+  "text": "Sonra da denize geri dönüyor.",
+  "syl": 11,
+  "rate": 6.4
+ },
+ {
+  "s": 59.64,
+  "e": 61.665,
+  "text": "Peki bu yolculuğa hepsi çıkıyor mu?",
+  "syl": 13,
+  "rate": 6.4
+ },
+ {
+  "s": 61.965,
+  "e": 62.174,
+  "text": "Hayır.",
+  "syl": 2,
+  "rate": 9.52
+ },
+ {
+  "s": 62.603,
+  "e": 64.169,
+  "text": "Bazıları denize hiç inmiyor.",
+  "syl": 11,
+  "rate": 7.01
+ },
+ {
+  "s": 64.549,
+  "e": 67.731,
+  "text": "Ömür boyu derede kalıyor, beneklerini hiç kaybetmiyor.",
+  "syl": 20,
+  "rate": 6.27
+ },
+ {
+  "s": 68.11,
+  "e": 73.488,
+  "text": "Yani küçük benekli balıkla kocaman gümüş balık, hayata aynı derede başlamış olabiliyor.",
+  "syl": 33,
+  "rate": 6.12
+ },
+ {
+  "s": 73.907,
+  "e": 75.533,
+  "text": "Sizin orada bu balığa ne derler?",
+  "syl": 12,
+  "rate": 7.36
+ },
+ {
+  "s": 75.902,
+  "e": 76.521,
+  "text": "Yorumlara yaz.",
+  "syl": 5,
+  "rate": 8.06
+ },
+ {
+  "s": 76.979,
+  "e": 80.681,
+  "text": "Videolarımızı paylaşarak ve abone olarak bize destek verebilirsiniz.",
+  "syl": 28,
+  "rate": 7.55
+ },
+ {
+  "s": 81.06,
+  "e": 82.816,
+  "text": "Merak ettiysen, tıkla bakalım.",
+  "syl": 10,
+  "rate": 5.68
+ }
+]

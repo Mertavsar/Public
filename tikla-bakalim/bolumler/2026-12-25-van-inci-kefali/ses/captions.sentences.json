@@ -1,0 +1,226 @@
+[
+ {
+  "s": 0.06,
+  "e": 1.7,
+  "text": "Bu balık Van Gölü'nde yaşıyor.",
+  "syl": 10,
+  "rate": 6.1
+ },
+ {
+  "s": 2.06,
+  "e": 3.24,
+  "text": "Ama orada doğmuyor.",
+  "syl": 8,
+  "rate": 6.78
+ },
+ {
+  "s": 4.05,
+  "e": 4.84,
+  "text": "Baştan anlatayım.",
+  "syl": 6,
+  "rate": 7.59
+ },
+ {
+  "s": 5.32,
+  "e": 7.18,
+  "text": "Göl burada, balık burada.",
+  "syl": 9,
+  "rate": 4.84
+ },
+ {
+  "s": 7.59,
+  "e": 8.78,
+  "text": "Peki yavrular nerede?",
+  "syl": 8,
+  "rate": 6.72
+ },
+ {
+  "s": 9.21,
+  "e": 10.3,
+  "text": "Adı inci kefali.",
+  "syl": 7,
+  "rate": 6.42
+ },
+ {
+  "s": 10.64,
+  "e": 13.15,
+  "text": "Dünyada yalnızca Van Gölü havzasında yaşıyor.",
+  "syl": 16,
+  "rate": 6.37
+ },
+ {
+  "s": 13.63,
+  "e": 16.21,
+  "text": "Van Gölü, dünyanın en büyük sodalı gölü.",
+  "syl": 14,
+  "rate": 5.43
+ },
+ {
+  "s": 16.59,
+  "e": 18.2,
+  "text": "Yetişkin balık bu suya alışkın.",
+  "syl": 11,
+  "rate": 6.83
+ },
+ {
+  "s": 18.62,
+  "e": 20.65,
+  "text": "Ama yumurtaları için tatlı su gerekiyor.",
+  "syl": 16,
+  "rate": 7.88
+ },
+ {
+  "s": 21.02,
+  "e": 24.67,
+  "text": "Bu yüzden bahar gelip dereler ısınınca, binlercesi yola çıkıyor.",
+  "syl": 23,
+  "rate": 6.3
+ },
+ {
+  "s": 25.02,
+  "e": 27.35,
+  "text": "Peki göl balığı dereye hemen girebiliyor mu?",
+  "syl": 17,
+  "rate": 7.3
+ },
+ {
+  "s": 27.65,
+  "e": 28.15,
+  "text": "Giremiyor.",
+  "syl": 4,
+  "rate": 8.0
+ },
+ {
+  "s": 28.52,
+  "e": 30.13,
+  "text": "Önce derenin ağzında bekliyor.",
+  "syl": 11,
+  "rate": 6.83
+ },
+ {
+  "s": 30.44,
+  "e": 31.99,
+  "text": "Vücudu tatlı suya hazırlanıyor.",
+  "syl": 12,
+  "rate": 7.74
+ },
+ {
+  "s": 32.35,
+  "e": 34.58,
+  "text": "Sonra akıntıya karşı yüzmeye başlıyor.",
+  "syl": 14,
+  "rate": 6.28
+ },
+ {
+  "s": 34.94,
+  "e": 38.03,
+  "text": "Önüne kaya çıkarsa, sudan fırlayıp üstünden atlıyor.",
+  "syl": 19,
+  "rate": 6.15
+ },
+ {
+  "s": 38.44,
+  "e": 42.68,
+  "text": "Yukarıda, sığ suda, çakılların arasına binlerce yumurta bırakıyor.",
+  "syl": 25,
+  "rate": 5.9
+ },
+ {
+  "s": 43.05,
+  "e": 44.94,
+  "text": "İşi bitince de göle geri dönüyor.",
+  "syl": 13,
+  "rate": 6.88
+ },
+ {
+  "s": 45.31,
+  "e": 47.55,
+  "text": "Peki yavrular da hemen arkasından mı gidiyor?",
+  "syl": 16,
+  "rate": 7.14
+ },
+ {
+  "s": 47.85,
+  "e": 48.1,
+  "text": "Hayır.",
+  "syl": 2,
+  "rate": 8.0
+ },
+ {
+  "s": 48.54,
+  "e": 52.11,
+  "text": "Bilim insanları derede doğan yavruları doğrudan göl suyuna koydu.",
+  "syl": 24,
+  "rate": 6.72
+ },
+ {
+  "s": 52.51,
+  "e": 53.2,
+  "text": "Yaşayamadılar.",
+  "syl": 6,
+  "rate": 8.7
+ },
+ {
+  "s": 53.62,
+  "e": 56.4,
+  "text": "Çünkü minik bedenleri o suya henüz hazır değildi.",
+  "syl": 18,
+  "rate": 6.47
+ },
+ {
+  "s": 56.83,
+  "e": 57.93,
+  "text": "Önce derede büyüyorlar.",
+  "syl": 9,
+  "rate": 8.18
+ },
+ {
+  "s": 58.38,
+  "e": 60.91,
+  "text": "Güçlenince de akıntıyla birlikte göle iniyorlar.",
+  "syl": 18,
+  "rate": 7.11
+ },
+ {
+  "s": 61.32,
+  "e": 63.35,
+  "text": "Anneleri o akıntıya karşı çıkmıştı.",
+  "syl": 14,
+  "rate": 6.9
+ },
+ {
+  "s": 63.68,
+  "e": 65.73,
+  "text": "Yavruları aynı akıntı eve götürüyor.",
+  "syl": 15,
+  "rate": 7.32
+ },
+ {
+  "s": 66.07,
+  "e": 68.26,
+  "text": "Sen inci kefalinin göçünü hiç gördün mü?",
+  "syl": 14,
+  "rate": 6.39
+ },
+ {
+  "s": 68.57,
+  "e": 69.18,
+  "text": "Yorumlara yaz.",
+  "syl": 5,
+  "rate": 8.2
+ },
+ {
+  "s": 69.59,
+  "e": 73.18,
+  "text": "Videolarımızı paylaşarak ve abone olarak bize destek verebilirsiniz.",
+  "syl": 28,
+  "rate": 7.8
+ },
+ {
+  "s": 73.59,
+  "e": 75.35,
+  "text": "Merak ettiysen, tıkla bakalım.",
+  "syl": 10,
+  "rate": 5.68
+ }
+]

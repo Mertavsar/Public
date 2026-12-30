@@ -1,0 +1,36 @@
+// Kangal Balıklı Kaplıca kurgusu: kartlar, geri sarma, altyazı. Zamanlar kurgu/cut.json'dan
+const TL = await (await fetch("tl.json")).json(), CH = TL.ch, FPS = 24, CUTS = await (await fetch("cut.json")).json();
+await document.fonts.load("60px PS", "Tıkla ğşİ"); await document.fonts.ready;
+TL.END = CUTS[CUTS.length - 1][2]; const CUT = [...CUTS.map(c => [c[0], c[1], 0]), ["son", 99]];
+const SRC = Object.fromEntries((await (await fetch("kaynak.json")).json()).map(c => [c[0], [Math.ceil(c[1] * FPS - 1e-6), Math.ceil(c[2] * FPS - 1e-6)]])); // render edilen kareler; ses gelince yalnız cut.json değişir
+const GEC = { h2: 2, otuzbes: 2, dere: 2, neden: 1, nasil: 1, fark: 1, park: 1, logo: 1 }; // 1: buhar kaplar ve açılır, 2: suya dalış kabarcıkları
+const GS = [["kapan", .22], ["park", .24], ["agiz", .16], ["iki", .16], ["harita", .22]];
+const RD = Array.from({ length: 90 }, (_, i) => { const r = k => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); }; return [r(1), r(2), r(3), r(4)]; });
+const IM = {};
+async function img(src) { if (IM[src] !== undefined) return IM[src]; const i = new Image(); i.src = src; try { await i.decode(); IM[src] = i; } catch (e) { IM[src] = null; } const k = Object.keys(IM).filter(s => s.startsWith("bg/")); if (k.length > 6) delete IM[k[0]]; return IM[src]; }
+async function bgFrame(n) { for (const k of [n, n - 1, n + 1, n - 2, n + 2]) { const i = await img("bg/g_" + String(k).padStart(5, "0") + ".jpg"); if (i) return i; } return null; }
+const GR = Array.from({ length: 6 }, (_, s) => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"), d = x.createImageData(256, 256); let r = s * 7919 + 13; for (let i = 0; i < d.data.length; i += 4) { r = (r * 1103515245 + 12345) & 0x7fffffff; const v = (r >> 16) & 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 6; } x.putImageData(d, 0, 0); return c; });
+function look(T) { const g = ox.createRadialGradient(W / 2, H * .45, 620, W / 2, H * .5, 1250); g.addColorStop(0, "rgba(0,8,18,0)"); g.addColorStop(1, "rgba(0,8,18,.42)"); ox.fillStyle = g; ox.fillRect(0, 0, W, H); ox.fillStyle = ox.createPattern(GR[Math.floor(T * 24) % 6], "repeat"); ox.save(); ox.globalCompositeOperation = "overlay"; ox.fillRect(0, 0, W, H); ox.restore(); }
+window.seek = async T => {
+  const c = Math.max(0, CUT.findIndex((x, i) => T < CUT[i + 1][1])), [id, a] = CUT[c], b = Math.min(CUT[c + 1][1], TL.END), lt = T - a, d = b - a, u = lt / d; const S = SRC[id]; let n = S ? Math.min(S[1] - 1, S[0] + Math.floor(u * (S[1] - S[0]) + 1e-4)) : 0; ox.setTransform(1, 0, 0, 1, 0, 0); ox.globalAlpha = 1; ox.imageSmoothingQuality = "high";
+  if (id === "rewind") { // gerçekten geri saran hikâye: her parça kendi karelerini tersten, hızlı oynatır
+    let k = 0, s = 0; while (k < GS.length - 1 && u >= s + GS[k][1]) s += GS[k++][1]; const r = SRC[GS[k][0]], v = clamp((u - s) / GS[k][1]); n = Math.round(lerp(r[1] - 1, r[0], v)); }
+  { const im = await bgFrame(n); if (im) { const k = 1.012 + .03 * (1 - sm(lt / .3)) * (id === "h1" || GEC[id] ? 0 : 1); ox.drawImage(im, W / 2 - W * k / 2, H / 2 - H * k / 2, W * k, H * k); } else { ox.fillStyle = "#223"; ox.fillRect(0, 0, W, H); } }
+  look(T);
+  if (id === "rewind") { // yağan kar yerden göğe geri çıkar, üstte çift ok
+    const en = sm(lt / .1) * (1 - sm((lt - d + .16) / .16)); ox.fillStyle = `rgba(190,215,240,${.16 * en})`; ox.fillRect(0, 0, W, H); ox.lineCap = "round"; for (const [x, y, z, w] of RD) { const v = 1500 + 2600 * z, yy = H + 200 - ((y * (H + 400) + v * lt) % (H + 400)); const g = ox.createLinearGradient(0, yy, 0, yy + 60 + 170 * z); g.addColorStop(0, `rgba(255,255,255,${(.35 + .5 * w) * en})`); g.addColorStop(1, "rgba(255,255,255,0)"); ox.strokeStyle = g; ox.lineWidth = 3 + 8 * z; ox.beginPath(); ox.moveTo(x * W, yy); ox.lineTo(x * W, yy + 60 + 170 * z); ox.stroke(); }
+    ox.save(); ox.globalAlpha = en; ox.translate(W / 2, 500); ox.shadowColor = "rgba(0,20,40,.55)"; ox.shadowBlur = 36; ox.lineJoin = "round"; for (let k = 0; k < 2; k++) { const f = .45 + .55 * Math.max(0, Math.sin(lt * 11 - (1 - k) * 1.2 + 1.2)), x = -128 + k * 128; ox.fillStyle = ox.strokeStyle = `rgba(255,255,255,${f})`; ox.lineWidth = 22; ox.beginPath(); ox.moveTo(x + 104, -88); ox.lineTo(x, 0); ox.lineTo(x + 104, 88); ox.closePath(); ox.stroke(); ox.fill(); } ox.restore(); }
+  if (GEC[id] && c > 0) {
+    const g = GEC[id], D = g === 1 ? .62 : .46, e = lt / D; if (e < 1) { const pr = SRC[CUT[c - 1][0]], im = pr ? await bgFrame(pr[1] - 1) : null, k = 1.012;
+      if (g === 1) { // buhar: eski sahne buharın içinde kaybolur, yenisi buharın içinden çıkar
+        if (im && e < .5) { ox.save(); ox.globalAlpha = 1 - sm(e / .45); ox.drawImage(im, W / 2 - W * k / 2, H / 2 - H * k / 2, W * k, H * k); ox.restore(); }
+        const A = Math.sin(Math.PI * clamp(e)) ** .8; for (let i = 0; i < 34; i++) { const [x, y, z, w] = RD[i], R = 260 + 330 * z + 240 * e, px = x * (W + 300) - 150 + 60 * Math.sin(i + e * 3), py = y * (H + 500) - 100 - 420 * e * (.5 + w); const q = ox.createRadialGradient(px, py, 0, px, py, R); q.addColorStop(0, `rgba(240,247,250,${.42 * A})`); q.addColorStop(.55, `rgba(232,242,247,${.20 * A})`); q.addColorStop(1, "rgba(230,240,246,0)"); ox.fillStyle = q; ox.fillRect(px - R, py - R, 2 * R, 2 * R); } }
+      else { // dalış: aşağıdan yükselen kabarcık perdesi eski sahneyi siler
+        const y0 = lerp(H + 260, -420, e * (2 - e)), yy = x => y0 + 60 * Math.sin(x * .006 + 1.3) + 26 * Math.sin(x * .021 + e * 9); if (im) { ox.save(); ox.beginPath(); ox.moveTo(0, -50); ox.lineTo(W, -50); for (let x = W; x >= 0; x -= 20) ox.lineTo(x, yy(x)); ox.closePath(); ox.clip(); ox.drawImage(im, W / 2 - W * k / 2, H / 2 - H * k / 2, W * k, H * k); look(T); ox.restore(); }
+        for (let i = 0; i < 90; i++) { const [x, y, z, w] = RD[i], px = x * W + 24 * Math.sin(e * 9 + i), py = yy(px) + (y - .28) * 430, R = 10 + 60 * z * z * (.6 + w); const q = ox.createRadialGradient(px - R * .3, py - R * .35, R * .05, px, py, R); q.addColorStop(0, "rgba(255,255,255,.95)"); q.addColorStop(.35, "rgba(225,247,248,.35)"); q.addColorStop(.85, "rgba(215,245,246,.30)"); q.addColorStop(1, "rgba(255,255,255,.75)"); ox.fillStyle = q; ox.beginPath(); ox.arc(px, py, R, 0, 7); ox.fill(); } } } }
+  if (id === "cta") ctaCard(lt);
+  if (id === "soru") { const s = pop(lt, 2.6) * (1 - sm((lt - d + .15) / .15)); if (s > 0) { ox.save(); ox.translate(W / 2, 480); ox.scale(s, s); ox.fillStyle = "#fff"; ox.shadowColor = "rgba(0,0,0,.35)"; ox.shadowBlur = 40; ox.beginPath(); ox.roundRect(-210, -140, 420, 250, 70); ox.fill(); ox.shadowColor = "transparent"; ox.shadowBlur = 0; ox.beginPath(); ox.moveTo(-110, 100); ox.lineTo(-150, 190); ox.lineTo(-20, 105); ox.fill(); for (let k = 0; k < 3; k++) { ox.fillStyle = Math.floor(lt * 3.5) % 3 === k ? "#e3141b" : "#9aa3ab"; ox.beginPath(); ox.arc(-95 + k * 95, -15, 28, 0, 7); ox.fill(); } ox.restore(); } }
+  if (id === "logo") { const s = pop(lt, .1) * (1 - sm((lt - d + .3) / .25)); if (s > 0) { ox.save(); ox.translate(W / 2, 470); ox.scale(s, s); ox.fillStyle = "#fff"; ox.beginPath(); ox.arc(0, 0, 212, 0, 7); ox.fill(); circImg(0, 0, 196); ox.restore(); } }
+  if (!window.NOCAP) caption(T);
+};
+window.ready = true;

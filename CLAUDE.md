@@ -9,6 +9,8 @@ sınırları ve kanıt disiplini oradadır. Uzmanlık modülleri `.claude/skills
 "Reklamımı hazırla" dendiğinde `.claude/skills/reklam-ekibi/` kullanılır: 7 rol sırayla
 çalışır, sonuç tek onay paketi olarak gelir, onaysız hiçbir şey kurulmaz.
 
+Balıkçılık/deniz konulu günlük 3D video akışı: `.claude/skills/tikla-bakalim/reference/gunluk-3d.md`.
+
 Önceki oturumların dersleri: `.claude/skills/tikla-bakalim/reference/dersler.md` (yeni sohbette oku).
 
 Beğenilen bir Shorts formatında yeni video için `.claude/skills/format-kopyala/` kullanılır.
