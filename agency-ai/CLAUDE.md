@@ -187,6 +187,7 @@ agency-ai/
 │   ├── client.md          ← değişmeyen bağlam (ürün, fiyat, marj, hedef, satış süreci)
 │   ├── strategy.md        ← 3-6 aylık plan, kanal stratejisi, açık testler
 │   ├── weekly-reports/    ← YYYY-MM-DD.md — hem haftalık veri girişi hem üretilen rapor
+│   ├── reklam-paketleri/  ← YYYY-MM-DD-<ad>.md — reklam-ekibi'nin onay paketleri
 │   └── conversations/     ← WhatsApp/DM dökümleri (sales analizi için)
 └── templates/
     ├── client.md          ← yeni müşteri açarken kopyalanacak boş bağlam dosyası
@@ -378,6 +379,7 @@ Skill dosyalarına **dokunma**. Onlar tüm markalar için ortaktır.
 | Meta reklam verisi | `meta-ads` |
 | Google Ads verisi | `google-ads` |
 | Reklam kurma, kreatif brief, metin, ölçekleme kararı | `media-buyer` |
+| "Reklamımı hazırla": baştan sona reklam paketi, onaya hazır | `reklam-ekibi` |
 | Trafik var, satış yok | `cro` |
 | Mesaj/DM var, satış yok | `sales` |
 | Haftalık birleşik rapor | `weekly-growth` |
