@@ -114,7 +114,7 @@ while t < E - .3:
     if dolu and v % 2: koy(MZ, zl, t, -33, .3)
     i += 1; t = i * V / 2
 # su altı zemini: süzülmüş gürültü (sentez), yavaş dalgalı
-z = np.stack([nrm(bant(gur(len(MZ) / SR + .001)[:len(MZ)], 60, 420)) for _ in range(2)], 1); y = np.arange(len(MZ)) / SR; MZ += z * (10 ** (-27 / 20) * (1 + .4 * np.sin(TA * .13 * y)))[:, None]
+z = np.stack([nrm(bant(gur(len(MZ) / SR + .001)[:len(MZ)], 60, 420)) for _ in range(2)], 1); y = np.arange(len(MZ)) / SR; ZM = z * (10 ** (-27 / 20) * (1 + .4 * np.sin(TA * .13 * y)))[:, None]
 cek = np.ones(len(MZ))
 for b in BUYUK: d = y - b; cek = np.minimum(cek, 1 - .55 * np.where(d < 0, np.clip(1 + d / .06, 0, 1), np.exp(-np.clip(d - .15, 0, None) / .45)))
 for b in SUS: d = y - b; cek *= 1 - .92 * np.clip((d + .5) / .12, 0, 1) * (d < 0)      # büyük vuruştan önce yarım saniye müzik susar
@@ -122,7 +122,8 @@ MZ *= np.convolve(cek, np.ones(480) / 480, 'same')[:, None]
 # ---------- oda yankısı: 1,5 sn, 220-6500 Hz, iki kanal ayrı ----------
 tp = ss(1.5); IR = np.stack([bant(gur(1.5), 220, 6500) * np.exp(-tp / .22) for _ in range(2)], 1); IR /= np.sqrt((IR ** 2).sum(0))
 def yanki(x): L = len(x) + len(IR); M = 1 << int(np.ceil(np.log2(L))); return np.stack([np.fft.irfft(np.fft.rfft(x[:, c], M) * np.fft.rfft(IR[:, c], M), M)[:len(x)] for c in (0, 1)], 1)
-KM = .68 * MZ; KE = 1.1 * FX; TAS = KM + KE + .7 * .35 * yanki(KE + .35 * KM)
+MUZIK = os.environ.get("MUZIK") == "1"      # kullanıcı müziği istemedi (2026-12-31): kapalı, yalnız su altı zemini kalır
+KM = .68 * (MZ * MUZIK + ZM); KE = 1.1 * FX; TAS = KM + KE + .7 * .35 * yanki(KE + .35 * KM)
 def kaydet(f, x): x = np.clip(x, -1, 1); w = wave.open(f, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype('<i2').tobytes()); w.close()
 def bitir(x): x = x[:N].copy(); m = SR // 2; x[-m:] *= (np.cos(np.linspace(0, np.pi, m)) * .5 + .5)[:, None]; return x
 def usta(gir, cik, I): 
@@ -135,7 +136,7 @@ T_ = bitir(TAS); kaydet('ham.wav', T_ * .7 / np.abs(T_).max()); usta('ham.wav', 
 vo = oku('../ses/vo.wav'); vo = np.r_[vo, np.zeros((max(0, N - len(vo)), 2))][:N]; w = int(.05 * SR); c = np.cumsum(np.r_[np.zeros(w), (vo ** 2).mean(1), np.zeros(w)]); zr = np.sqrt((c[w:] - c[:-w])[w // 2:w // 2 + N] / w); vr = np.sqrt((vo[zr > .02] ** 2).mean())
 kon = np.convolve((zr > .02).astype(float)[::480], np.hanning(41) / np.hanning(41).sum(), 'same'); kon = np.interp(np.arange(N), np.arange(len(kon)) * 480, kon)   # konuşma varken altlık hafif çekilir
 def seviye(x): return np.sqrt((x[:N][zr > .02] ** 2).mean())
-A = TAS[:N] * (1 - .32 * kon)[:, None]; HED = float(os.environ.get('ALT', 10)); A *= vr / seviye(A) * 10 ** (-HED / 20)
+A = TAS[:N] * (1 - .32 * kon)[:, None]; HED = float(os.environ.get('ALT', 10)); A *= vr / seviye(A) * 10 ** (-HED / 20) if MUZIK else vr / seviye((TAS[:N] + .68 * MZ[:N]) * (1 - .32 * kon)[:, None]) * 10 ** (-HED / 20)   # müzik gidince efektler yükselmesin
 # konuşma bandı kalkanı: 300-4500 Hz'de altlık sesin en az 8 dB altında kalır; bas ve parlaklık dokunulmaz
 BM = np.stack([bant(A[:, c], 300, 4500) for c in (0, 1)], 1); w = int(.06 * SR); zf = lambda x: np.sqrt(np.convolve((x ** 2).reshape(len(x), -1).mean(1), np.ones(w) / w, 'same') + 1e-12) if 0 else np.sqrt(np.maximum((lambda c: (c[w:] - c[:-w])[w // 2:w // 2 + N] / w)(np.cumsum(np.r_[np.zeros(w), (x ** 2).reshape(len(x), -1).mean(1), np.zeros(w)])), 1e-12))
 sv, sa = zf(bant(vo.mean(1), 300, 4500)), zf(BM); kz = np.where(zr > .012, np.minimum(1, sv * 10 ** (-8 / 20) / sa), 1); kz = np.min([np.roll(kz, q) for q in range(-1920, 1921, 480)], 0); w = int(.03 * SR); kz = (lambda c: (c[w:] - c[:-w])[w // 2:w // 2 + N] / w)(np.cumsum(np.r_[np.ones(w), kz, np.ones(w)])); A -= BM * (1 - np.clip(kz, .12, 1))[:, None]
