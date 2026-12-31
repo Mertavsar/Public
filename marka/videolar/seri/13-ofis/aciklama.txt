@@ -4,7 +4,7 @@ Ne işe yarıyor? Sabah bilgisayarın başına oturup günün projesini anlatıy
 
 Sana gelecek olan: gezebileceğin örnek ofis ve kendi ofisini Claude'a kurdurman için hazır yazı.
 
-Bilmen gereken: Altı ayrı yapay zeka yok, hepsi tek bir Claude. İşi sohbette yapıyor, ofis onu gösteriyor. Görüntüler ofisin kendi sayfasından, eski işler videoda yeniden oynatıldı.
+Bilmen gereken: Çalışanlara maaş yok ama Claude için ücretli üyelik gerekebilir. Altı ayrı yapay zeka yok, hepsi tek bir Claude. İşi sohbette yapıyor, ofis onu gösteriyor. Görüntüler ofisin kendi sayfasından, eski işler videoda yeniden oynatıldı.
 
 Müzik: "Funkorama" Kevin MacLeod (incompetech.com), CC BY 4.0
 

@@ -32,6 +32,7 @@ if(mod==='liste'){console.log(JSON.stringify(SH.map(s=>[s.ad,s.t[0],s.t[1]])));p
 (async()=>{for(const s of SH){if(sec&&!sec.includes(s.ad))continue;const panel=!!s.panel,{p,kapat}=await ac(panel?540:1080,panel?960:1920,s.gece?N:G,panel?2:1);
 const n=Math.max(1,Math.ceil((s.t[1]-s.t[0])*30-1e-6)+1),K=__dirname+'/k/'+s.ad+'/';if(mod==='kare'){fs.rmSync(K,{recursive:true,force:true});fs.mkdirSync(K,{recursive:true})}
 await p.evaluate(({s,V,panel})=>{const O=window.O;for(const x of O.STAFF){const on=(s.is||[]).includes(x.id);O.state[x.id]={durum:on?'calisiyor':'bos',is:V.is[x.id],t:on?Date.now():0}}
+ if(!s.gece){window.__sabah=9.5*36e5;O.drawSky()}
  O.ready();const R=O.renderer.render.bind(O.renderer);window.__ciz=true;O.renderer.render=(...a)=>{if(window.__ciz)R(...a)};window.__ciz=false;
  if(!panel){window.__kayit=1;O.setSize(1080,1920);O.controls.enabled=false;O.controls.update=()=>{}}
  window.__s=s;const sp=[];
