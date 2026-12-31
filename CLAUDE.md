@@ -6,6 +6,9 @@ Ajans, müşteri, reklam, satış veya haftalık rapor ile ilgili her işte önc
 `agency-ai/CLAUDE.md` dosyasını oku — sistemin çalışma prensipleri, sorumluluk
 sınırları ve kanıt disiplini oradadır. Uzmanlık modülleri `.claude/skills/` altındadır.
 
+"Reklamımı hazırla" dendiğinde `.claude/skills/reklam-ekibi/` kullanılır: 7 rol sırayla
+çalışır, sonuç tek onay paketi olarak gelir, onaysız hiçbir şey kurulmaz.
+
 Balıkçılık/deniz konulu günlük 3D video akışı: `.claude/skills/tikla-bakalim/reference/gunluk-3d.md`.
 
 Önceki oturumların dersleri: `.claude/skills/tikla-bakalim/reference/dersler.md` (yeni sohbette oku).
