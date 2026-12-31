@@ -1,13 +1,14 @@
-[laughs] Çalışanlarım şu an langırt oynuyor!
-[confident] Hepsi yapay zeka.
-[excited] İstersen bu ofisi sana yollayayım.
-[curious] Peki ne işine yarayacak?
+[confident] Altı çalışanım var, hiçbirine maaş ödemiyorum!
+[laughs] Şu an langırt oynuyorlar.
+[curious] Ama işler bitiyor. Nasıl mı?
+[playful] Stajyer değiller, gönüllü de değiller.
+[whispers] Hepsi yapay zeka.
 [calm] Sabah bilgisayarın başına oturuyorum, günün projesini anlatıyorum.
 [amused] Selin oyunu bırakıyor, masasına yürüyor.
 [excited] İki dakika sonra metin hazır!
 Emre videoyu kurguluyor. Deniz kapağı yapıyor. Kaan sesi temizliyor.
 [confident] Kim ne yapıyor, ofise bakınca görüyorum.
-[warm] Sen de raporunu, ödevini, dükkanının işini anlatırsın.
 [sighs] Bir de Aziz var. Hiç çalışmıyor, herkese laf atıyor.
-[whispers] Aslında hepsi tek bir Claude.
-[friendly] Ofisi istiyorsan yoruma OFİS yaz. Sana yollayayım.
+[whispers] İşin sırrı şu: hepsi tek bir Claude.
+[warm] Sen de raporunu, ödevini, dükkanının işini anlat, o yapsın.
+[friendly] Bu ofisi istiyorsan yoruma OFİS yaz. Sana yollayayım.

@@ -10,3 +10,6 @@ GitHub taramasindan (2026-12-31) cikan ortak noktalar. Esik sayilarinin cogu yaz
 7. Selam, logo, "bu videoda" yok. Kanca vaat ettigini videoda verir (hepsi).
 
 Kaynaklar: ashlrai/hook-rater, CoolerGit/HookLab, ArjunMal1311/socials-skills, aicontentskills/tiktok-reel-hook-generator, sergebulaev/instagram-skills. Kurulu olanlar: viral-hooks, viral-hooks-100, ig-reel (hookscore Ingilizce icin; yazarinin testinde iyi/kotu videoyu ayirmada yazi-turaya yakin, AUC 0.56).
+
+## Siralama (bilalsevinc.ai kontrol listesi, 2026-12-31)
+Inanci kir > tek nefeste anlasilsin > cevaptan once merak ac > cevabin ne olmadigini soyle > madde madde anlat > sonda istedigini ver. "Yoruma yaz" teklifi basa konmaz.
