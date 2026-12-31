@@ -170,3 +170,6 @@ Kullanıcı: "gerçekten konumu bul, oraya zoom ile girelim", "balıkları ve or
 - **Paylaş + abone yine başta (2026-12-31, kullanıcı: "eski sistem gibi ilk saniyelerde takip et falan diyorduk ya ona geri dönelim"):**
   kanca → "Baştan anlatayım." (geri sarma) → hemen "Videolarımızı paylaşarak ve abone olarak bize destek verebilirsiniz." + paylaş/abone kartı.
   Tutan Dalyan ve Bafa videolarındaki yer budur. Sonda tekrar edilmez. "Çağrı sonda" diyen bütün eski notların yerine geçer.
+- **Kadraj ölçülür, göz kararı bırakılmaz (2026-12-31, kullanıcı: "kesilmesin hiç bir kare tam kadraja sığsın"):**
+  `2026-12-31-cipura/3d/film.js` içindeki `sigdir()` ana hayvanı her karede kutuya oturtur (yan 60 px, alt sınır 1310 = altyazının üstü), arka plan balıklarını ayrı ayrı içeri çeker.
+  Çekimden önce `kadraj.cjs` çalıştır (5 sn, bütün film): hiçbir sahnede TASIYOR yazmamalı. Yeni filmde ikisini de kopyala.
