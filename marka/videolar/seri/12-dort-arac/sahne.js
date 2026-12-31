@@ -16,12 +16,8 @@ function liste(a,b,sira,{son=false,bas='4 ücretsiz araç'}={}){const g=kagit(`<
 function soru(a,b,y,m,t0,t1){const q=D(`<div class="q" style="top:${y}px"><span></span><b><svg width="54" height="54" viewBox="0 0 24 24"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></b></div>`);gel(q,a,b,0,{y:60,s:.9});const s=$('span',q);FR.push(t=>{const n=Math.floor(cl((t-t0)/(t1-t0))*m.length);s.textContent=m.slice(0,n)+(t<t1+.1?'|':'')});for(let t=t0;t<t1;t+=.09)ses(t,'tik',.55);tl.to($('b',q),{scale:.84,duration:.08,yoyo:true,repeat:1},t1+.1);ses(t1+.1,'kap',.7);return q}
 
 kur(async()=>{
- // icerik yukari alinir, altta avatar konusur
+ // icerik yukari alinir, altta uc boyutlu avatar konusur (kaynak/avatar3b, ffmpeg ile bindirilir)
  sah.style.cssText='position:absolute;inset:0;transform-origin:540px 0;transform:translateY(-62px) scale(.9)';
- {const agiz=await(await fetch('agiz.json')).json(),i=[3,7,10,13].map(S),son=S(16),so=[[S(0)+1.3,S(1)],[S(6),S(6)+.9],[S(14),W(14,'sana')]],sasi=[[S(2),S(3)],[S(5),S(6)],[S(13)-.1,S(14)],[S(15),S(16)],[S(17),Z.dur]];
-  const ic=(L,t,h=.18)=>Math.max(0,...L.map(([a,b])=>Math.min(ss(a-h,a+.05,t),1-ss(b-h,b,t))));
-  const yukari=i.map(a=>[a+.15,a+1.05]).concat([[W(5,'portal'),S(6)],[S(15)+.1,S(15)+1.2]]);
-  const ciz=avatar($('#s'),{x:80,y:1296,o:1.5,agiz,Z,bak:t=>[.35*Math.sin(t*.8)*(1-ic(yukari,t)),-1.25*ic(yukari,t)],kas:t=>Math.max(ic(so,t),.8*ic(sasi,t)),egil:t=>4*ic(so,t)-3*ic(sasi,t)});FR.push(ciz)}
  FR.push(t=>{mat.style.transform=`translate(${Math.sin(t*.23)*22}px,${-(t*7)%36}px)`});
  const e=i=>S(i)-.06,U=230;
  // 0-2 acilis: dort ornek ayni anda
