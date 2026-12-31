@@ -1,6 +1,6 @@
 Yoruma OFİS yaz, ofisi sana yollayayım.
 
-Videodaki ofis gerçek bir web sayfası, Claude'a yazarak kurdurdum. Emir yazıyorum, Claude işi yapıyor. Hangi işteyse o çalışan masasına geçiyor, yani yapay zekanın ne yaptığını ofise bakarak görüyorum.
+Ne işe yarıyor? Sabah bilgisayarın başına oturup günün projesini anlatıyorum. Metin, kurgu, kapak ve ses işlerini Claude yapıyor. Hangi işteyse o çalışan masasına geçiyor, ne yaptığını ofise bakınca görüyorum. Sen de raporunu, ödevini ya da dükkanının işini anlatabilirsin.
 
 Sana gelecek olan: gezebileceğin örnek ofis ve kendi ofisini Claude'a kurdurman için hazır yazı.
 

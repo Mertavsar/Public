@@ -7,25 +7,26 @@ const G='2026-11-13T15:16:35Z',N='2026-11-13T18:46:35Z';
 const masa=(x,z,ters)=>[[x+(ters?-2.5:2.5),2.75,z+3.3,x+(ters?.12:-.12),1.12,z+.3,46],[x+(ters?-1.9:1.9),2.45,z+3.05,x+(ters?.15:-.15),1.18,z+.25,44]];
 const TUM=['senarist','kurgu','grafik','ses','animasyon','reklam'];
 const SH=[
-{ad:'a1',t:[0,S(1)],c:[[23,22,15,-1.6,0,1.2,42],[17,16.5,13,-2.2,0,2.6,42]],et:.55,hiz:1},
-{ad:'a4',t:[S(1),S(2)],c:[[4.2,3.6,12.2,-1.2,.7,5.4,50],[2.6,3.1,11.4,-1.8,.8,5.4,50]],et:.6},
-{ad:'a2',t:[S(2),W(2,3)],c:[[-.4,2.6,10.6,-3,1.0,5.9,36],[-1.1,2.2,9.6,-3,1.05,5.9,36]],et:.8},
-{ad:'a3',t:[W(2,3),S(3)],c:[[-11.3,2.5,7.4,-8.0,1.1,5.1,46],[-10.9,2.2,6.9,-8.0,1.15,5.1,44]],et:.8},
+{ad:'a1',t:[0,W(0,3)],c:[[-2.1,2.0,8.3,-2.75,1.5,5.2,36],[-2.35,1.85,7.4,-2.8,1.5,5.2,33]],et:0,hiz:1.7},
+{ad:'a2',t:[W(0,3),S(1)],c:[[-4.9,2.1,6.5,-2.9,1.12,5.8,42],[-4.4,1.9,6.4,-2.9,1.1,5.8,38]],et:0,hiz:1.7},
+{ad:'a3',t:[S(1),S(2)],hizli:1,c:[[-2.35,1.85,7.4,-2.8,1.4,5.2,34],[20,19,14.5,-1.8,0,1.6,42]],et:0},
+{ad:'a4',t:[S(2),S(3)],c:[[20,19,14.5,-1.8,0,1.6,42],[17.5,16.8,13.4,-2.0,0,2.2,42]],et:.55},
 {ad:'b',t:[S(3),S(4)],c:[[17,22,20,-.5,0,.3,42],[24,20,10,-.5,0,-.3,43]],et:0,oda:.62,is:TUM},
-{ad:'c0',t:[S(4),S(5)],c:masa(-8.8,-5.6),is:TUM,et:.68},
-{ad:'c1',t:[S(5),S(6)],c:masa(-3,-5.6,1),is:TUM,et:.68},
-{ad:'c2',t:[S(6),S(7)],c:masa(2.8,-5.6),is:TUM,et:.68},
-{ad:'c3',t:[S(7),S(8)],c:masa(8.7,-5.6,1),is:TUM,et:.68},
-{ad:'d0',t:[S(8),W(8,3)],c:[[2.7,2.5,2.1,-.1,.95,-.1,42],[2.2,2.1,1.6,-.1,1.0,-.15,40]],et:0,oda:0},
-{ad:'d1',t:[W(8,3),S(9)],panel:'yaz'},
-{ad:'e0',t:[S(9),W(9,3)],c:[[-.9,2.8,9.9,-3,1,5.6,38],[-.6,3.0,9.4,-3,1,4.9,38]],kalk:0,et:.8,hiz:1.3},
-{ad:'e1',t:[W(9,3),W(9,3)+(S(10)-W(9,3))*.55],izle:1,kalk:5.2,et:.8,hiz:1.5},
-{ad:'e2',t:[W(9,3)+(S(10)-W(9,3))*.55,S(10)],c:[[-6.5,3.0,-1.9,-8.8,1.1,-5.0,46],[-6.8,2.7,-2.2,-8.8,1.15,-5.2,46]],kalk:11.2,et:.8,hiz:1.3},
-{ad:'f',t:[S(10),S(11)],panel:'sonuc'},
-{ad:'h0',t:[S(11),S(12)],aziz:-1.3,c:[[-4.9,2.5,-1.9,-1.75,1.4,-4.4,48],[-4.6,2.3,-2.3,-1.8,1.45,-4.4,46]],is:TUM,et:.68},
-{ad:'h1',t:[S(12),S(13)],aziz:.05,c:[[.7,2.7,-1.6,-2.4,1.45,-4.7,46],[.4,2.5,-2.0,-2.4,1.5,-4.7,45]],is:TUM,et:.85},
-{ad:'i',t:[S(13),S(14)],gece:1,is:TUM,c:[[10,11,12,-1,0,-1,40],[20,20,16,-1,0,.2,40]],et:.5,oda:0},
-{ad:'k',t:[S(14),Z.dur],gece:1,is:TUM,c:[[20,20,16,-1,-2,1.0,43],[25,23,8,-1,-2,.2,43]],et:0,oda:.6},
+{ad:'d0',t:[S(4),W(4,4)],c:[[2.7,2.5,2.1,-.1,.95,-.1,42],[2.2,2.1,1.6,-.1,1.0,-.15,40]],et:0,oda:0},
+{ad:'d1',t:[W(4,4),S(5)],panel:'yaz'},
+{ad:'e0',t:[S(5),W(5,3)],c:[[-.9,2.8,9.9,-3,1,5.6,38],[-.6,3.0,9.4,-3,1,4.9,38]],kalk:0,et:.8,hiz:1.3},
+{ad:'e1',t:[W(5,3),W(5,3)+(S(6)-W(5,3))*.55],izle:1,kalk:5.2,et:.8,hiz:1.5},
+{ad:'e2',t:[W(5,3)+(S(6)-W(5,3))*.55,S(6)],c:[[-6.5,3.0,-1.9,-8.8,1.1,-5.0,46],[-6.8,2.7,-2.2,-8.8,1.15,-5.2,46]],kalk:11.2,et:.8,hiz:1.3},
+{ad:'f',t:[S(6),S(7)],panel:'sonuc'},
+{ad:'c1',t:[S(7),S(8)],c:masa(-3,-5.6,1),is:TUM,et:.68},
+{ad:'c2',t:[S(8),S(9)],c:masa(2.8,-5.6),is:TUM,et:.68},
+{ad:'c3',t:[S(9),S(10)],c:masa(8.7,-5.6,1),is:TUM,et:.68},
+{ad:'j',t:[S(10),S(11)],is:TUM,c:[[1.5,2.5,-1.5,-.02,1.25,.65,46],[1.2,2.2,-.95,-.02,1.3,.65,46]],et:0,oda:0},
+{ad:'m',t:[S(11),S(12)],is:TUM,c:[[12.5,8.5,7,2.6,.6,-3.6,44],[4.5,8,8,-2.6,.6,-3.6,44]],et:0,oda:.5},
+{ad:'h0',t:[S(12),S(13)],aziz:-1.3,c:[[-4.9,2.5,-1.9,-1.75,1.4,-4.4,48],[-4.6,2.3,-2.3,-1.8,1.45,-4.4,46]],is:TUM,et:.68},
+{ad:'h1',t:[S(13),S(14)],aziz:.05,c:[[.7,2.7,-1.6,-2.4,1.45,-4.7,46],[.4,2.5,-2.0,-2.4,1.5,-4.7,45]],is:TUM,et:.85},
+{ad:'i',t:[S(14),S(15)],gece:1,is:TUM,c:[[10,11,12,-1,0,-1,40],[20,20,16,-1,0,.2,40]],et:.5,oda:0},
+{ad:'k',t:[S(15),Z.dur],gece:1,is:TUM,c:[[20,20,16,-1,-2,1.0,43],[25,23,8,-1,-2,.2,43]],et:0,oda:.6},
 ];
 if(mod==='liste'){console.log(JSON.stringify(SH.map(s=>[s.ad,s.t[0],s.t[1]])));process.exit()}
 (async()=>{for(const s of SH){if(sec&&!sec.includes(s.ad))continue;const panel=!!s.panel,{p,kapat}=await ac(panel?540:1080,panel?960:1920,s.gece?N:G,panel?2:1);
@@ -34,7 +35,7 @@ await p.evaluate(({s,V,panel})=>{const O=window.O;for(const x of O.STAFF){const 
  O.ready();const R=O.renderer.render.bind(O.renderer);window.__ciz=true;O.renderer.render=(...a)=>{if(window.__ciz)R(...a)};window.__ciz=false;
  if(!panel){window.__kayit=1;O.setSize(1080,1920);O.controls.enabled=false;O.controls.update=()=>{}}
  window.__s=s;const sp=[];
- window.__poz=(u,ham)=>{const c=O.camera,e=u*u*(3-2*u)*.5+u*.5;let a=s.c&&s.c[0],b=s.c&&s.c[1];if(s.izle){const q=O.people[0].root.position,d=O.people[0].root.rotation.y;a=b=[q.x+.35,2.75,q.z+3.9,q.x,1.2,q.z,38]}
+ window.__poz=(u,ham)=>{const c=O.camera,e=s.hizli?1-Math.pow(1-u,3.2):u*u*(3-2*u)*.5+u*.5;let a=s.c&&s.c[0],b=s.c&&s.c[1];if(s.izle){const q=O.people[0].root.position,d=O.people[0].root.rotation.y;a=b=[q.x+.35,2.75,q.z+3.9,q.x,1.2,q.z,38]}
   const g=a.map((x,i)=>x+(b[i]-x)*e);c.fov=g[6];c.updateProjectionMatrix();c.position.set(g[0],g[1],g[2]);O.controls.target.set(g[3],g[4],g[5]);c.lookAt(g[3],g[4],g[5]);
   O.scene.traverse(o=>{if(!o.isSprite)return;const k=o.parent===O.scene?(s.oda??0):(o.userData.b?(s.et??1):(s.oda||0));o.userData.a||=[o.scale.x,o.scale.y];o.visible=k>0;if(k)o.scale.set(o.userData.a[0]*k,o.userData.a[1]*k,1)});if(s.aziz!=null){const b=O.people[1].bubble;b.position.y=2.62;b.visible=s.aziz>0}};
  for(let i=0;i<4;i++)__adim(33);
