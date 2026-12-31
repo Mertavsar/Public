@@ -1,0 +1,12 @@
+[curious] Altı çalışanım var.
+[playful] Biri langırt oynuyor, biri konsolda maç yapıyor.
+[confident] Bu ofisi bana Claude kurdu.
+Selin metin yazıyor. Emre video kurguluyor. Deniz kapak yapıyor. Kaan da sesi temizliyor.
+[calm] Ben patron masasından tek bir emir yazıyorum.
+[amused] Selin oyunu bırakıyor, masasına yürüyor.
+[excited] İki dakika sonra metin hazır!
+[impressed] Bu ekip bana iki video bile bitirdi.
+[sighs] Bir de Aziz var. Hiç çalışmıyor, herkese laf atıyor.
+[whispers] Aslında hepsi tek bir Claude.
+[warm] Ofise bakınca ne yaptığını görüyorum.
+[friendly] Yoruma OFİS yaz. Nasıl kurulduğunu sana atalım.

@@ -1,0 +1,57 @@
+// node cek.js <zaman.json> still|kare [ad,...]   her sahne ofisin kendisinden cekilir
+const ac=require('./ac.js'),fs=require('fs');const Z=JSON.parse(fs.readFileSync(process.argv[2])),mod=process.argv[3],sec=process.argv[4]&&process.argv[4].split(',');
+const S=i=>i<Z.satir.length?Z.satir[i][0].t:Z.dur,W=(i,n)=>Z.satir[i][n].t;
+const V=JSON.parse(fs.readFileSync(__dirname+'/veri.json'));
+const G='2026-11-13T15:16:35Z',N='2026-11-13T18:46:35Z';
+// c: [x,y,z, hx,hy,hz, fov] bas ve son; et: etiket boyu; bas: oda basliklari
+const masa=(x,z,ters)=>[[x+(ters?-2.5:2.5),2.75,z+3.3,x+(ters?.12:-.12),1.12,z+.3,46],[x+(ters?-1.9:1.9),2.45,z+3.05,x+(ters?.15:-.15),1.18,z+.25,44]];
+const TUM=['senarist','kurgu','grafik','ses','animasyon','reklam'];
+const SH=[
+{ad:'a1',t:[0,S(1)],c:[[23,22,15,-1.6,0,1.2,42],[17,16.5,13,-2.2,0,2.6,42]],et:.55,hiz:1},
+{ad:'a2',t:[S(1),W(1,3)],c:[[-.4,2.6,10.6,-3,1.0,5.9,36],[-1.1,2.2,9.6,-3,1.05,5.9,36]],et:.8},
+{ad:'a3',t:[W(1,3),S(2)],c:[[-11.3,2.5,7.4,-8.0,1.1,5.1,46],[-10.9,2.2,6.9,-8.0,1.15,5.1,44]],et:.8},
+{ad:'b',t:[S(2),S(3)],c:[[17,22,20,-.5,0,.3,42],[24,20,10,-.5,0,-.3,43]],et:0,oda:.62,is:TUM},
+{ad:'c0',t:[S(3),S(4)],c:masa(-8.8,-5.6),is:TUM,et:.68},
+{ad:'c1',t:[S(4),S(5)],c:masa(-3,-5.6,1),is:TUM,et:.68},
+{ad:'c2',t:[S(5),S(6)],c:masa(2.8,-5.6),is:TUM,et:.68},
+{ad:'c3',t:[S(6),S(7)],c:masa(8.7,-5.6,1),is:TUM,et:.68},
+{ad:'d0',t:[S(7),W(7,3)],c:[[2.7,2.5,2.1,-.1,.95,-.1,42],[2.2,2.1,1.6,-.1,1.0,-.15,40]],et:0,oda:0},
+{ad:'d1',t:[W(7,3),S(8)],panel:'yaz'},
+{ad:'e0',t:[S(8),W(8,3)],c:[[-.9,2.8,9.9,-3,1,5.6,38],[-.6,3.0,9.4,-3,1,4.9,38]],kalk:0,et:.8,hiz:1.3},
+{ad:'e1',t:[W(8,3),W(8,3)+(S(9)-W(8,3))*.55],izle:1,kalk:5.2,et:.8,hiz:1.5},
+{ad:'e2',t:[W(8,3)+(S(9)-W(8,3))*.55,S(9)],c:[[-6.5,3.0,-1.9,-8.8,1.1,-5.0,46],[-6.8,2.7,-2.2,-8.8,1.15,-5.2,46]],kalk:11.2,et:.8,hiz:1.3},
+{ad:'f',t:[S(9),S(10)],panel:'sonuc'},
+{ad:'g',t:[S(10),S(11)],panel:'akis'},
+{ad:'h0',t:[S(11),S(12)],aziz:-1.3,c:[[-4.9,2.5,-1.9,-1.75,1.4,-4.4,48],[-4.6,2.3,-2.3,-1.8,1.45,-4.4,46]],is:TUM,et:.68},
+{ad:'h1',t:[S(12),S(13)],aziz:.05,c:[[.7,2.7,-1.6,-2.4,1.45,-4.7,46],[.4,2.5,-2.0,-2.4,1.5,-4.7,45]],is:TUM,et:.85},
+{ad:'i',t:[S(13),S(14)],gece:1,is:TUM,c:[[10,11,12,-1,0,-1,40],[20,20,16,-1,0,.2,40]],et:.5,oda:0},
+{ad:'j',t:[S(14),S(15)],gece:1,is:TUM,c:[[1.5,2.5,-1.5,-.02,1.25,.65,46],[1.2,2.2,-.95,-.02,1.3,.65,46]],et:0,oda:0},
+{ad:'k',t:[S(15),Z.dur],gece:1,is:TUM,c:[[20,20,16,-1,-2,1.0,43],[25,23,8,-1,-2,.2,43]],et:0,oda:.6},
+];
+if(mod==='liste'){console.log(JSON.stringify(SH.map(s=>[s.ad,s.t[0],s.t[1]])));process.exit()}
+(async()=>{for(const s of SH){if(sec&&!sec.includes(s.ad))continue;const panel=!!s.panel,{p,kapat}=await ac(panel?540:1080,panel?960:1920,s.gece?N:G,panel?2:1);
+const n=Math.max(1,Math.ceil((s.t[1]-s.t[0])*30-1e-6)+1),K=__dirname+'/k/'+s.ad+'/';if(mod==='kare'){fs.rmSync(K,{recursive:true,force:true});fs.mkdirSync(K,{recursive:true})}
+await p.evaluate(({s,V,panel})=>{const O=window.O;for(const x of O.STAFF){const on=(s.is||[]).includes(x.id);O.state[x.id]={durum:on?'calisiyor':'bos',is:V.is[x.id],t:on?Date.now():0}}
+ O.ready();const R=O.renderer.render.bind(O.renderer);window.__ciz=true;O.renderer.render=(...a)=>{if(window.__ciz)R(...a)};window.__ciz=false;
+ if(!panel){window.__kayit=1;O.setSize(1080,1920);O.controls.enabled=false;O.controls.update=()=>{}}
+ window.__s=s;const sp=[];
+ window.__poz=(u,ham)=>{const c=O.camera,e=u*u*(3-2*u)*.5+u*.5;let a=s.c&&s.c[0],b=s.c&&s.c[1];if(s.izle){const q=O.people[0].root.position,d=O.people[0].root.rotation.y;a=b=[q.x+.35,2.75,q.z+3.9,q.x,1.2,q.z,38]}
+  const g=a.map((x,i)=>x+(b[i]-x)*e);c.fov=g[6];c.updateProjectionMatrix();c.position.set(g[0],g[1],g[2]);O.controls.target.set(g[3],g[4],g[5]);c.lookAt(g[3],g[4],g[5]);
+  O.scene.traverse(o=>{if(!o.isSprite)return;const k=o.parent===O.scene?(s.oda??0):(o.userData.b?(s.et??1):(s.oda||0));o.userData.a||=[o.scale.x,o.scale.y];o.visible=k>0;if(k)o.scale.set(o.userData.a[0]*k,o.userData.a[1]*k,1)});if(s.aziz!=null){const b=O.people[1].bubble;b.position.y=2.62;b.visible=s.aziz>0}};
+ for(let i=0;i<4;i++)__adim(33);
+ if(s.kalk!=null){O.state.senarist={durum:'calisiyor',is:'Tanıtım metnini yazıyor',t:Date.now()};for(let i=0;i<s.kalk*30;i++)__adim(1000/30)}
+ if(s.aziz!=null){const w=[O.X(505),O.Z(220)];O.az.root.position.set(O.X(470),0,O.Z(295));Object.assign(O.azS,{path:[[O.X(470),O.Z(295)],[O.X(450),O.Z(295)],w],seg:0,node:'V1',victim:1,quip:''});let g=0;while(O.azS.path&&g++<400)__adim(1000/30);if(s.aziz<0)0;for(let i=0;i<s.aziz*30;i++)__adim(1000/30)}
+},{s:{...s},V,panel});
+if(panel)await p.evaluate(({s,V})=>{const O=window.O,st=document.createElement('style');st.textContent='::-webkit-scrollbar{display:none}html{background:#1d1826 url(/arka.jpg) center/cover no-repeat fixed!important}body{padding:0!important;background:none!important;min-height:100vh}.wrap{gap:0}header,.stage,.legend{display:none!important}';document.head.append(st);const q=x=>document.querySelector(x);
+ const emir='Bu sistemi anlattığım bir video için seslendirme metni yaz';
+ const metin=V.sonuc;
+ if(s.panel==='yaz'){q('.orders').style.display='none';q('.cols').style.display='none';q('.boss').style.cssText='zoom:1.18;margin:130px 14px 0;box-shadow:0 20px 50px #0008;border-radius:22px';q('#emir').rows=4;q('#sendState').textContent='Hazır. Gönderdiğin emir doğrudan ekibe gider.';q('#send').disabled=false;const ch=[...document.querySelectorAll('.chips button')];ch.forEach(b=>b.setAttribute('aria-pressed',/Metin/.test(b.textContent)));
+  window.__panel=u=>{const k=Math.min(1,u/.72);q('#emir').value=emir.slice(0,Math.ceil(emir.length*k));const b=q('#send');b.style.transform=u>.82&&u<.92?'scale(.93)':'';if(u>.88){q('#sendState').textContent='Gönderildi. Ekip işe koyuluyor.';b.disabled=true}}}
+ if(s.panel==='sonuc'){q('.bossForm').style.display='none';q('.cols').style.display='none';q('.boss').style.cssText='zoom:1.18;margin:120px 14px 0;box-shadow:0 20px 50px #0008;border-radius:22px;display:block';q('#orders').style.maxHeight='none';O.renderOrders([{departman:'senarist',metin:emir,durum:'bitti',t:1794593596327,not:'Metin hazır, ~50 sn dikey Shorts.',sonuc:metin}]);const r=q('.resText');r.style.maxHeight='165px';r.style.overflow='hidden';window.__panel=u=>{r.scrollTop=Math.max(0,u-.35)*330}}
+ if(s.panel==='akis'){q('.boss').style.display='none';q('.cols').style.cssText='display:block;zoom:1.18;margin:120px 14px 0';q('.cols section').style.display='none';document.querySelectorAll('.cols h2').forEach(h=>h.style.color='#fff');q('.feed').style.maxHeight='none';O.setFeed(V.akis);const r=[...document.querySelectorAll('.feed .row')],hd=[0,4];r.forEach(x=>x.style.cssText+='padding-left:10px;padding-right:10px;border-radius:10px');window.__panel=u=>{hd.forEach((h,i)=>r[h]&&(r[h].style.background=u>.32+i*.3?'#dff6ea':''))}}
+},{s,V});
+for(let i=0;i<n;i++){const u=n>1?i/(n-1):0;if(mod==='still'&&![Math.floor(n*.12),Math.floor(n*.85)].includes(i)){await p.evaluate(({h,panel})=>{if(!panel)__adim(1000/30*h)},{h:s.hiz||1,panel});continue}
+ let buf;if(panel){await p.evaluate(u=>__panel(u),u);buf=await p.screenshot({type:'jpeg',quality:94})}
+ else{const d=await p.evaluate(({u,h})=>{__poz(u);__ciz=true;__poz(u);__adim(1000/30*h);const d=O.renderer.domElement.toDataURL('image/jpeg',.94);__ciz=false;return d},{u,h:s.hiz||1});buf=Buffer.from(d.split(',')[1],'base64')}
+ fs.writeFileSync(mod==='still'?`st_${s.ad}_${i>n/2?1:0}.jpg`:K+String(i+1).padStart(4,'0')+'.jpg',buf)}
+console.log(s.ad,n);await kapat()}})();

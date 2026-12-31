@@ -1,0 +1,9 @@
+Selam, ofisi böyle kuruyorsun:
+
+1. claude.ai'de yeni bir sohbet aç.
+2. Aşağıdaki yazıyı yapıştır.
+3. Sayfa açılınca beğenmediğin yeri yaz, düzeltsin.
+
+"Bana yapay zeka ekibimi gösteren 3 boyutlu bir ofis sayfası yap (artifact olsun). Ofiste 6 oda olsun: metin, video, kapak, ses, animasyon, reklam. Her odada adı olan bir çalışan, bir masa ve bir ekran olsun. Ortada benim patron masam olsun. İşi olan çalışan masasında çalışsın, işi olmayan dinlenme alanında langırt oynasın ya da kahve içsin. Başlarının üstünde ne yaptıkları yazsın. Altta emir yazabileceğim bir kutu, emir listesi ve günlük akış olsun. Sayfanın verileri kaydedilsin. Ben emir yazınca işi sen yap, başlarken ve bitirirken çalışanın durumunu sayfada güncelle."
+
+Tek seferde birebir aynısı çıkmaz, bizimki de düzelte düzelte bu hale geldi. Takılırsan buraya yaz.
