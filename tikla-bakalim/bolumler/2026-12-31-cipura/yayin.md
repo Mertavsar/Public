@@ -2,7 +2,7 @@
 **Başlık:** İzmir'in çipurası: Erkek başlıyor, dişi olabiliyor
 
 **Açıklama:** Aynı balık önce erkek, sonra dişi olabiliyor. Çipuranın içinde neler oluyor?
-Kaynaklar: FAO, FishBase, Scientific Reports (2020), İzmir Kuş Cenneti Birliği. Animasyondaki organ renkleri ve yumurta sayısı temsilidir.
+Kaynaklar: FAO, FishBase, Scientific Reports (2020), İzmir Kuş Cenneti Birliği. Animasyondaki organ renkleri, yumurta sayısı ve haritadaki lagün sınırı temsilidir.
 #çipura #izmir #balık #deniz #tıklabakalım
 
 **Kapak promptu:**
