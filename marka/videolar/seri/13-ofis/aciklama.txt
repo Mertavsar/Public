@@ -1,6 +1,8 @@
-Yoruma OFİS yaz, nasıl kurulduğunu sana atalım.
+Yoruma OFİS yaz, ofisi sana yollayayım.
 
 Videodaki ofis gerçek bir web sayfası, Claude'a yazarak kurdurdum. Emir yazıyorum, Claude işi yapıyor. Hangi işteyse o çalışan masasına geçiyor, yani yapay zekanın ne yaptığını ofise bakarak görüyorum.
+
+Sana gelecek olan: gezebileceğin örnek ofis ve kendi ofisini Claude'a kurdurman için hazır yazı.
 
 Bilmen gereken: Altı ayrı yapay zeka yok, hepsi tek bir Claude. İşi sohbette yapıyor, ofis onu gösteriyor. Görüntüler ofisin kendi sayfasından, eski işler videoda yeniden oynatıldı.
 
