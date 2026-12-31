@@ -21,7 +21,7 @@ kur(async()=>{
  {const agiz=await(await fetch('agiz.json')).json(),i=[3,7,10,13].map(S),son=S(16),so=[[S(0)+1.3,S(1)],[S(6),S(6)+.9],[S(14),W(14,'sana')]],sasi=[[S(2),S(3)],[S(5),S(6)],[S(13)-.1,S(14)],[S(15),S(16)],[S(17),Z.dur]];
   const ic=(L,t,h=.18)=>Math.max(0,...L.map(([a,b])=>Math.min(ss(a-h,a+.05,t),1-ss(b-h,b,t))));
   const yukari=i.map(a=>[a+.15,a+1.05]).concat([[W(5,'portal'),S(6)],[S(15)+.1,S(15)+1.2]]);
-  const ciz=avatar($('#s'),{x:110,y:1262,g:860,agiz,Z,bak:t=>[.35*Math.sin(t*.8)*(1-ic(yukari,t)),-1.25*ic(yukari,t)],kas:t=>Math.max(ic(so,t),.8*ic(sasi,t)),egil:t=>4*ic(so,t)-3*ic(sasi,t)});FR.push(ciz)}
+  const ciz=avatar($('#s'),{x:80,y:1296,o:1.5,agiz,Z,bak:t=>[.35*Math.sin(t*.8)*(1-ic(yukari,t)),-1.25*ic(yukari,t)],kas:t=>Math.max(ic(so,t),.8*ic(sasi,t)),egil:t=>4*ic(so,t)-3*ic(sasi,t)});FR.push(ciz)}
  FR.push(t=>{mat.style.transform=`translate(${Math.sin(t*.23)*22}px,${-(t*7)%36}px)`});
  const e=i=>S(i)-.06,U=230;
  // 0-2 acilis: dort ornek ayni anda

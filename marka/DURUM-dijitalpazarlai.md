@@ -10,7 +10,7 @@ Yapay zekanın tamamını basitçe öğreten kanal. Reklam ajansı içeriği yok
 | seri/9-kizkulesi | Sesli hâli bitti: ana fikir "uzun uzun yazma, fotoğrafını göster" |
 | seri/10-cizim | Masal hâli beğenilmedi, yerine 11 geçti |
 | seri/11-cizim-skill | "Çocuğunun çizimini hareket ettiren Claude skill'i". Sesli son video (26 sn), kapak, açıklama ve skill teslim edildi. Yayından önce skill Claude hesabında denenmeli |
-| seri/12-dort-arac | "Claude'a bunları yaptırabilirsin, 4 ücretsiz araç". Kullanıcının attığı liste tarzı örnek üzerine. Sesli son video (40 sn), kapak, açıklama ve dm.txt teslim edildi. Çağrı: yoruma ARAÇ yaz. Altta kullanıcının boyama tarzı çizim avatarı konuşuyor (ortak/avatar2.js, yeni videolarda da kullanılabilir) |
+| seri/12-dort-arac | "Claude'a bunları yaptırabilirsin, 4 ücretsiz araç". Kullanıcının attığı liste tarzı örnek üzerine. Sesli son video (40 sn), kapak, açıklama ve dm.txt teslim edildi. Çağrı: yoruma ARAÇ yaz. Altta kullanıcının boyama tarzı çizim avatarı konuşuyor (ortak/avatar3.js, yeni videolarda da kullanılabilir) |
 
 ## Beğenilen kalıp
 Gerçek araç, gerçek çıktı, gerçek önce ve sonra. Her 2-3 saniyede yeni görüntü. Koyu, sade, ince yazı. Aracın beceremediği de söylenir. Sayfa numarası, ilerleme çubuğu, etiket yok.
