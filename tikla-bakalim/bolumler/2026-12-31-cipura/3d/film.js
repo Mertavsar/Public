@@ -110,7 +110,7 @@ const kaya = new THREE.Group(); SU.add(kaya); const MID = [];
 // ================= HARİTA (gerçek kıyı çizgisi: Natural Earth 10m) =================
 const HAR = document.createElement("canvas"); const hx_ = (cx, cy, s) => (lo, la) => [W / 2 + (lo - cx) * s, 780 - (la - cy) * s / .782];
 const yum2 = P => { const n = P.length, m = i => [(P[i % n][0] + P[(i + 1) % n][0]) / 2, (P[i % n][1] + P[(i + 1) % n][1]) / 2]; ox.moveTo(...m(0)); for (let i = 1; i <= n; i++) ox.quadraticCurveTo(...P[i % n], ...m(i)); ox.closePath(); };
-function harita(lt, d) { const z = sm(lt / (d * .62)), s = Math.exp(lerp(Math.log(170), Math.log(5600), z)), cx = lerp(28.4, 26.862, sm(z * 1.5)), cy = lerp(38.9, 38.533, sm(z * 1.5)), px = hx_(cx, cy, s);
+function harita(lt, d) { const z = sm(lt / (d * .62)), s = Math.exp(lerp(Math.log(170), Math.log(5200), z)) * (1 + .13 * lt / d), cx = lerp(28.4, 26.862, sm(z * 1.5)), cy = lerp(38.9, 38.533, sm(z * 1.5)), px = hx_(cx, cy, s);
   const g = ox.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#1b7fb4"); g.addColorStop(1, "#0b4f82"); ox.fillStyle = g; ox.fillRect(0, 0, W, H); ox.save(); ox.lineJoin = "round";
   const yol = () => { ox.beginPath(); for (const r of EGE) yum2(r.map(q => px(...q))); };
   yol(); for (const [w, c] of [[90, "rgba(90,200,215,.16)"], [56, "rgba(110,215,222,.22)"], [26, "rgba(150,232,230,.35)"]]) { ox.lineWidth = w * lerp(.35, 1, z); ox.strokeStyle = c; ox.stroke(); }
