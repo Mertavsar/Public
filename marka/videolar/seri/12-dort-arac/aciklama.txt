@@ -1,0 +1,19 @@
+Claude'a bunları yaptırabildiğini biliyor muydun? Dört aracın bağlantısı aşağıda. Kaydet, sonra lazım olur.
+
+1. Pixelfx: 244 hazır piksel oyun efekti, istersen yenisini de yaptır.
+github.com/patch-gg/pixelfx
+
+2. Papermorph: kitabı sesli ve hareketli bir sayfaya çevirir.
+github.com/DozenTwelve/papermorph
+
+3. Scroll-craft: kaydırdıkça film gibi ilerleyen siteler kurar.
+github.com/nateherkai/scroll-craft
+
+4. Teardown: bir makineyi parçalarına ayırabildiğin 3D sayfa yapar.
+github.com/elvarofficial/teardown
+
+Bilmen gereken: Araçlar ücretsiz ve açık kaynak, ama Claude Code'a kuruluyor. Claude Code için ücretli Claude üyeliği gerekebilir. Scroll-craft'ta görselleri yapay zekaya ürettirmek ayrıca paralı, kendi fotoğraflarınla ücretsiz. Kuruluş adımları her aracın kendi sayfasında.
+
+Videodaki görüntüler araçların kendi örnekleri. Müzik: "Funkorama" Kevin MacLeod (incompetech.com), CC BY 4.0
+
+#yapayzeka #claude #claudecode

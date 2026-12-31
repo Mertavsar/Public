@@ -1,0 +1,4 @@
+const {chromium}=require('playwright'),fs=require('fs');const [A,B,F,out]=[+process.argv[2],+process.argv[3],+process.argv[4],process.argv[5]];
+(async()=>{fs.mkdirSync(out,{recursive:true});const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1600,height:900},deviceScaleFactor:1});
+await p.goto('file:///home/user/elvarofficial/teardown/teardown-out/dist/v8-film.html?capture');await p.waitForFunction(()=>window.SIM&&SIM.render&&window.V8);await p.evaluate(()=>V8.setQuality({samples:0,ao:false,shadow:1024}));
+const n=Math.round((B-A)*F);for(let i=0;i<n;i++){const z=Date.now();await p.evaluate(async t=>{await SIM.render(t)},A+i/F);await p.screenshot({path:`${out}/${String(i).padStart(3,'0')}.jpg`,type:'jpeg',quality:92,timeout:90000});i%20||console.log(i,Date.now()-z)}await b.close()})()
