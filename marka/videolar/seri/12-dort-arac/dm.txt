@@ -1,0 +1,15 @@
+Selam, dört araç burada:
+
+1. Pixelfx (oyun efektleri)
+https://github.com/patch-gg/pixelfx
+
+2. Papermorph (kitabı hareketli sayfaya çevirir)
+https://github.com/DozenTwelve/papermorph
+
+3. Scroll-craft (film gibi siteler)
+https://github.com/nateherkai/scroll-craft
+
+4. Teardown (parçalarına ayrılan 3D makineler)
+https://github.com/elvarofficial/teardown
+
+Dördü de ücretsiz, Claude Code'a kuruluyor. Kurulumu her sayfada yazıyor. Takılırsan buraya yaz.

@@ -47,8 +47,8 @@ kur(async()=>{
   soru(a,b,470,'Motor nasıl çalışıyor?',a+.25,b-.35);const o=kart(130,760,820,600);film(o,'v8a',a,0,.8);nefes(o,a,b,1,1.06);gel(o,a+.12,b,1.5);
   const k=kart(40,440,1000,930);film(k,'v8b',b,0,.9,false);gel(k,b,c,0,{ses:'gum',g:.5});const l=kart(40,440,1000,930);film(l,'v8a',c,40,1,false);gel(l,c,d,0,{ses:'vu',g:.8});
   const p=kart(40,440,1000,930);film(p,'bee',d,18,1.1);nefes(p,d,t2,1.12,1.3);gel(p,d,t2,0,{ses:'gum',g:.7});const r=kart(40,440,1000,930);film(r,'bee',t2,44,1,false);nefes(r,t2,e(16),1.22,1.12);gel(r,t2,e(16),0,{ses:'vu',g:.8})}
- // kapanis
- liste(e(16),e(17),4,{son:true,bas:'Bağlantılar açıklamada'});
- {const a=e(17),b=Z.dur+1;[['bee',60,560,470,390,-2,40],['portal',550,560,470,390,2,20],['perkform',60,975,470,390,1.5,20],['v8a',550,975,470,390,-1.5,10]].forEach(([ad,x,y,w,h,r,f],i)=>{const k=kart(x,y,w,h,'',ad=='portal'?'px':'');film(k,ad,a,f);gel(k,a+i*.05,b,r,{cik:0,ses:i?0:'pop'})});
-  const t=kagit('Yenileri <em>yolda</em>',540,U+20,'p','font-size:128px');gel(t,a,b,-1.5,{cik:0,ses:'kagit'})}
+ // kapanis: yoruma ARAÇ yaz, dordu de gelsin
+ {const a=e(16),b=e(17),t=kagit('Yoruma <em>ARAÇ</em> yaz',540,U+20,'p','font-size:112px');gel(t,a,b,-1.5,{ses:'kagit'});soru(a+.1,b,1130,'ARAÇ',W(16,'araç'),W(16,'araç')+.4);
+  [['bee',60,500,470,300,-2,40],['portal',550,500,470,300,2,20],['perkform',60,815,470,300,1.5,14],['v8a',550,815,470,300,-1.5,10]].forEach(([ad,x,y,w,h,r,f],i)=>{const k=kart(x,y,w,h,'',ad=='portal'?'px':'');film(k,ad,a,f);gel(k,a+i*.05,b,r,{ses:0})})}
+ liste(e(17),Z.dur+1,4,{son:true,bas:'Dördü de sana gelsin'});
 });
