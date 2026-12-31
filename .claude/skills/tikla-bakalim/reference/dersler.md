@@ -173,8 +173,6 @@ Kullanıcı: "gerçekten konumu bul, oraya zoom ile girelim", "balıkları ve or
 - **Kadraj ölçülür, göz kararı bırakılmaz (2026-12-31, kullanıcı: "kesilmesin hiç bir kare tam kadraja sığsın"):**
   `2026-12-31-cipura/3d/film.js` içindeki `sigdir()` ana hayvanı her karede kutuya oturtur (yan 60 px, alt sınır 1310 = altyazının üstü), arka plan balıklarını ayrı ayrı içeri çeker.
   Çekimden önce `kadraj.cjs` çalıştır (5 sn, bütün film): hiçbir sahnede TASIYOR yazmamalı. Yeni filmde ikisini de kopyala.
-- **Ses tasarımı düzeni (2026-12-31, kullanıcının verdiği kurallar + "daha viral ses efektleri"):** şablon `2026-12-31-cipura/3d/ses_tasarim.py`.
-  Temel katman numpy sentezi (tık, damla, kâğıt, hava, bas, cam, marimba), üstüne CC0 arşiv `3d-kit/sfx-kit` (yükseliş, büyük vuruş, geçiş).
-  Anlar `film.js` içindeki OLAY listesinden otomatik (`sc.cjs` → `olay.json`), elle saniye yazılmaz. Büyük bilgi anı: 2 sn yükseliş → vuruş.
-  Betik sonunda "konuşma bandında altlık" en yüksek −6 dB'nin altında olmalı. Altyazıda anahtar kelime, sahnedeki öğeyle aynı renk (erkek mavi, dişi pembe).
-- **Sentez müzik yok (2026-12-31, kullanıcı: "arkadaki müzik ne, kapat"):** numpy ile üretilen telli/davullu müzik beğenilmedi. `ses_tasarim.py` müziksiz çalışır (su altı zemini + efekt). Müzik ancak kullanıcı isterse.
+- **Ses: eski düzen kalır (2026-12-31, kullanıcı: "ilk hali ile yap, yeni ses falan" istemiyor):** numpy ile üretilen müzik/efekt ve GitHub arşivi (sfx-kit) denendi, beğenilmedi, KULLANMA.
+  Doğru düzen: gerçek kayıt CC0 müzik + su altı ortamı + yumuşak doğal geçiş sesleri. Şablon: `2026-12-31-cipura/3d/efekt.py`.
+- **Altyazı renkleri:** anahtar kelime, sahnedeki öğeyle aynı renk (erkek mavi, dişi pembe).
