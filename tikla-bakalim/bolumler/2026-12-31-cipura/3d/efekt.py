@@ -12,7 +12,7 @@ def koy(f, an, db, hiz=1., once=.35, son=.6, ters=False):
     O[i:i + len(a)] += a[:len(O) - i]
 koy('suhareket', on('hook', .35), -23, 1.1)
 for n in ('harita', 'ic', 'degis', 'suru', 'logo'): koy('kabarcik', on(n, .24), -22, 1.1, .25, .5); koy('vus', on(n, .22), -29, .9)      # su halkası
-for n in ('gecit', 'buyu', 'yumurta', 'yorum'): koy('dalis', on(n, .22), -23, 1.15, .25, .55)                                              # dalga çizgisi
+for n in ('cta', 'gecit', 'buyu', 'yumurta', 'yorum'): koy('dalis', on(n, .22), -23, 1.15, .25, .55)                                              # dalga çizgisi
 for n in ('soru', 'erkek', 'neden', 'tart'): koy('suhareket', on(n, .2), -22, 1.3, .3, .5)                                                 # kuyruk süpürmesi
 koy('yuksel', on('disi') - .1, -29, 1., 1.3, .3); koy('cakil', on('midye', 1.35), -23, 1.5, .05, .22); koy('cakil', on('midye', 1.62), -25, 1.7, .05, .2)
 for q in range(4): koy('pop', on('ama', .55 + q * .14), -30, 1. + .07 * q, .03, .2)

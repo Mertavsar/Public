@@ -102,11 +102,11 @@ Düz satır satır liste verme — kullanıcı "elevenlabs tarzında yaz" diye k
 - **Süslü merak kalıbı yok (2026-12-23, kullanıcı):** "asıl sır", "işte sır burada", "asıl şaşırtıcı kısım şimdi geliyor", "bir soru hâlâ cevapsız" gibi cümleleri metne koyma. Merakı bilginin kendisi ve sade sorular ("Peki neden hep bu koy?") taşısın.
 - **8 adımlık yapı (2026-12-23, kullanıcı örnek video attı: "videolarımızı ona göre ayarlayalım"):** her metin şu sırayla yazılır.
   1. **Kanca (0–3 sn):** parmağı durduran tek bilgi + en güçlü görüntü.
-  2. **Giriş (3–10 sn):** kancayı büyütür, videonun neyi cevaplayacağını söyler. İlk 10 sn'de abone/paylaş/beğen YOK.
+  2. **Giriş (3–10 sn):** kancayı büyütür, videonun neyi cevaplayacağını söyler. (Çağrının yeri: aşağıdaki 2026-12-31 kuralı.)
   3. **Bilgi 1** → 4. **Merak** → 5. **Bilgi 2** → 6. **Merak** → 7. **Bilgi 3** (en güçlü cevap burada, sonda).
-  8. **Çağrı:** paylaş + abone + yorum sorusu, hepsi sonda, tek yerde. Sonra "Merak ettiysen, tıkla bakalım."
+  8. **Çağrı:** sonda yalnız yorum sorusu, sonra "Merak ettiysen, tıkla bakalım."
   Merak cümlesi = bir sonraki bilgiyi soran sade, konuya özel soru ("Peki neden hep bu koy?"). Örnek videodaki "Ama asıl şaşırtıcı kısım bu değil" kalıbı KULLANILMAZ (yukarıdaki yasak geçerli).
-  Bu kural, "paylaş+abone kancadan hemen sonra" ve "beğeni ortada" diyen eski notların yerine geçer. Örneğin görsel tarzı (beyaz zemin, etiketler, ilerleme çubuğu) alınmaz; 3D tarzımız aynı kalır. Giriş–gelişme–sonuç bağlantısı da aynen geçerli.
+  "Beğeni ortada" diyen eski not artık geçerli değil; paylaş+abone için aşağıdaki 2026-12-31 kuralı geçerli. Örneğin görsel tarzı (beyaz zemin, etiketler, ilerleme çubuğu) alınmaz; 3D tarzımız aynı kalır. Giriş–gelişme–sonuç bağlantısı da aynen geçerli.
   **Aynı örnekten ölçülenler (44 sn, 7 bölüm):** ilk geçiş 2,8 sn'de; bölümler 3–10 sn; her bölümün TEK ana görseli var ve söylenen kelimeyle aynı anda değişiyor (kelime "on saniye" derken sayaç 10'a varıyor). Kanca, videonun ne vereceğini baştan söylüyor ("8 adım"). Çağrı, izleyicinin yapacağı hareketi ekranda gösteriyor ve onunla bitiyor.
   **Bize uygulaması:** (a) kanca en geç 3 sn'de biter; (b) giriş, videonun ana sorusunu ilk 10 sn'de açıkça sorar; (c) her cümlede bir hareket, söylenen kelimeye denk gelir; (d) son bilgiyle çağrı arasında boşluk bırakılmaz. Teslimden önce bu dördü tek tek kontrol edilir.
   **Eski düzendeki videoyu çevirmek:** `bolumler/2026-12-23-boncuk-koyu/kurgu/yeni_duzen.py` sesi, altyazıyı ve kareleri birlikte taşır; yeni render gerekmez.
@@ -167,3 +167,6 @@ Kullanıcı: "gerçekten konumu bul, oraya zoom ile girelim", "balıkları ve or
 - Ses eski metinle geldiyse yanlış söz `ses/kes.py` gibi kesilebilir: sınırı spektrogramda sessiz ünsüzde seç, 18 ms geçiş ver. WAV yaz, mp3 kodlayıcı çöküyor.
 
 - **Konu önerirken** önce `onerilen-konular.md` listesine bak; orada olanı tekrar önerme, yenileri listeye ekle.
+- **Paylaş + abone yine başta (2026-12-31, kullanıcı: "eski sistem gibi ilk saniyelerde takip et falan diyorduk ya ona geri dönelim"):**
+  kanca → "Baştan anlatayım." (geri sarma) → hemen "Videolarımızı paylaşarak ve abone olarak bize destek verebilirsiniz." + paylaş/abone kartı.
+  Tutan Dalyan ve Bafa videolarındaki yer budur. Sonda tekrar edilmez. "Çağrı sonda" diyen bütün eski notların yerine geçer.
