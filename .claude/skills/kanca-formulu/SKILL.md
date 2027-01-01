@@ -13,6 +13,19 @@ Konuyu ve videodaki örneği seçmeden önce tek cümleyle yaz: "Bunu izleyen __
 Örnek çoğu yetişkinin bugün işine yaramalı: para, iş, dükkan, satış, zaman. Yalnızca dar bir gruba ya da
 ömürde bir kere gereken işe (düğün davetiyesi gibi) dayanan örnek kullanma; kullanıcı bunu reddetti (2027-01-01).
 
+## Önce ürün, sonra video
+
+Yorum yazana gidecek şey bitip denenmeden seslendirme metni kesinleşmez, video çekilmez.
+
+1. Vaadi tek cümleyle yaz: "Yorum yazan kişi ___ alacak, onunla ___ yapacak."
+2. Ürünü yap. Tek dosya ya da klasör; içinde `ONCE-BUNU-OKU`, asıl dosya/komut ve bitmiş bir örnek olsun.
+3. Yabancı gibi dene: linki hesapsız indir, aç, yalnızca içindeki adımları izleyerek sonucu al. En az üç farklı iş için dene. Çıkan sonuçları sakla.
+4. Videodaki sonuçlar o dosyayla üretilmiş olsun. Ayrı araçla ya da elle güzelleştirilmiş sonuç gösterme.
+5. Metindeki her cümleyi dosyayla karşılaştır. Dosya yapmıyorsa cümleyi sil ya da dosyayı geliştir. Gereken hesap, ücret, internet veya kopyala-yapıştır varsa mesajda açıkça yaz.
+6. Sonra otomatik mesajı kur, başka hesaptan yorum yazıp uçtan uca dene, ancak o zaman paylaş.
+
+Denenemeyen adımı (gerçek telefon, kullanıcının Instagram'ı gibi) kullanıcıya söyle, denenmiş gibi yazma.
+
 ## Sıra
 
 | # | Adım | Ofis videosundaki hali | Saniye |
