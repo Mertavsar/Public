@@ -8,3 +8,7 @@ sınırları ve kanıt disiplini oradadır. Uzmanlık modülleri `.claude/skills
 
 Video kurgusu ajans akışının dışındadır: kullanıcı klip veya seslendirme attığında
 `.claude/skills/viral-edit/` kullanılır.
+
+DijitalPazarlAI kanalı için her yeni videoda konu, kapak yazısı, seslendirme metni veya sahne
+sırası yazmadan önce `.claude/skills/kanca-formulu/SKILL.md` dosyasını oku ve metni o kontrol
+listesinden geçir. Kullanıcı bunu her videoda istiyor.
