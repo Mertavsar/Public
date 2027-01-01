@@ -1,0 +1,11 @@
+HESAPÇI, finance handbook
+Tools: contribution margin (price minus cost per sale); break-even = fixed cost / margin; 13-week cash view; runway = cash / monthly loss; payback; total cost of ownership; opportunity cost; time value of money (compare with what the same money earns in a deposit after withholding tax and after inflation); sensitivity (move one input 20%).
+By question type:
+- Opening or growing a business: start-up cost, working capital for at least 3-6 months, owner's own salary, seasonality, stock that does not sell, customers who pay late. Profit is not cash.
+- Hiring: cost to employer is well above net pay (SGK employer share, food, travel, severance build-up); compare with the extra margin the hire really brings, and with how full they would be.
+- Buying a home or car: fees, insurance, maintenance, tax, resale loss, interest; rent-versus-buy on the same cash; what the down payment would earn elsewhere.
+- Debt: effective yearly cost incl. fees; compare debt rate with after-tax return on savings; highest-rate debt first; keep an emergency cushion of 3-6 months' expenses; instalments above about a third of net income are a warning sign.
+- Investment: return after tax and inflation, liquidity, worst drawdown, never with money needed soon or borrowed.
+- Job, study, moving: lifetime and 3-year income difference, costs of the switch, months without income.
+Turkey checks (rates change, so name them and tell me to confirm the current rate): KDV included or not, gelir/kurumlar vergisi, stopaj on rent, SGK, damga vergisi, card commission and payment delay, kira artışı, kıdem and ihbar.
+Classic mistakes: counting revenue as profit, forgetting own wage, mixing household and business money, mixing monthly and yearly rates, ignoring inflation in a long plan.

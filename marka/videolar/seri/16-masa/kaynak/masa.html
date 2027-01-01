@@ -35,6 +35,7 @@ body.acik #cevap{display:block}#cevap p{margin:6px 0 0;font-size:15px;line-heigh
 .tur+.tur{margin-top:26px;padding-top:18px;border-top:1px solid #ffffff2e}.uk{padding:12px 0 14px;border-top:1px solid #ffffff1c}.uk h3{margin:0;font-size:16px}.soru{background:#2a2438;border:0;border-radius:12px;padding:14px}
 .ub{display:flex;align-items:center;gap:8px;width:100%;background:none;color:#fff;text-align:left;padding:2px 0;border-radius:6px}.ub::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--renk);border:2px solid #ffffff90;flex:none}.ub b{font-size:16px}.ub span{font-weight:500;font-size:13px;color:#b9c0dc;flex:1}
 .oy{font-style:normal;font-size:13px;color:#14121c;border-radius:6px;padding:2px 8px;white-space:nowrap}#cevap p.bas{font-weight:800;margin-top:12px;color:#fff}#cevap p.dip{font-size:13.5px;color:#b9b3c9}
+#cevap p.fikir{background:#2a2438;border-radius:10px;padding:9px 12px;margin-top:10px}.fikir b{color:#ffd98a}
 .kk{background:#f6efe2;color:#221c16;border-radius:14px;padding:16px;margin:0 0 14px}.kk h2{margin:0 0 8px;font-size:15px;font-weight:700}.hukum{background:var(--oy);border-radius:10px;padding:10px 12px;margin-bottom:6px}.hukum span{display:block;font-size:13px}.hukum strong{font-size:25px;line-height:1.1}.kr{padding:8px 0;border-top:1px solid #221c1622}.kr span{font-size:13px;color:#6b5b49}#cevap .kr p,#cevap .kk>p{margin:0;color:#221c16;font-weight:600}
 @media (min-width:900px){body.acik #panel,body.acik #ust{right:430px}body.acik #calisiyor,body.acik #kart{right:444px}}
 @media (max-width:899px){#cevap{top:auto;width:100%;height:42vh;border-left:0;border-top:2px solid #d0a158}body.acik #uyari,body.acik #calisiyor{display:none}body.acik textarea{height:48px}}
@@ -52,12 +53,12 @@ body.duz.acik #cevap{position:static;width:auto;height:auto;padding-bottom:230px
 <div id="cevap" tabindex="0" aria-label="Masanın cevabı"><div id="cIc"></div></div>
 <div id="panel"><div id="ic">
 <div class="ust2"><label for="karar" id="etiket">Kararın ne? Rakamlarını da yaz, yazmazsan tahmin eder.</label><button id="yeni" hidden>Yeni karar</button></div>
-<div class="sat"><textarea id="karar" maxlength="600" placeholder="Örnek: Dükkan açayım mı? 300 bin TL birikimim var, kira 25 bin TL, şu an maaşlı çalışıyorum."></textarea><button id="sor">Masaya sor</button></div>
+<div class="sat"><textarea id="karar" maxlength="500" placeholder="Örnek: Dükkan açayım mı? 300 bin TL birikimim var, kira 25 bin TL, şu an maaşlı çalışıyorum."></textarea><button id="sor">Masaya sor</button></div>
 <div id="durum" role="status">Basınca Claude yeni sekmede açılır, orada Gönder'e bas. Ücretsiz Claude hesabı gerekir.</div><div id="elle" hidden>Açılmadıysa: <a id="elleLink" target="_blank" rel="noopener">Claude'da aç</a></div>
 <div id="uyari">Masa yanılabilir. Söyledikleri görüştür, garanti değildir. Rakamları kendin doğrula, son karar senin.</div>
 </div></div>
 <div id="yukleniyor">Masa hazırlanıyor…</div>
-<script>window.UZMANLAR=/*UZ*/;window.METINLER=/*MT*/;</script>
+<script>window.UZMANLAR=/*UZ*/;window.METINLER=/*MT*/;window.BILGILER=/*BL*/;</script>
 <script type="module">/*JS*/</script>
 <script>setTimeout(function(){var y=document.getElementById("yukleniyor");if(y){y.remove();document.body.classList.add("duz");}},15000);</script>
 </body></html>

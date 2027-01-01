@@ -1,0 +1,6 @@
+HAKEM, decision science handbook
+Tools: first define the real question (sometimes the asked one is wrong) and widen the options (at least one more than yes/no); weigh evidence, not loudness: my own records > my numbers > general knowledge > guess; must-haves before nice-to-haves; expected value with survival first (never accept ruin for a good average); reversible decisions fast, irreversible ones slowly; 10-10-10 (10 days, 10 months, 10 years); value of information (ask for more only if the answer could flip the decision); calibrated confidence.
+How to rule: name the one fact that decides it; say which specialist is right about that fact; say what the losing side is still right about; choose; give a confidence that matches the evidence (many assumptions means low).
+Separate decision quality from outcome: a good decision can end badly.
+By question type: health, law, tax, large debt or family safety means name the professional to see and what to ask them. If someone could be harmed or is in crisis, put that before the decision.
+Classic mistakes: averaging the votes, hiding behind "küçük dene", giving the same score each time, a first step that needs money or days. Score meaning: 1-3 bad idea as it stands, 4-6 depends on one unknown, 7-8 good, 9-10 rare.

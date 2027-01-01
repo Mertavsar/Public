@@ -12,3 +12,5 @@
 - Aynı `karar-masasi.html` iki yerde de çalışır: Claude içinde cevap masada çıkar, indirilen dosyada Claude yeni sekmede açılır.
 - `node icerde.js pc|tel|duz deneme/masada-cevap.md`: sahte Claude ile iç sınav.
 - Güncellerken: `./yap.sh`, sınavlar, sonra aynı sayfaya index.html olarak yeniden yayınla.
+- `bilgi/*.txt`: her uzmanın mesleki el kitabı. Yalnız masanın içinden sorunca eklenir. "Özel eğitilmiş yapay zeka" denmez, "kendi alanına göre hazırlandı" denir.
+- Görüş çeşitliliği denemesi (`deneme/masada-*.md`): kart borcu YAP 9/10, krediyle kripto YAPMA 1/10, kuaföre çalışan YAP 7/10, reçel satışı önce 4 soru, kahve dükkanı (eski metinle) ÖNCE KÜÇÜK DENE.

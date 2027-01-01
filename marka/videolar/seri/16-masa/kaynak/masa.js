@@ -50,18 +50,21 @@ function sec(id) {
 const ICERDE = !!(window.claude && window.claude.use), cevap = $("cevap");
 let ornek = null; const hazir = ICERDE ? Promise.resolve(window.claude.use("sample")).then(s => (ornek = s || null), () => null) : Promise.resolve(null);
 let gecmis = [], kes = null; // gecmis: {kim, soru, mesaj, cevap}
+// Her uzmanın mesleki el kitabı. Yalnız masanın içinden sorunca eklenir, adres satırına sığmaz.
+const BILGI = window.BILGILER, UZMANLIK = ids => "\n\nPROFESSIONAL HANDBOOKS. Each specialist works strictly from their own handbook: pick the one or two tools and the question type that fit THIS decision, apply them to my facts, show the result in plain Turkish (do not recite the handbook or name tools in English). Specialists must sound like different professions, not one voice. If the handbook shows an expert is needed or a rate must be checked, say so.\n\n" + ids.map(i => BILGI[i]).join("\n\n");
+const FIKIR = "\n\nBefore the Görüşüm line, each of the five specialists adds one line starting \"Fikrim: \" with one concrete, original idea from their own profession that improves this decision for me (something to do, change or ask; not a repeat of their analysis or of another's idea).";
 const BICIM = "\n\nOutput layout, follow exactly: each heading alone on its own line, in capitals: 1. TUR / HESAPÇI / ŞÜPHECİ / MÜŞTERİ / RAKİP / CESUR / 2. TUR: ÇAPRAZ SORGU (then one line per specialist, \"HESAPÇI: ...\") / HAKEM / KARAR KARTI. No tables. The first sentence of each specialist is under 12 words, because it is shown in a speech balloon.";
 const DEVAM = "\n\n(Kurallar ve yazım düzeni aynı. Eksik bilgileri şimdi aldıysan masayı baştan sona çalıştır. Masa zaten görüş verdiyse yalnız ilgili uzmanlar kendi başlığı altında kısaca cevap versin; görüş değiştiyse KARAR KARTI'nı yeniden yaz.)";
 const HATA = { not_granted: "Claude'a izin verilmedi. Sayfayı yenile, sorunca çıkan kutuda izin ver.", sampling_disabled: "Bu hesapta Claude bu sayfada çalışmıyor.", rate_limited: "Claude kullanım hakkın şimdilik doldu. Bir süre sonra tekrar dene.", session_expired: "Claude oturumun kapanmış. Giriş yapıp tekrar dene.", refused: "Claude bu soruya cevap vermedi. Başka türlü yazıp dene.", empty_completion: "Cevap boş geldi. Biraz kısaltıp tekrar dene." };
 
-function satirlar(m) { return m.replace(/([^\n*\s])[ \t]+(\**Görüşüm:)/g, "$1\n$2").split("\n").map(h => h.replace(/[*#`>]/g, "").replace(/^\s*[-•]\s+/, "• ").trim()); }
+function satirlar(m) { return m.replace(/([^\n*\s])[ \t]+(\**Görüşüm:)/g, "$1\n$2").replace(/([.!?)])[ \t]+(\**Fikrim:)/g, "$1\n$2").split("\n").map(h => h.replace(/[*#`>]/g, "").replace(/^\s*[-•]\s+/, "• ").trim()); }
 function ayristir(m) {
   const b = []; let s = null, tur = 1; const ac = o => { s = { satir: [], ...o }; b.push(s); };
   for (const l of satirlar(m)) {
     if (!l || /^[-_=]{3,}$/.test(l)) continue;
     if (/^[12]\. ?TUR/.test(l)) { tur = +l[0]; if (tur === 2) ac({ tip: "sorgu" }); else s = null; continue; }
     if (/^KARAR KARTI/.test(l)) { ac({ tip: "kart" }); continue; }
-    const y = l.replace(/^• /, ""), u = UZ.find(u => y.startsWith(u.ad) && !/^[\p{L}'’]/u.test(y.slice(u.ad.length)));
+    const y = l.replace(/^• /, ""), u = UZ.find(u => y.startsWith(u.ad) && /^\s*($|[:(–—-])/.test(y.slice(u.ad.length)));
     if (u) { const kalan = y.slice(u.ad.length).replace(/^[\s:.,–—-]+/, "");
       if (s && s.tip === "sorgu" && u.id !== "hakem") { s.satir.push({ id: u.id, y: kalan }); continue; }
       ac({ tip: "uzman", id: u.id }); if (kalan) s.satir.push(kalan); continue; }
@@ -77,7 +80,7 @@ const oyRenk = o => /KÜÇÜK/.test(o) ? "#f2b33d" : /YAPMA/.test(o) ? "#ff7a70"
 function uzmanKutusu(id, satir, derin) {
   const u = uz(id), k = D("section", "uk"), bas = D("button", "ub"), oy = oyBul(satir); k.style.setProperty("--renk", u.renk2 || u.renk); bas.append(D("b", "", u.ad), D("span", "", derin ? "Derin analiz" : u.unvan)); bas.addEventListener("click", () => { if (sahne) sahne.odak(id); });
   if (oy) { const e = D("em", "oy", oy); e.style.background = oyRenk(oy); bas.append(e); }
-  k.append(bas); satir.forEach(l => { if (!/^Görüşüm:/.test(l)) k.append(D("p", derin && /^\d+\. [^a-zçğıöşü]{3}/.test(l) ? "bas" : "", l)); }); return k;
+  k.append(bas); satir.forEach(l => { if (/^Fikrim:/.test(l)) { const f = D("p", "fikir"); f.append(D("b", "", "Fikrim: "), l.slice(7).trim()); k.append(f); } else if (!/^Görüşüm:/.test(l)) k.append(D("p", derin && /^\d+\. [^a-zçğıöşü]{3}/.test(l) ? "bas" : "", l)); }); return k;
 }
 function kartKutusu(satir) {
   const k = D("section", "kk"); k.append(D("h2", "", "Karar kartı"));
@@ -105,10 +108,10 @@ async function masadaSor(kim) {
   if (kim !== "masa" && devam && soru.length < 8) soru = gecmis[0].soru;
   if (soru.length < (devam ? 1 : 8)) { durum.textContent = devam ? "Önce cevabını ya da sorunu yaz." : "Önce kararını yaz. Örnek: Dükkan açayım mı? 300 bin TL birikimim var."; kutu.focus(); return; }
   const turlar = []; gecmis.forEach(g => { if (g.cevap) turlar.push({ role: "user", content: g.mesaj }, { role: "assistant", content: g.cevap }); });
-  const mesaj = kim !== "masa" ? yazi(kim, soru) : turlar.length ? soru + DEVAM : yazi("masa", soru) + BICIM; turlar.push({ role: "user", content: mesaj });
+  const mesaj = kim !== "masa" ? yazi(kim, soru) + UZMANLIK([kim]) : turlar.length ? soru + DEVAM : yazi("masa", soru) + UZMANLIK(UZ.map(u => u.id)) + FIKIR + BICIM; turlar.push({ role: "user", content: mesaj });
   const g = { kim, soru, mesaj, cevap: "" }, ctl = kes = new AbortController(); gecmis.push(g); sec(null); elle.hidden = true; kipAyarla();
   durum.textContent = kim === "masa" ? "Altısı birden çalışıyor. Cevap 1-2 dakika sürebilir." : uz(kim).ad + " çalışıyor. Cevap 1-2 dakika sürebilir.";
-  if (sahne) sahne.dinle(kim, true); const dedi = new Set();
+  if (sahne) sahne.dinle(kim, true); setTimeout(() => { if (kes === ctl && !ctl.signal.aborted) ozelSozler(kim, soru, ctl.signal); }, 50); const dedi = new Set();
   const konustur = (m, son) => { if (kim !== "masa" || !sahne) return; const b = ayristir(m); b.forEach((x, i) => { if (x.tip === "uzman" && x.satir.length && (son || i < b.length - 1) && !dedi.has(x.id)) { dedi.add(x.id); sahne.soyle(x.id, ozet(x.satir)); } }); };
   let bitisSozu = "", tamam = false;
   try {
@@ -126,6 +129,12 @@ async function masadaSor(kim) {
     if (!g.cevap) gecmis.pop(); else g.not = "Cevap yarım kaldı."; kutu.value = soru;
   }
   kes = null; cevapCiz(false); cevap.scrollTop = 0; kipAyarla(); sakla(); if (sahne) { sahne.kagit(gecmis.length ? gecmis[0].soru : kutu.value); sahne.bitir(bitisSozu, kim, tamam); }
+}
+// Uzmanlar çalışırken bu karara özel şeyler söylesin. Gelmezse hazır sözler döner, ana cevabı etkilemez.
+function ozelSozler(kim, soru, signal) {
+  if (!sahne || !ornek) return; const ids = kim === "masa" ? UZ.map(u => u.id) : [kim], n = kim === "masa" ? 4 : 8;
+  ornek.json(`Kararım: «${soru}»\n\nA panel is examining this decision. Write what each panel member mutters while working, in natural spoken Turkish, first person, under 9 words each, each about a concrete detail of THIS decision (its own numbers, place, people). They are questions or things being checked, never conclusions, never invented facts, no "kesin" or "garanti". All lines different. Members: ${ids.map(i => i + " = " + uz(i).unvan).join(", ")}. Reply with only a JSON object: {${ids.map(i => `"${i}": [${n} strings]`).join(", ")}}`, { modelTier: "default", effort: "low", signal })
+    .then(o => { if (!signal.aborted && o && typeof o === "object") sahne.mirildan(o); }, () => {});
 }
 const sonuc = (turlar, signal, yaz) => ornek(turlar, { signal, cache: false, onText: ({ text }) => yaz(text) });
 const sakla = () => depo.yaz("gecmis", gecmis.slice(-6));
@@ -255,9 +264,14 @@ function kur() {
 
   // Soru sorulunca hepsi aynı anda işe koyulur. Sen bu sekmeye dönünce başlarını kaldırırlar.
   let soz = [], sozT = 0, icte = false, bitSoz = "", bitKim = "hakem"; let dT = -1, dKim = null, calis = false, cT = 0, gittin = false, bitti = -1;
+  // çalışırken söylenenler: herkes karışık sırayla konuşur, sözler bitmeden aynı söz dönmez
+  let mir = null, mirT = 0, kisiSira = [], sonKonusan = null, havuz = {};
+  const karis = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function siradaki() { if (dKim !== "masa") kisiSira = [dKim]; else if (!kisiSira.length) { do kisiSira = karis(UZ.map(u => u.id)); while (kisiSira[0] === sonKonusan); } const id = sonKonusan = kisiSira.shift(); if (!havuz[id] || !havuz[id].length) havuz[id] = karis(kisiler[id].u.isler); return { id, y: havuz[id].shift() }; }
+  function mirildan(o) { for (const id in kisiler) if (Array.isArray(o[id])) { const s = o[id].filter(x => typeof x === "string" && x.trim()).map(x => x.trim().slice(0, 70)).slice(0, 8); havuz[id] = [...s, ...karis(kisiler[id].u.isler)]; } }
   function soyle(id, y) { soz.push({ id, y, s: Math.min(6, 2.4 + y.length * 0.035) }); }
   function sus() { soz = []; sozT = 0; calis = false; bitti = -1; }
-  function dinle(kim, ic = false) { soz = []; sozT = 0; icte = ic; bitSoz = ""; dT = 0; dKim = kim; calis = true; cT = 0; gittin = document.hidden; bitti = -1; odakId = null; hYaw = 0; hPit = PB; }
+  function dinle(kim, ic = false) { mir = null; mirT = 0; kisiSira = []; havuz = {}; soz = []; sozT = 0; icte = ic; bitSoz = ""; dT = 0; dKim = kim; calis = true; cT = 0; gittin = document.hidden; bitti = -1; odakId = null; hYaw = 0; hPit = PB; }
   function bitir(y = "", kim = "masa", tamam = true) { if (calis) { calis = false; bitSoz = y; bitKim = kim === "masa" ? "hakem" : kim; bitti = tamam ? 0 : -1; if (!tamam) soz = []; } }
   document.addEventListener("visibilitychange", () => { if (document.hidden) gittin = true; else if (calis && !icte && gittin && cT > 4) bitir(); });
 
@@ -265,12 +279,12 @@ function kur() {
   function boyut() { const pn = $("panel").offsetHeight, ck = document.body.classList.contains("acik") && !cevap.hidden, yan = ck && innerWidth >= 900, H = Math.max(ck && !yan ? 190 : 240, innerHeight - pn - (ck && !yan ? cevap.offsetHeight : 0)), W = innerWidth - (yan ? cevap.offsetWidth : 0); if (ck && !yan) cevap.style.bottom = pn + "px"; else cevap.style.bottom = ""; if (W === sonW && H === sonH) return; sonW = W; sonH = H; cv.style.height = H + "px"; cv.style.width = W + "px"; r.setSize(W, H, false); kam.aspect = W / H; const yatay = kam.aspect > 1.9 ? 84 : kam.aspect > 1.2 ? 78 : 52; kam.fov = clamp(2 * Math.atan(Math.tan(yatay * Math.PI / 360) / kam.aspect) * 180 / Math.PI, 30, kam.aspect < 1 ? 54 : 62); if (kam.aspect < 1 !== dikey) { dikey = kam.aspect < 1; PB = dikey ? -0.09 : -0.18; hPit = pit = PB; } kam.updateProjectionMatrix(); }
   boyut();
 
-  const saat = new THREE.Clock(), v3 = new THREE.Vector3(), q = new THREE.Quaternion(), pq = new THREE.Quaternion(), q0 = new THREE.Quaternion(), m4 = new THREE.Matrix4(), hb = new THREE.Vector3(), ADIM = 1.5, UST = new THREE.Vector3(0, 1, 0), el = new THREE.Vector3();
+  const saat = new THREE.Clock(), v3 = new THREE.Vector3(), q = new THREE.Quaternion(), pq = new THREE.Quaternion(), q0 = new THREE.Quaternion(), m4 = new THREE.Matrix4(), hb = new THREE.Vector3(), UST = new THREE.Vector3(0, 1, 0), el = new THREE.Vector3();
   let t = 0; const ilerle = dt => { boyut(); t += dt;
     yaw += (hYaw - yaw) * Math.min(1, dt * 5); pit += (hPit - pit) * Math.min(1, dt * 5);
     kam.position.set(Math.sin(t * 0.45) * 0.008, GOZ.y + Math.sin(t * 1.05) * 0.005, GOZ.z); kam.rotation.set(pit, yaw + Math.sin(t * 0.21) * 0.01, 0, "YXZ"); kam.updateMatrixWorld(); benKur(t);
     if (dT >= 0) dT += dt; if (calis) { cT += dt; if (cT > 240 && !icte) bitir(); } if (soz.length) { sozT += dt; if (sozT > soz[0].s) { soz.shift(); sozT = 0; } } else if (bitti >= 0) { bitti += dt; if (bitti > 9) bitti = -1; }
-    const sira = dKim === "masa" ? UZ.map(x => x.id) : [dKim], sn = icte && dT > 1.2 ? (dT - 1.2) % (sira.length * ADIM + 5) : dT - 1.2; let konusan = null; if (soz.length) konusan = soz[0].id; else if (calis && sn >= 0 && sn < sira.length * ADIM) konusan = sira[Math.floor(sn / ADIM)];
+    let konusan = null; if (soz.length) { konusan = soz[0].id; mir = null; } else if (calis && dT > 1.2) { mirT -= dt; if (mirT <= 0) { if (mir) { mir = null; mirT = 0.9; } else { mir = siradaki(); mirT = 1.7 + mir.y.length * 0.03; } } if (mir) konusan = mir.id; } else mir = null;
     ec.offset.y = -Math.floor(t * 5) * 0.0416;
     for (const id in kisiler) { const k = kisiler[id], u = k.u, isde = calis && (dKim === "masa" || dKim === id), ko = id === konusan, f = k.faz;
       k.is += ((isde ? 1 : 0) - k.is) * Math.min(1, dt * 4.5); k.konus += ((ko ? 1 : 0) - k.konus) * Math.min(1, dt * 8); const w = k.is;
@@ -293,9 +307,9 @@ function kur() {
       if (k.ekran) k.ekran.material = w > 0.3 ? ekranM : kapali;
       if (k.sayfa) { const c = (t * 0.22 + f) % 1; k.sayfa.rotation.z = w > 0.6 && c > 0.02 && c < 0.3 ? -Math.sin((c - 0.02) / 0.28 * Math.PI) * 1.25 : 0; } }
     let bId = null, bS = "";
-    if (calis && dT >= 0 && dT < 1.2) { bId = dKim === "masa" ? "hakem" : dKim; bS = "Aldık, çalışıyoruz."; } else if (konusan) { bId = konusan; bS = soz.length ? soz[0].y : kisiler[konusan].u.is; } else if (bitti >= 0) { bId = bitKim; bS = bitSoz || "Cevabın Claude sekmesinde. Yanılabiliriz, son karar senin."; } else if (!calis && odakId) { bId = odakId; bS = kisiler[odakId].u.soz; }
+    if (calis && dT >= 0 && dT < 1.2) { bId = dKim === "masa" ? "hakem" : dKim; bS = "Aldık, çalışıyoruz."; } else if (konusan) { bId = konusan; bS = soz.length ? soz[0].y : mir.y; } else if (bitti >= 0) { bId = bitKim; bS = bitSoz || "Cevabın Claude sekmesinde. Yanılabiliriz, son karar senin."; } else if (!calis && odakId) { bId = odakId; bS = kisiler[odakId].u.soz; }
     calisYazi.hidden = !(calis && dT > 1.2); ipucu.style.visibility = calis ? "hidden" : "";
-    let gor = false; if (bId) { const k = kisiler[bId]; v3.copy(k.basYer); v3.y += 0.25; v3.project(kam); if (v3.z < 1 && Math.abs(v3.x) < 1.1) { const yr = Math.min(132, sonW / 2); balon.style.transform = `translate(${clamp((v3.x * 0.5 + 0.5) * sonW, yr, sonW - yr)}px,${Math.max(balon.offsetHeight + 8, (-v3.y * 0.5 + 0.5) * sonH)}px) translate(-50%,-100%)`; if (balon.textContent !== bS) balon.textContent = bS; balon.style.borderColor = k.u.renk2 || k.u.renk; gor = true; } } balon.hidden = !gor;
+    let gor = false; if (bId) { const k = kisiler[bId]; v3.copy(k.basYer); v3.y += 0.25; v3.project(kam); const uzak = Math.abs(v3.x) > 1; if (uzak && Math.abs(v3.x) < 3) bS = k.u.ad + ": " + bS; if (v3.z < 1 && Math.abs(v3.x) < 3) { const yr = Math.min(132, sonW / 2); balon.style.transform = `translate(${clamp((v3.x * 0.5 + 0.5) * sonW, yr, sonW - yr)}px,${Math.max(balon.offsetHeight + 8, (-v3.y * 0.5 + 0.5) * sonH)}px) translate(-50%,-100%)`; if (balon.textContent !== bS) balon.textContent = bS; balon.style.borderColor = k.u.renk2 || k.u.renk; gor = true; } } balon.hidden = !gor;
   };
   let yavas = 0, kareNo = 0, hafif = 0;
   function kare() { const gd = saat.getDelta(); ilerle(Math.min(gd, 0.05)); r.render(sc, kam);
@@ -303,6 +317,6 @@ function kur() {
     if (++kareNo > 20 && gd < 0.5 && hafif < 2) { yavas += gd > 0.04 ? 1 : -0.5; if (yavas < 0) yavas = 0; if (yavas > 40) { yavas = 0; hafif++; if (hafif === 1) { r.setPixelRatio(1); sonW = 0; } else { r.shadowMap.autoUpdate = false; } } }
     if (!window.__dur) requestAnimationFrame(kare); }
   ilerle(0.016); r.render(sc, kam); requestAnimationFrame(kare);
-  window.__masa = { THREE, sc, r, kisiler, kam, GOZ, bak: (y, p) => { hYaw = yaw = y; hPit = pit = p; }, dinle, bitir, ilerle, ciz: () => r.render(sc, kam), atla: s => { for (let i = 0; i < s * 30; i++) ilerle(1 / 30); r.render(sc, kam); } };
-  return { odak, dinle, kagit, soyle, bitir, sus };
+  window.__masa = { THREE, sc, r, kisiler, kam, GOZ, mirildan, bak: (y, p) => { hYaw = yaw = y; hPit = pit = p; }, dinle, bitir, ilerle, ciz: () => r.render(sc, kam), atla: s => { for (let i = 0; i < s * 30; i++) ilerle(1 / 30); r.render(sc, kam); } };
+  return { odak, dinle, kagit, mirildan, soyle, bitir, sus };
 }

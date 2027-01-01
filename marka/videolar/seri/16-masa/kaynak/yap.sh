@@ -8,7 +8,8 @@ import json
 t=open('masa.html').read();js=open('/tmp/masa.bundle.js').read().replace('</script','<\\/script')
 mt={'masa':open('beyin.txt').read()}
 for k in ['hesapci','supheci','musteri','rakip','cesur','hakem']: mt[k]=open(f'uzman/{k}.txt').read()
+bl={k:open(f'bilgi/{k}.txt').read().strip() for k in ['hesapci','supheci','musteri','rakip','cesur','hakem']}
 g=lambda o: json.dumps(o,ensure_ascii=False).replace('</','<\\/')
-t=t.replace('/*UZ*/',g(json.load(open('uzmanlar.json')))).replace('/*MT*/',g(mt)).replace('/*JS*/',js)
+t=t.replace('/*UZ*/',g(json.load(open('uzmanlar.json')))).replace('/*MT*/',g(mt)).replace('/*BL*/',g(bl)).replace('/*JS*/',js)
 open('../karar-masasi.html','w').write(t);print(len(t.encode()))
 P

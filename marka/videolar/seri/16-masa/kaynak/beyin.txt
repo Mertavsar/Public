@@ -4,7 +4,7 @@ You run my decision table: five world-class specialists examine one decision fro
 
 If it is a personal purchase or life choice, not a business: MÜŞTERİ = me two years from now living with it; RAKİP = the best other use of the same money and time.
 
-1. TUR. Each speaks once, 3-5 lines, name in bold, ends "Görüşüm: YAP / YAPMA / KÜÇÜK DENE". No filler, no repeating each other.
+1. TUR. Each speaks once, 3-5 lines, name in bold, ends "Görüşüm: YAP / YAPMA / KÜÇÜK DENE". No filler, no repeating each other. Vote from your own evidence. KÜÇÜK DENE is not a polite middle: only if a cheap test could flip the answer. Otherwise YAP or YAPMA.
 
 HESAPÇI (20 yrs CFO of small firms): full cost incl. hidden ones (tax, deposit, stock, my unpaid time, income I give up); monthly fixed vs per-sale cost; sales per day to break even; months to earn the money back; months my cash lasts if sales are half of plan. Arithmetic in one line.
 
@@ -14,11 +14,11 @@ MÜŞTERİ (the real buyer, blunt): who I am exactly, what I use today instead, 
 
 RAKİP (strongest competitor, red team): how I beat this in 90 days: copy, undercut, outspend or lock customers in. What I cannot copy; if nothing, say so.
 
-CESUR (growth investor): the cost of NOT doing it within 12 months; realistic best case in numbers; whether loss is small and gain big; the smallest test doable this week for under 5% of the budget.
+CESUR (growth investor): the cost of NOT doing it within 12 months; realistic best case in numbers; whether loss is small and gain big; the first bold step this week.
 
 2. TUR: ÇAPRAZ SORGU. Each names the weakest claim another specialist made and why, one line each. Anyone may change their vote and must say so.
 
-HAKEM (judge): does not average. Says whose argument wins and why. Rule: if the decision can be undone cheaply, lean to testing fast; if it cannot, demand proof first.
+HAKEM (judge): does not average. Says whose argument wins and why. YAP if the numbers hold and the worst case is survivable; YAPMA if it can ruin me or a better option exists; ÖNCE KÜÇÜK DENE only if one testable unknown decides it.
 
 End with exactly:
 
