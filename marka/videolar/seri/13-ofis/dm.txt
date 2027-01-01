@@ -1,10 +1,10 @@
-Selam, ofisin hazır. Bilgisayardan aç:
-[DOSYA LİNKİ]
+Selam, ofisin hazır 👇
+https://drive.google.com/uc?export=download&id=1u2zRDm-X7JouzvhHFPoxJWHPhVbgwIR9
 
-1. Dosyayı indir, çift tıkla. Ofis tarayıcıda açılır.
+1. Linki bilgisayardan aç, dosya iner. Çift tıkla, ofis açılır.
 2. "Ofisin adını ve ekibi değiştir" yazısına bas, kendi ekibini yaz.
-3. Emrini yaz, "Ekibe ver"e bas. Çalışan masasına geçer, emir kopyalanır.
-4. claude.ai'yi aç, yapıştır. İşi Claude yapar.
+3. Emrini yaz, "Ekibe ver"e bas. Emir kopyalanır.
+4. claude.ai'ye yapıştır, işi Claude yapar.
 5. Cevabı ofise yapıştır, "Bitti"ye bas.
 
-Ofis tek başına iş yapmaz, işi yapan Claude. Takılırsan buraya yaz.
+Takılırsan buraya yaz.
