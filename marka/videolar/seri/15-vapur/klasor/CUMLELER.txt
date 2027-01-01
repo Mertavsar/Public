@@ -1,0 +1,34 @@
+GERÇEK GİBİ YAPTIRAN 8 CÜMLE
+
+Nasıl kullanılır:
+1. claude.ai'de yeni sohbet aç, BAŞLANGIÇ yazısını yapıştır. Köşeli parantezin içine ne istediğini yaz.
+2. Sonuç gelince 1. cümleyi yapıştır, bekle. Sonra 2. cümleyi. Sırayla 8'e kadar git.
+3. Beğendiğin yerde dur. Bir şey bozulursa "Bir önceki hali daha iyiydi, ona dön" yaz.
+
+
+BAŞLANGIÇ
+Bana 3 boyutlu, hareketli bir sahne yap: [GÜN BATIMINDA BOĞAZ'DA GİDEN ŞEHİR HATLARI VAPURU]. Telefonda dikey dursun, tek dosya olsun, açınca çalışsın. Sonra sana sırayla 8 istek yazacağım. Her birinde sadece onu ekle, çalışan yerleri bozma, kamerayı aynı yerde tut ve dosyanın tamamını ver.
+
+1. ÖLÇÜ
+Gerçeğinin ölçülerini metre metre yaz, modeli o ölçülerle baştan kur. Düz kutu bırakma: kıvrımları, kapıları, pencere çerçevelerini, korkulukları, küçük parçaları tek tek yap.
+
+2. MALZEME
+Her parça neyden yapıldıysa öyle dursun: boya, cam, ahşap, metal ışığı farklı yansıtsın. Yıllarca kullanılmış olsun: akan pas, kir, çizik, solmuş boya ekle. Hepsini kodla çiz, dışarıdan resim kullanma.
+
+3. ZEMİN
+Altındaki zemini gerçek yap. Suysa dalgalansın ve üstündekileri kırık kırık yansıtsın. Yolsa ya da topraksa pürüzü, lekesi, ıslak yerleri olsun. Nesne zemine otursun, havada durmasın.
+
+4. ARKASI
+Arkasını boş bırakma. Bu sahne gerçekte neredeyse oranın arka planını kur: uzaktaki binalar, tepeler, ağaçlar, oraya özgü yapılar. Birbirinin kopyası gibi durmasın, boyları ve renkleri değişsin.
+
+5. IŞIK
+Tek bir ana ışık olsun, güneş alçaktan ve yandan gelsin. Işık alan yer sıcak, gölge soğuk renkte olsun. Gölgeler uzun düşsün, pencerelerde ışık yansın. Hiçbir yer bembeyaz patlamasın.
+
+6. HAVA
+Araya hava koy: uzaktaki şeyler hafif puslu ve soluk, yakındakiler net ve koyu olsun. Gökyüzüne ışık alan gerçek bulutlar ekle. Pus arka planı silmesin, nesnenin renkleri canlı kalsın.
+
+7. HAYAT
+Burada yaşayan bir şeyler olsun: insanlar, hayvanlar, duman, rüzgarda sallanan parçalar, hareketin bıraktığı iz. Hepsi kendi halinde, farklı zamanda hareket etsin. Hiçbir şey başka bir şeyin içinden geçmesin.
+
+8. KAMERA
+Bunu gerçek bir kamerayla çekilmiş gibi göster: çok hafif el titremesi, parlak yerlerde yumuşak ışıma, belli belirsiz film greni, kenarlarda hafif kararma. Renkler film gibi dengeli olsun. Abartma, bakan kişi efekti fark etmesin.
