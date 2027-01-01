@@ -51,32 +51,33 @@ kur(async()=>{
  hal.position.y=cam.position.y=.105;by.add(sap,hal,cam);by.traverse(o=>{if(o.isMesh&&o!==cam)o.castShadow=true});M.sc.add(by);const _q=new T.Vector3(),_d=new T.Vector3();
 
  // ---- kamera: [başlangıç, (u 0..1, sn)=>[konum,bakış,açı]] ----
- const yak=(id,r0=.3,r1=.42,y0=1.3,fv=40,yan0=0)=>(u,d)=>{const b=kafa(id),r=lerp(r0,r1,u),p=yer(id,r,1.4),a=A[id]*Math.PI/180;p.x+=Math.cos(a)*yan0;p.z-=Math.sin(a)*yan0;b.y=1.42-2*(1.6-r)*Math.tan(fv*Math.PI/360)*.1;return[p,b,fv]};
+ const tek=(id,g)=>{g.kim=[].concat(id);return g}; // bu planda yalnız bu kişi görünür, kenardan başka kol girmez
+ const yak=(id,r0=.3,r1=.42,y0=1.3,fv=40,yan0=0)=>tek(id,(u,d)=>{const b=kafa(id),r=lerp(r0,r1,u),p=yer(id,r,1.4),a=A[id]*Math.PI/180;p.x+=Math.cos(a)*yan0;p.z-=Math.sin(a)*yan0;b.y=1.42-2*(1.6-r)*Math.tan(fv*Math.PI/360)*.1;return[p,b,fv]});
  const SH=[];const c=(t,g,ad='vu',gs=.6)=>{SH.push([t,g]);if(t>0)ses(t-.06,ad,gs)};
  const genis=u=>[V(0,3.2,lerp(3.3,3.15,u)),V(0,.95,-.2),80];
- const iki=(u,x=0)=>[V(x,1.5,lerp(1.5,1.38,u)),V(0,1.16,-1.5),52]; // Hakem ile Şüpheci, ikisi de tam kadrajda
- c(0,u=>iki(u));
+ const iki=(u,x=0)=>[V(x,1.52,lerp(1.95,1.83,u)),V(0,1.14,-1.5),52]; // Hakem ile Şüpheci, ikisi de tam kadrajda
+ c(0,tek(['hakem','supheci'],u=>iki(u)));
  c(W(0,'vermeden')-.02,yak('musteri',-.36,-.26,0,52));
  c(W(0,'altı')-.1,yak('hesapci',-.34,-.24,0,52));
  c(W(0,'kavga')-.1,u=>genis(u),'gum',.5);
- c(s(1),yak('rakip',-.28,-.1,0,50),'vu',1);
- c(s(2),u=>{const p=yer('rakip',lerp(.1,-.75,ss(0,.5,u)),lerp(1.4,1.6,ss(0,.5,u)));return[p,kafa('rakip').setY(1.2),50]});
+ c(s(1),yak('rakip',-.52,-.4,0,50,-.1),'vu',1);
+ c(s(2),tek('rakip',u=>{const p=yer('rakip',lerp(.1,-.75,ss(0,.5,u)),lerp(1.4,1.6,ss(0,.5,u)));return[p,kafa('rakip').setY(1.2),50]}));
  c(W(2,'neden')-.08,yak('rakip',.3,.42,0,46),'vu',1);
- c(s(3),yak('musteri',-.34,-.24,0,52));c(W(3,'danışman')-.08,yak('hakem',-.05,.05,0,52));
+ c(s(3),yak('musteri',-.62,-.54,0,52));c(W(3,'danışman')-.08,yak('hakem',-.05,.05,0,52));
  c(s(4),u=>genis(u),'gum',1);
  c(s(5),u=>[V(0,1.52,1.06),V(0,YM,.78),46]);
  c(W(5,'altısı')-.1,u=>genis(u));
- c(s(6),u=>{const p=yer('hesapci',lerp(-.55,-.35,u),1.52);return[p,yer('hesapci',.95,1.25),54]},'vu',1);
+ c(s(6),tek('hesapci',u=>{const p=yer('hesapci',lerp(-.55,-.35,u),1.52);return[p,yer('hesapci',.95,1.25),54]}),'vu',1);
  c(s(7),yak('supheci',-.25,-.1,0,50),'vu',1);
- c(s(8),yak('musteri',-.34,-.22,0,52),'vu',1);
+ c(s(8),yak('musteri',-.48,-.4,0,52),'vu',1);
  c(s(9),yak('cesur',-.3,-.12,0,52),'vu',1);
- c(s(10),yak('rakip',-.3,-.2,0,50),'vu',1);c(W(10,'yeneceğini')-.1,yak('rakip',-.02,.08,0,48),'gum',.8);
- c(GR-.1,u=>{const q=ss(0,1,u);return[yer('rakip',lerp(.1,-.75,q),lerp(1.4,1.6,q)),kafa('rakip').setY(1.2),50]});
- c(s(11),u=>genis(u),'vu',.9);c(OY-.08,yak('musteri',-.34,-.18,0,52),'gum',1);
- c(s(12),yak('hakem',-.25,-.1,0,50),'vu',.9);c(H1-.06,yak('hakem',-.05,.08,0,50),'vu',.3);
+ c(s(10),yak('rakip',-.78,-.72,0,50,-.1),'vu',1);c(W(10,'yeneceğini')-.1,yak('rakip',-.62,-.54,0,48,-.1),'gum',.8);
+ c(GR-.1,tek('rakip',u=>{const q=ss(0,1,u);return[yer('rakip',lerp(.1,-.75,q),lerp(1.4,1.6,q)),kafa('rakip').setY(1.2),50]}));
+ c(s(11),u=>genis(u),'vu',.9);c(OY-.08,yak('musteri',-.62,-.52,0,52),'gum',1);
+ c(s(12),yak('hakem',-.5,-.4,0,50),'vu',.9);c(H1-.06,tek('hakem',(u,d)=>{const q=yak('hakem',-.72,-.64,0,50)(u,d);q[1].y+=.11;return q}),'vu',.3);
  c(s(13),u=>genis(u),'vu',.8);
  c(s(14),u=>[V(0,1.52,1.06),V(0,YM,.78),46]);
- c(W(14,'onlar')-.1,u=>iki(u));
+ c(W(14,'onlar')-.1,tek(['hakem','supheci'],u=>iki(u)));
  c(s(15),u=>genis(u),'gum',.8);
  // kağıda yazılanlar
  const soru='İşimi değiştireyim mi?',ya=s(5)+.1,yb=W(5,'altısı')-.3;let eski=null;
@@ -90,7 +91,7 @@ kur(async()=>{
  const UC=[],ukm=new T.MeshStandardMaterial({color:'#fffdf7',roughness:.9,side:2});for(let i=0;i<8;i++){const m=new T.Mesh(new T.PlaneGeometry(.12,.165),ukm);m.castShadow=true;M.sc.add(m);UC.push(m)}
  const UK=()=>UC.forEach((m,i)=>{const t=now-(i%5)*.07+.35,a=i*Math.PI*2/7,r=i==7?0:.56;m.visible=t>0&&(now<W(0,'vermeden')-.02||now>=W(0,'kavga')-.1)&&now<s(1);const y=.84+.95*t*Math.exp(-t*.55)*(.5+.5*((i*7)%5)/4)-.16*t*t;m.position.set(Math.sin(a)*r*Math.min(1,.5+t*.4),Math.max(YM+.1,y),Math.cos(a)*r*Math.min(1,.5+t*.4)-.15);m.rotation.set(t*3+i,t*2.2+i*2,t*1.4)});
  // her kare: simülasyonu o ana kadar yürüt, kamerayı kur, çiz
- let adim=-1;FR.push(t=>{const h=Math.round(t*30);if(h<adim)adim=h-1;const cek=t=>{let i=0;SH.forEach((x,j)=>{if(t>=x[0]-1e-3)i=j});const a=SH[i][0],b=SH[i+1]?SH[i+1][0]:Z.dur;return SH[i][1](cl((t-a)/(b-a)),t-a)};while(adim<h){adim++;now=adim/30;gozum.copy(cek(now)[0]);M.ilerle(1/30)}now=t;
+ let adim=-1;FR.push(t=>{const h=Math.round(t*30);if(h<adim)adim=h-1;const cek=t=>{let i=0;SH.forEach((x,j)=>{if(t>=x[0]-1e-3)i=j});const q=SH[i][1].kim;kim.forEach(k=>K[k].g.visible=!q||q.includes(k));const a=SH[i][0],b=SH[i+1]?SH[i+1][0]:Z.dur;return SH[i][1](cl((t-a)/(b-a)),t-a)};while(adim<h){adim++;now=adim/30;gozum.copy(cek(now)[0]);M.ilerle(1/30)}now=t;
   const n=KG();if(n!==eski){eski=n;M.kagit(n)}PR();BY();UK();const [p,l,fv]=cek(t);
   const sar=[[.1,1],[H1,.8],[H2,.8],[H3,.9],[OY,.7]].reduce((q,[x,g])=>t>=x&&t<x+.35?q+g*(1-(t-x)/.35):q,0);p.x+=Math.sin(t*95)*.011*sar;p.y+=Math.cos(t*83)*.013*sar;
   kam.position.copy(p);kam.fov=fv;kam.aspect=1080/1920;kam.updateProjectionMatrix();kam.lookAt(l);M.ben.g.visible=false;M.ciz()});
