@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zeytinyağı, gün batımı</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+canvas{display:block}
+</style>
+<script type="importmap">
+{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+// ---------------------------------------------------------------- kurulum
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const arka = new THREE.Group();   // bahçe, gökyüzü
+const on = new THREE.Group();     // masa ve üstündekiler
+const sise = new THREE.Group();   // şişe
+on.add(sise); scene.add(arka, on);
+
+const camera = new THREE.PerspectiveCamera(28, 9 / 16, 1, 20000);
+const KAM = new THREE.Vector3(0, 2.3, 10.2), BAK = new THREE.Vector3(0, 1.72, 0);
+camera.position.copy(KAM); camera.lookAt(BAK);
+
+const zamanli = [];               // her karede çağrılan f(t)
+const uT = { value: 0 };
+let tohum = 7;                    // sabit tohumlu rastgelelik: her açılışta aynı sahne
+const R = (a = 1, b) => { tohum = (tohum * 16807) % 2147483647; const r = (tohum - 1) / 2147483646; return b === undefined ? r * a : a + r * (b - a); };
+const sik = (x, a, b) => Math.min(b, Math.max(a, x));
+const yum = (a, b, x) => { x = sik((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+const RENK = (r, g, b) => new THREE.Color().setRGB(r, g, b);   // doğrusal renk
+
+function kanvas(w, h, ciz, srgb = true) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  ciz(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+function koy(grup, geo, mat, x = 0, y = 0, z = 0, golge = true) {
+  const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z);
+  m.castShadow = golge; m.receiveShadow = golge; grup.add(m); return m;
+}
+
+const zeminY = (x, z) => -7.5;    // masa 75 cm, zemin düz
+
+// ---------------------------------------------------------------- ışık
+const L = new THREE.Vector3(-4, 7, 5).normalize();
+const gunes = new THREE.DirectionalLight(0xffc890, 3.2);
+scene.add(new THREE.HemisphereLight(0xffd9b8, 0x6b5a3c, 1.3));
+gunes.position.copy(L).multiplyScalar(14);
+gunes.castShadow = true; gunes.shadow.mapSize.set(2048, 2048);
+Object.assign(gunes.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 1, far: 30 });
+gunes.shadow.bias = -.0005; gunes.shadow.normalBias = .02;
+scene.add(gunes);
+
+
+
+// ---------------------------------------------------------------- gökyüzü
+const gokMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false, depthTest: false,
+  uniforms: {
+  },
+  vertexShader: 'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `
+varying vec3 vD;
+void main(){
+  vec3 d=normalize(vD);
+  vec3 c=mix(vec3(1.,.48,.20),vec3(.16,.20,.42),pow(clamp(d.y,0.,1.),.55));
+  c=mix(c,vec3(.25,.18,.10),smoothstep(0.,-.05,d.y));
+  gl_FragColor=vec4(c,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}` });
+const gok = new THREE.Mesh(new THREE.SphereGeometry(15000, 48, 32), gokMat);
+gok.renderOrder = -10; gok.frustumCulled = false; arka.add(gok);
+
+// güneş diski
+const disk = new THREE.Mesh(new THREE.CircleGeometry(190, 48), new THREE.MeshBasicMaterial({ color: RENK(3, 1.9, .9), fog: false }));
+disk.position.set(-1050, 470, -11800); disk.lookAt(0, 0, 0); arka.add(disk);
+
+// ---------------------------------------------------------------- bahçe zemini
+const cim = koy(arka, new THREE.PlaneGeometry(26000, 26000), new THREE.MeshLambertMaterial({ color: 0x77693a }), 0, -7.5, 0, false);
+cim.rotation.x = -Math.PI / 2;
+// ağaçlar
+{
+  const gm = new THREE.MeshLambertMaterial({ color: 0x5b4630 }), ym = new THREE.MeshLambertMaterial({ color: 0x66773f });
+  const gg = new THREE.CylinderGeometry(.9, 1.4, 12, 8), yg = new THREE.IcosahedronGeometry(1, 2);
+  for (let i = 0; i < 46; i++) {
+    const r = 280 + 1100 * (i / 46) + R(40), a = R(-.3, .3), x = Math.sin(a) * r, z = -Math.cos(a) * r;
+    const g = new THREE.Group(); g.position.set(x, zeminY(x, z), z); g.scale.setScalar(R(.8, 1.1)); arka.add(g);
+    koy(g, gg, gm, 0, 5, 0, false);
+    const tac = new THREE.Group(); tac.position.y = 14; g.add(tac);
+    for (const [u, v, w, s] of [[0, 2, 0, 7], [-5, -1, 1, 5], [5, 0, -1, 5.4]]) koy(tac, yg, ym, u, v, w, false).scale.set(s, s * .75, s);
+    const f = R(6); zamanli.push(t => { tac.rotation.z = Math.sin(t * 1.1 + f) * .03; });
+  }
+}
+
+
+// ================================================================= MASA
+koy(on, new THREE.BoxGeometry(16, 1.2, 8.2), new THREE.MeshStandardMaterial({ color: 0xa99c88, roughness: .9 }), 0, -.6, .6);
+
+// ================================================================= ŞİŞE
+function oturt(q, yazi, x, y, enFazla, boy, ara, stil = '700') {     // yazıyı genişliğe göre sığdırır, harf arası verir
+  const aile = `Georgia,"Playfair Display","Times New Roman","DejaVu Serif",serif`;
+  const olc = b => { q.font = `${stil} ${b}px ${aile}`; return [...yazi].reduce((s, h) => s + q.measureText(h).width, 0) + ara * b * (yazi.length - 1); };
+  const g0 = olc(boy); if (g0 > enFazla) boy *= enFazla / g0;
+  const g = olc(boy); q.textAlign = 'left'; q.textBaseline = 'alphabetic'; let k = x - g / 2;
+  for (const h of yazi) { q.fillText(h, k, y); k += q.measureText(h).width + ara * boy; }
+  return boy;
+}
+{
+  const cam = new THREE.MeshPhysicalMaterial({ color: 0xdfe8c0, roughness: .05, transmission: .9, thickness: .3, ior: 1.5 });
+  const yag = new THREE.MeshStandardMaterial({ color: 0xc9a227, roughness: .3 });
+  const C = (a, b, h, y, m) => koy(sise, new THREE.CylinderGeometry(a, b, h, 48), m, 0, y, 0);
+  C(.52, .52, 1.7, .85, cam); C(.17, .52, .36, 1.88, cam); C(.17, .17, .46, 2.29, cam);
+  C(.47, .47, 1.55, .85, yag); C(.15, .46, .30, 1.78, yag);
+  C(.21, .21, .24, 2.63, new THREE.MeshStandardMaterial({ color: 0x8a6238, roughness: .8 }));
+  const et = kanvas(1588, 1382, (q, w, h) => {
+    q.fillStyle = '#f6efdd'; q.fillRect(0, 0, w, h); q.strokeStyle = '#4b5a2a'; q.lineWidth = 16; q.strokeRect(50, 50, w - 100, h - 100);
+    q.fillStyle = '#33401c'; oturt(q, 'SENİN', w / 2, h * .46, w * .66, 300, .05); oturt(q, 'MARKAN', w / 2, h * .70, w * .74, 300, .05);
+    q.fillStyle = '#6b6a45'; oturt(q, 'ZEYTİNYAĞI', w / 2, h * .85, w * .5, 90, .15, '400');
+  });
+  koy(sise, new THREE.CylinderGeometry(.526, .526, .92, 64, 1, true, -1.01, 2.02), new THREE.MeshStandardMaterial({ map: et, roughness: .8 }), 0, .84, 0);
+  const zm = new THREE.MeshStandardMaterial({ color: 0x5e6b2a, roughness: .35 });
+  for (const [x, z] of [[-.9, .8], [-.68, 1.05], [.5, 1.25], [.25, 1.42], [.9, .9]]) koy(on, new THREE.SphereGeometry(.11, 24, 16), zm, x, .11, z);
+}
+
+
+// ---------------------------------------------------------------- boyut ve döngü
+function boyutla() {
+  let w = innerWidth, h = innerHeight; if (w / h > 9 / 16) w = Math.round(h * 9 / 16);
+  renderer.setSize(w, h); camera.aspect = w / h;
+  camera.fov = 28; if (w / h < 9 / 16) camera.fov = 2 * Math.atan(Math.tan(14 * Math.PI / 180) * (9 / 16) / (w / h)) * 180 / Math.PI;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', boyutla); boyutla();
+
+window.ciz = t => {
+  uT.value = t;
+  for (const f of zamanli) f(t);
+  renderer.render(scene, camera);
+};
+window.ciz(0);
+if (location.hash !== '#dur') requestAnimationFrame(function don(ms) { window.ciz(ms / 1000); requestAnimationFrame(don); });
+window.hazir = true;
+</script>
+</body>
+</html>
