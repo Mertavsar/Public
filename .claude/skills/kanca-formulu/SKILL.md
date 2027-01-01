@@ -7,6 +7,12 @@ description: DijitalPazarlAI kanalının giriş ve merak formülü. Her yeni kı
 
 Metin bu sıraya oturmadan kullanıcıya verilmez. Önce merak ettir, cevabı beklet, teklifi sona sakla.
 
+## Önce: kime hitap ediyor?
+
+Konuyu ve videodaki örneği seçmeden önce tek cümleyle yaz: "Bunu izleyen ___, bununla ___ yapar."
+Örnek çoğu yetişkinin bugün işine yaramalı: para, iş, dükkan, satış, zaman. Yalnızca dar bir gruba ya da
+ömürde bir kere gereken işe (düğün davetiyesi gibi) dayanan örnek kullanma; kullanıcı bunu reddetti (2027-01-01).
+
 ## Sıra
 
 | # | Adım | Ofis videosundaki hali | Saniye |
@@ -36,6 +42,7 @@ Cümleleri kopyalama, sırayı kopyala. Her videoda "Nasıl mı?" ve "X değil, 
 
 Her birine evet diyemiyorsan yeniden yaz:
 
+0. Kime hitap ettiği belli mi, örnek çoğu insanın işine yarıyor mu?
 1. İlk cümle şaşırtıyor mu, tek başına anlaşılıyor mu?
 2. Soru sorulmadan cevabı verdim mi? (Vermemiş olmalıyım)
 3. Cevaptan önce ne olmadığını söyledim mi?
