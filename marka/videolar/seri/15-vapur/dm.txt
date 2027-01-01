@@ -1,0 +1,17 @@
+Selam, vapurun ve 8 cümlen hazır 👇
+
+1. Bilgisayardan "Dosyayı İndir"e bas.
+2. İnen dosyaya çift tıkla, vapur açılır.
+3. Kutuya ürününü yaz. Örnek: Taş masada zeytinyağı şişem, etikette MARKAM yazsın.
+4. "Claude'da aç"a bas, yazın orada hazır durur, Gönder'e bas.
+5. İlk hali gelince dosyadaki 8 cümleyi sırayla kopyalayıp gönder.
+6. Beğendiğin yerde dur, ekranını kaydedip paylaş.
+
+Kırmızı uyarı çıkarsa: Yazı senin yazdığınsa gönder.
+Claude hesabın yoksa: Ücretsiz aç. Sınırın dolarsa biraz bekle, kaldığın cümleden devam et.
+
+Takılırsan buraya yaz.
+
+(Düğmeyi göremeyene 1. satır yerine:)
+1. Bu linki bilgisayarda aç, dosya iner:
+https://drive.google.com/uc?export=download&id=1okYDym20eSdbC2dR9fwhirHkGXTNbJa-

@@ -9,6 +9,7 @@ let nl=0;p.on('console',x=>{if(nl++<4&&['error','warning'].includes(x.type())&&!
 await p.goto(`http://127.0.0.1:${s.address().port}/sahne.html`);await p.waitForFunction(()=>window.ready,null,{timeout:60000});
 const ck=q=>p.screenshot({type:'jpeg',quality:q,animations:'allow',caret:'initial'});
 if(m==='ses')fs.writeFileSync(a,JSON.stringify({dur:await p.evaluate(()=>DUR),sfx:await p.evaluate(()=>SFX.sort((a,b)=>a[0]-b[0]))}));
+else if(m==='js')fs.writeFileSync(a,JSON.stringify(await p.evaluate(b)));
 else if(m==='kapak'){await p.evaluate(async([t,js])=>{await renderAt(t);const a=document.querySelector('#alt');if(a)a.style.display='none';eval(js)},[+a,process.env.KJS||'']);fs.writeFileSync(b,await ck(94))}
 else if(m==='stills'){const d=fs.mkdtempSync('/tmp/st');let i=0;const T=a.split(',');for(const t of T){await p.evaluate(t=>renderAt(t),+t);fs.writeFileSync(`${d}/${String(i++).padStart(3,'0')}.jpg`,await ck(90))}
  const n=+c||Math.min(6,T.length);await new Promise(o=>spawn('ffmpeg',['-v','error','-y','-i',d+'/%03d.jpg','-vf',`scale=${T.length==1?1080:360}:-1,tile=${n}x${Math.ceil(T.length/n)}`,'-frames:v','1',b],{stdio:'inherit'}).on('close',o));fs.rmSync(d,{recursive:true})}
