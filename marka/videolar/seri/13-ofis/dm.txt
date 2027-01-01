@@ -1,10 +1,8 @@
+(YENİ DOSYA Drive'a yüklendikten ve Claude'da denendikten SONRA kullan)
 Selam, ofisin hazır 👇
 https://drive.google.com/uc?export=download&id=1u2zRDm-X7JouzvhHFPoxJWHPhVbgwIR9
 
-1. Linki bilgisayardan aç, dosya iner. Çift tıkla, ofis açılır.
-2. "Ofisin adını ve ekibi değiştir" yazısına bas, kendi ekibini yaz.
-3. Emrini yaz, "Ekibe ver"e bas. Emir kopyalanır.
-4. claude.ai'ye yapıştır, işi Claude yapar.
-5. Cevabı ofise yapıştır, "Bitti"ye bas.
+1. Linke bilgisayardan bas, inen dosyaya çift tıkla. Ofis açılır.
+2. Ne istediğini yaz, "Ekibe ver"e bas. Claude yazınla birlikte açılır, orada Gönder'e bas.
 
-Takılırsan buraya yaz.
+Claude hesabın yoksa ücretsiz aç. Takılırsan buraya yaz.

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telve Kahve Evi | Kavrum, demleme, sohbet</title>
+<meta name="description" content="Telve Kahve Evi: közde Türk kahvesi, nitelikli filtre kahve ve günlük tatlılar.">
+<style>
+:root{--krem:#f4ecdf;--kagit:#fbf7f0;--koyu:#241610;--kahve:#6b3f26;--bakir:#c06a2c;--yesil:#2f5d46;--cizgi:#24161022}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--krem);color:var(--koyu)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.1;font-weight:700}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:10px}
+a{color:inherit;text-decoration:none}
+.sar{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#f4ecdfee;backdrop-filter:blur(8px);border-bottom:1px solid var(--cizgi)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font:700 26px Georgia,serif}.logo span{color:var(--bakir)}
+.menu{display:flex;gap:26px;font-size:15px}
+.menu a:hover{color:var(--bakir)}
+.btn{display:inline-block;background:var(--koyu);color:var(--kagit);border:2px solid var(--koyu);border-radius:40px;padding:12px 24px;font:600 15px system-ui,sans-serif;cursor:pointer}
+.btn:hover{background:var(--bakir);border-color:var(--bakir)}
+.btn.bos{background:transparent;color:var(--koyu)}.btn.bos:hover{background:var(--koyu);color:var(--kagit)}
+:focus-visible{outline:3px solid var(--bakir);outline-offset:3px}
+.kahraman{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:70px 0 90px}
+h1{font-size:clamp(42px,7vw,82px);letter-spacing:-1.5px}
+h1 em{color:var(--bakir)}
+.kahraman p{font-size:20px;max-width:32em;margin:22px 0 30px;color:var(--kahve)}
+.butonlar{display:flex;gap:12px;flex-wrap:wrap}
+.durum{display:inline-flex;align-items:center;gap:8px;font-size:14px;border:1px solid var(--cizgi);border-radius:30px;padding:6px 14px;background:var(--kagit);margin-bottom:22px}
+.durum i{width:9px;height:9px;border-radius:50%;background:#b3402f}.durum.acik i{background:#2e9e5b}
+.fincan{width:100%;max-width:420px;margin:auto;display:block}
+.buhar path{fill:none;stroke:var(--kahve);stroke-width:5;stroke-linecap:round;opacity:0;animation:tut 3.6s ease-in-out infinite}
+.buhar path:nth-child(2){animation-delay:1.1s}.buhar path:nth-child(3){animation-delay:2.2s}
+@keyframes tut{0%{opacity:0;transform:translateY(20px)}40%{opacity:.4}100%{opacity:0;transform:translateY(-26px)}}
+section{padding:80px 0}
+.alt{color:var(--kahve);margin-bottom:34px;max-width:36em}
+#menu{background:var(--kagit)}
+.sekmeler{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.sekmeler button{border:1px solid var(--cizgi);background:transparent;border-radius:30px;padding:9px 20px;font:inherit;font-size:15px;cursor:pointer;color:var(--koyu)}
+.sekmeler button[aria-pressed=true]{background:var(--koyu);color:var(--kagit)}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 48px}
+.urun{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:18px 0;border-bottom:1px dashed #24161040}
+.urun h3{font-size:21px}.urun small{display:block;color:var(--kahve);font-size:14px}
+.fiyat{font-weight:700;white-space:nowrap}
+.ekle{width:38px;height:38px;border-radius:50%;border:2px solid var(--bakir);background:transparent;color:var(--bakir);font-size:22px;cursor:pointer}
+.ekle:hover{background:var(--bakir);color:#fff}
+#sec{background:var(--yesil);color:var(--kagit)}#sec .alt{color:#f4ecdfcc}
+.soru{margin-bottom:20px}.soru b{display:block;margin-bottom:8px}
+.soru button{margin:0 8px 8px 0;padding:10px 20px;border-radius:30px;border:1px solid #fbf7f066;background:transparent;color:var(--kagit);font:inherit;font-size:15px;cursor:pointer}
+.soru button[aria-pressed=true]{background:var(--kagit);color:var(--yesil);font-weight:700}
+.sonuc{background:var(--kagit);color:var(--koyu);border-radius:18px;padding:26px 30px;max-width:520px;margin-top:10px}
+.sonuc h3{font-size:30px;color:var(--bakir);margin-bottom:6px}
+.uclu{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.kart{background:var(--kagit);border-radius:18px;padding:30px;border:1px solid var(--cizgi)}
+.kart span{font:italic 44px Georgia,serif;color:var(--bakir)}
+.kart h3{font-size:23px;margin:6px 0 8px}
+#ziyaret{background:var(--koyu);color:var(--krem)}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+table{width:100%;border-collapse:collapse}td{padding:12px 0;border-bottom:1px solid #f4ecdf26}td:last-child{text-align:right}
+tr.bugun{color:#f0a55f;font-weight:700}
+#ziyaret .btn{background:var(--krem);color:var(--koyu);border-color:var(--krem);margin-top:22px}
+footer{background:var(--koyu);color:#f4ecdf99;font-size:14px;padding:24px 0 110px;border-top:1px solid #f4ecdf26}
+.sepet{position:fixed;right:18px;bottom:18px;z-index:20;box-shadow:0 10px 30px #0005}
+dialog{margin:auto;border:0;border-radius:20px;padding:28px;width:min(440px,92%);background:var(--kagit);color:var(--koyu)}
+dialog::backdrop{background:#0008}
+.satir{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--cizgi)}
+.satir button{width:30px;height:30px;border-radius:50%;border:1px solid var(--cizgi);background:transparent;cursor:pointer}
+.toplam{display:flex;justify-content:space-between;font-weight:700;font-size:20px;margin:16px 0}
+@media(max-width:800px){
+ .menu{display:none}
+ .kahraman,.iki,.uclu{grid-template-columns:1fr}
+ .kahraman{padding-top:40px}.fincan{max-width:300px}
+ .liste{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.buhar path{opacity:.35}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="sar">
+    <a class="logo" href="#">Telve<span>.</span></a>
+    <div class="menu">
+      <a href="#menu">Menü</a><a href="#sec">Kahveni bul</a><a href="#hikaye">Nasıl demliyoruz</a><a href="#ziyaret">Ziyaret</a>
+    </div>
+    <a class="btn" href="#menu">Sipariş hazırla</a>
+  </nav>
+</header>
+
+<main>
+<div class="sar kahraman">
+  <div>
+    <div class="durum" id="durum"><i></i><b id="durumYazi">Saatlerimiz aşağıda</b></div>
+    <h1>Acele etmeyen <em>kahve.</em></h1>
+    <p>Közde pişen Türk kahvesi, elde demlenen filtre ve fırından yeni çıkan tatlılar. Otur, bir yudum al, gerisi bekler.</p>
+    <div class="butonlar">
+      <a class="btn" href="#menu">Menüye bak</a>
+      <a class="btn bos" href="#ziyaret">Bizi bul</a>
+    </div>
+  </div>
+  <svg class="fincan" viewBox="0 0 400 400" role="img" aria-label="Dumanı tüten bir fincan kahve">
+    <circle cx="200" cy="215" r="170" fill="#e8d5bc"/>
+    <g class="buhar"><path d="M155 140c-22-26 22-42 0-76"/><path d="M200 130c-22-28 22-46 0-82"/><path d="M245 140c-22-26 22-42 0-76"/></g>
+    <ellipse cx="200" cy="320" rx="135" ry="24" fill="#c06a2c"/>
+    <path d="M290 200c62-8 60 74-16 76" fill="none" stroke="#241610" stroke-width="18"/>
+    <path d="M100 178h200c0 90-40 142-100 142s-100-52-100-142z" fill="#241610"/>
+    <ellipse cx="200" cy="178" rx="100" ry="22" fill="#fbf7f0"/>
+    <ellipse cx="200" cy="180" rx="84" ry="15" fill="#6b3f26"/>
+    <path d="M165 181c14-10 30 8 46-1s22-3 24 1" fill="none" stroke="#d9a066" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<section id="menu">
+  <div class="sar">
+    <h2>Menü</h2>
+    <p class="alt">Artıya basıp siparişini biriktir, kasada ekranını göstermen yeter.</p>
+    <div class="sekmeler" id="sekmeler"></div>
+    <div class="liste" id="liste"></div>
+  </div>
+</section>
+
+<section id="sec">
+  <div class="sar">
+    <h2>Bugün hangi kahve senlik?</h2>
+    <p class="alt">İki soru, tek öneri.</p>
+    <div class="soru" data-s="isi"><b>Nasıl içersin?</b><button data-v="sicak" aria-pressed="true">Sıcak</button><button data-v="soguk" aria-pressed="false">Soğuk</button></div>
+    <div class="soru" data-s="tat"><b>Canın ne çekiyor?</b><button data-v="sert" aria-pressed="true">Sert ve yoğun</button><button data-v="sutlu" aria-pressed="false">Sütlü ve yumuşak</button><button data-v="ferah" aria-pressed="false">Hafif ve meyvemsi</button></div>
+    <div class="sonuc" aria-live="polite"><h3 id="oAd"></h3><p id="oNot"></p><button class="btn" id="oEkle" style="margin-top:16px">Siparişe ekle</button></div>
+  </div>
+</section>
+
+<section id="hikaye">
+  <div class="sar">
+    <h2>Fincana kadar üç durak</h2>
+    <p class="alt">İyi kahvenin sırrı yok, özeni var.</p>
+    <div class="uclu">
+      <div class="kart"><span>1</span><h3>Küçük partide kavrum</h3><p>Çekirdeği az az kavuruyoruz ki rafta beklemesin, aroması fincanda kalsın.</p></div>
+      <div class="kart"><span>2</span><h3>Siparişte öğütüm</h3><p>Öğütülmüş kahve hızla bayatlar. Değirmen sen söyleyince çalışır.</p></div>
+      <div class="kart"><span>3</span><h3>Sabırla demleme</h3><p>Türk kahvesi közde ağır ağır, filtre ise elde ve tartıyla demlenir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ziyaret">
+  <div class="sar iki">
+    <div>
+      <h2>Bir kahveye bekleriz</h2>
+      <p>Örnek Mahallesi, Kahveci Sokak No: 12<br>İstanbul</p>
+      <p style="margin-top:10px">0 (212) 000 00 00</p>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kahveci+Sokak+%C4%B0stanbul">Yol tarifi al</a>
+    </div>
+    <table id="saatler"></table>
+  </div>
+</section>
+</main>
+
+<footer><div class="sar">Telve Kahve Evi. Bu sayfadaki isim, adres, telefon, saat ve fiyatlar örnektir.</div></footer>
+
+<button class="btn sepet" id="sepetBtn" hidden></button>
+<dialog id="pencere" aria-labelledby="pBaslik">
+  <h2 id="pBaslik" style="font-size:30px">Siparişin</h2>
+  <div id="satirlar"></div>
+  <div class="toplam"><span>Toplam</span><span id="toplam"></span></div>
+  <p style="font-size:14px;margin-bottom:16px">Bu ekranı kasada göster. Online ödeme alınmaz.</p>
+  <form method="dialog"><button class="btn">Kapat</button></form>
+</dialog>
+
+<script>
+const URUNLER=[
+ ["Türk kahvesi","Közde, yanında lokum ve su",90,"Sıcak"],
+ ["Damla sakızlı Türk kahvesi","Ege usulü, ferah kokulu",105,"Sıcak"],
+ ["Espresso","Tek shot, fındık ve kakao notaları",80,"Sıcak"],
+ ["Flat white","Çift shot, ipeksi süt",135,"Sıcak"],
+ ["Latte","Bol süt, yumuşak içim",140,"Sıcak"],
+ ["V60 filtre","Elde demleme, meyvemsi çekirdek",150,"Sıcak"],
+ ["Cold brew","16 saat soğuk demleme",145,"Soğuk"],
+ ["Buzlu latte","Espresso, soğuk süt, buz",150,"Soğuk"],
+ ["Espresso tonik","Tonik, buz, portakal kabuğu",155,"Soğuk"],
+ ["San Sebastian","Akışkan kıvamlı, günlük",180,"Tatlı"],
+ ["Tarçınlı çörek","Sabah fırından",120,"Tatlı"],
+ ["Fıstıklı kurabiye","Bol Antep fıstıklı",85,"Tatlı"]
+];
+const ONERI={
+ sicak:{sert:["Türk kahvesi","Yoğun, telveli ve ağır ağır içmelik."],sutlu:["Flat white","Kahvesi belirgin, sütü kadife gibi."],ferah:["V60 filtre","Açık gövdeli, meyve notaları öne çıkar."]},
+ soguk:{sert:["Cold brew","Güçlü ama acılığı düşük."],sutlu:["Buzlu latte","Serin, yumuşak, kolay içimli."],ferah:["Espresso tonik","Köpüklü, narenciyeli, yaz gibi."]}
+};
+const $=id=>document.getElementById(id), tl=n=>n.toLocaleString("tr-TR")+" ₺";
+
+// Menü
+let kat="Sıcak";
+function menuCiz(){
+ $("sekmeler").innerHTML=["Sıcak","Soğuk","Tatlı"].map(k=>`<button data-k="${k}" aria-pressed="${k===kat}">${k}</button>`).join("");
+ $("liste").innerHTML=URUNLER.map((u,i)=>u[3]!==kat?"":`<div class="urun"><div><h3>${u[0]}</h3><small>${u[1]}</small></div><span class="fiyat">${tl(u[2])}</span><button class="ekle" data-i="${i}" aria-label="${u[0]} ekle">+</button></div>`).join("");
+}
+$("sekmeler").onclick=e=>{const k=e.target.dataset.k;if(k){kat=k;menuCiz()}};
+
+// Sipariş
+const sepet={};
+function sepetCiz(){
+ const s=Object.entries(sepet), adet=s.reduce((a,[,n])=>a+n,0), top=s.reduce((a,[i,n])=>a+URUNLER[i][2]*n,0);
+ $("sepetBtn").hidden=!adet;
+ $("sepetBtn").textContent=`Siparişin (${adet}) · ${tl(top)}`;
+ $("toplam").textContent=tl(top);
+ $("satirlar").innerHTML=s.map(([i,n])=>`<div class="satir"><span>${URUNLER[i][0]}</span><span><button data-i="${i}" data-d="-1" aria-label="Azalt">−</button> ${n} <button data-i="${i}" data-d="1" aria-label="Artır">+</button></span></div>`).join("")||"<p>Henüz bir şey eklemedin.</p>";
+}
+function ekle(i,d=1){sepet[i]=(sepet[i]||0)+d;if(sepet[i]<1)delete sepet[i];sepetCiz()}
+$("liste").onclick=e=>{const i=e.target.dataset.i;if(i!==undefined)ekle(i)};
+$("satirlar").onclick=e=>{const {i,d}=e.target.dataset;if(d)ekle(i,+d)};
+$("sepetBtn").onclick=()=>$("pencere").showModal();
+
+// Öneri
+const secim={isi:"sicak",tat:"sert"};
+function oneriCiz(){const [ad,not]=ONERI[secim.isi][secim.tat];$("oAd").textContent=ad;$("oNot").textContent=not}
+document.querySelectorAll(".soru").forEach(s=>s.onclick=e=>{
+ if(!e.target.dataset.v)return;
+ secim[s.dataset.s]=e.target.dataset.v;
+ s.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===e.target));
+ oneriCiz();
+});
+$("oEkle").onclick=()=>ekle(URUNLER.findIndex(u=>u[0]===$("oAd").textContent));
+
+// Saatler (İstanbul saatine göre)
+const GUNLER=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const SAAT=[[9,23],[8,22],[8,22],[8,22],[8,22],[8,24],[9,24]];
+const simdi=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Istanbul"}));
+const g=simdi.getDay(), s=simdi.getHours(), yaz=h=>String(h%24).padStart(2,"0")+".00";
+$("saatler").innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===g?"bugun":""}"><td>${GUNLER[i]}</td><td>${yaz(SAAT[i][0])} - ${yaz(SAAT[i][1])}</td></tr>`).join("");
+const acik=s>=SAAT[g][0]&&s<SAAT[g][1];
+$("durum").classList.toggle("acik",acik);
+$("durumYazi").textContent=acik?`Şu an açığız, kapanış ${yaz(SAAT[g][1])}`:`Şu an kapalıyız, açılış ${yaz(SAAT[s<SAAT[g][0]?g:(g+1)%7][0])}`;
+
+menuCiz();sepetCiz();oneriCiz();
+</script>
+</body>
+</html>
