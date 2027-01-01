@@ -14,8 +14,9 @@ const adres = t => { const u = "https://claude.ai/new?q=" + encodeURIComponent(t
 function yazi(kim, karar) { return METIN[kim].replace("{KARAR}", karar.replace(/[«»]/g, '"')); }
 
 const kutu = $("karar"), durum = $("durum"), elle = $("elle"), elleLink = $("elleLink");
-let secili = null, sonKim = "masa";
+const ILKYER = kutu.placeholder; let secili = null, sonKim = "masa";
 async function sor(kim) {
+  if (ICERDE) { if (!ornek) { durum.textContent = "Masa bağlanıyor…"; await Promise.race([hazir, new Promise(c => setTimeout(c, 15000))]); } if (ornek) return masadaSor(kim); }
   const karar = kutu.value.trim();
   if (karar.length < 8) { durum.textContent = "Önce kararını yaz. Örnek: Dükkan açayım mı? 300 bin TL birikimim var."; kutu.focus(); return; }
   depo.yaz("karar", karar);
@@ -33,7 +34,7 @@ $("sor").addEventListener("click", () => sor("masa"));
 $("derin").addEventListener("click", () => { if (secili) sor(secili); });
 $("kapat").addEventListener("click", () => sec(null));
 kutu.value = depo.oku("karar", "");
-kutu.addEventListener("input", () => { if (sahne) sahne.kagit(kutu.value); });
+kutu.addEventListener("input", () => { depo.yaz("karar", kutu.value); if (sahne && !gecmis.length) sahne.kagit(kutu.value); });
 
 function sec(id) {
   secili = id; const k = $("kart");
@@ -44,6 +45,96 @@ function sec(id) {
   $("derin").textContent = u.ad + " ile derin analiz";
   k.style.setProperty("--renk", u.renk); k.hidden = false; if (sahne) sahne.odak(id);
 }
+// ---------- Masanın içinden cevap ----------
+// Sayfa Claude'da açıldıysa (window.claude) soru ve cevap masada kalır. İndirilen dosyada eski yol çalışır: Claude yeni sekmede açılır.
+const ICERDE = !!(window.claude && window.claude.use), cevap = $("cevap");
+let ornek = null; const hazir = ICERDE ? Promise.resolve(window.claude.use("sample")).then(s => (ornek = s || null), () => null) : Promise.resolve(null);
+let gecmis = [], kes = null; // gecmis: {kim, soru, mesaj, cevap}
+const BICIM = "\n\nOutput layout, follow exactly: each heading alone on its own line, in capitals: 1. TUR / HESAPÇI / ŞÜPHECİ / MÜŞTERİ / RAKİP / CESUR / 2. TUR: ÇAPRAZ SORGU (then one line per specialist, \"HESAPÇI: ...\") / HAKEM / KARAR KARTI. No tables. The first sentence of each specialist is under 12 words, because it is shown in a speech balloon.";
+const DEVAM = "\n\n(Kurallar ve yazım düzeni aynı. Eksik bilgileri şimdi aldıysan masayı baştan sona çalıştır. Masa zaten görüş verdiyse yalnız ilgili uzmanlar kendi başlığı altında kısaca cevap versin; görüş değiştiyse KARAR KARTI'nı yeniden yaz.)";
+const HATA = { not_granted: "Claude'a izin verilmedi. Sayfayı yenile, sorunca çıkan kutuda izin ver.", sampling_disabled: "Bu hesapta Claude bu sayfada çalışmıyor.", rate_limited: "Claude kullanım hakkın şimdilik doldu. Bir süre sonra tekrar dene.", session_expired: "Claude oturumun kapanmış. Giriş yapıp tekrar dene.", refused: "Claude bu soruya cevap vermedi. Başka türlü yazıp dene.", empty_completion: "Cevap boş geldi. Biraz kısaltıp tekrar dene." };
+
+function satirlar(m) { return m.replace(/([^\n*\s])[ \t]+(\**Görüşüm:)/g, "$1\n$2").split("\n").map(h => h.replace(/[*#`>]/g, "").replace(/^\s*[-•]\s+/, "• ").trim()); }
+function ayristir(m) {
+  const b = []; let s = null, tur = 1; const ac = o => { s = { satir: [], ...o }; b.push(s); };
+  for (const l of satirlar(m)) {
+    if (!l || /^[-_=]{3,}$/.test(l)) continue;
+    if (/^[12]\. ?TUR/.test(l)) { tur = +l[0]; if (tur === 2) ac({ tip: "sorgu" }); else s = null; continue; }
+    if (/^KARAR KARTI/.test(l)) { ac({ tip: "kart" }); continue; }
+    const y = l.replace(/^• /, ""), u = UZ.find(u => y.startsWith(u.ad) && !/^[\p{L}'’]/u.test(y.slice(u.ad.length)));
+    if (u) { const kalan = y.slice(u.ad.length).replace(/^[\s:.,–—-]+/, "");
+      if (s && s.tip === "sorgu" && u.id !== "hakem") { s.satir.push({ id: u.id, y: kalan }); continue; }
+      ac({ tip: "uzman", id: u.id }); if (kalan) s.satir.push(kalan); continue; }
+    if (s && s.tip === "kart" && !/^(Masanın görüşü|Puan|Neden|En büyük risk|Fikrimi|Yarın|30 gün)/.test(l)) ac({ tip: "dip" });
+    if (!s) ac({ tip: "soru" });
+    if (s.tip === "sorgu" && s.satir.length) s.satir[s.satir.length - 1].y += " " + l; else if (s.tip === "sorgu") s.satir.push({ id: null, y: l }); else s.satir.push(l);
+  }
+  return b;
+}
+const D = (e, c, y) => { const o = document.createElement(e); if (c) o.className = c; if (y != null) o.textContent = y; return o; };
+const uz = id => UZ.find(u => u.id === id), oyBul = s => { const x = s.map(l => /^Görüşüm:\s*(.+)$/.exec(typeof l === "string" ? l : "")).find(Boolean); return x ? x[1].replace(/[.\s]+$/, "") : ""; };
+const oyRenk = o => /KÜÇÜK/.test(o) ? "#f2b33d" : /YAPMA/.test(o) ? "#ff7a70" : "#5fd39a";
+function uzmanKutusu(id, satir, derin) {
+  const u = uz(id), k = D("section", "uk"), bas = D("button", "ub"), oy = oyBul(satir); k.style.setProperty("--renk", u.renk2 || u.renk); bas.append(D("b", "", u.ad), D("span", "", derin ? "Derin analiz" : u.unvan)); bas.addEventListener("click", () => { if (sahne) sahne.odak(id); });
+  if (oy) { const e = D("em", "oy", oy); e.style.background = oyRenk(oy); bas.append(e); }
+  k.append(bas); satir.forEach(l => { if (!/^Görüşüm:/.test(l)) k.append(D("p", derin && /^\d+\. [^a-zçğıöşü]{3}/.test(l) ? "bas" : "", l)); }); return k;
+}
+function kartKutusu(satir) {
+  const k = D("section", "kk"); k.append(D("h2", "", "Karar kartı"));
+  satir.forEach(l => { const i = l.indexOf(":"); if (i < 0) { k.append(D("p", "", l)); return; } const a = l.slice(0, i), d = l.slice(i + 1).trim(); if (/^Masanın/.test(a)) { const v = D("div", "hukum"); v.append(D("span", "", a), D("strong", "", d)); v.style.setProperty("--oy", oyRenk(d)); k.append(v); } else { const r = D("div", "kr"); r.append(D("span", "", a), D("p", "", d)); k.append(r); } }); return k;
+}
+function cevapCiz(yaziliyor) {
+  cevap.querySelectorAll(".tur").forEach(x => x.remove()); const yer = $("cIc");
+  [...gecmis].reverse().forEach((g, n) => { const o = D("div", "tur"); o.append(D("p", "sen", "Sen: " + g.soru));
+    if (g.kim !== "masa") { if (g.cevap) o.append(uzmanKutusu(g.kim, satirlar(g.cevap).filter(l => l && !/^[-_=]{3,}$/.test(l)), true)); }
+    else { const b = ayristir(g.cevap), kart = b.find(x => x.tip === "kart"); if (kart && !(yaziliyor && !n)) o.append(kartKutusu(kart.satir));
+      b.forEach(x => { if (x.tip === "uzman") o.append(uzmanKutusu(x.id, x.satir)); else if (x.tip === "sorgu") { const k = D("section", "uk sorgu"); k.append(D("h3", "", "Birbirlerine itirazları")); x.satir.forEach(s => { const p = D("p"); if (s.id) { const a = D("b", "", uz(s.id).ad + ": "); p.append(a); } p.append(s.y); k.append(p); }); o.append(k); } else if (x.tip === "soru") { const k = D("section", "uk soru"); k.append(D("h3", "", "Masanın sana sözü")); x.satir.forEach(l => k.append(D("p", "", l))); o.append(k); } else if (x.tip === "dip") x.satir.forEach(l => o.append(D("p", "dip", l))); }); }
+    if (g.not) o.append(D("p", "dip", g.not)); yer.append(o); });
+  document.body.classList.toggle("acik", gecmis.some(g => g.cevap));
+}
+function kipAyarla() {
+  const var1 = gecmis.length > 0; $("sor").textContent = kes ? "Durdur" : var1 ? "Gönder" : "Masaya sor"; $("yeni").hidden = !var1 || !!kes;
+  $("etiket").textContent = kes ? "Masa çalışıyor, biraz bekle." : var1 ? "Masaya cevap ver ya da sor." : "Kararın ne? Rakamlarını da yaz, yazmazsan tahmin eder.";
+  kutu.placeholder = var1 ? "Aklına takılanı yaz" : ILKYER;
+}
+const ozet = s => { const oy = oyBul(s), ilk = (s.find(l => typeof l === "string" && !/^Görüşüm:/.test(l)) || "").split(/(?<=[.!?])\s/)[0]; let k = ilk; if (k.length > 78) k = k.slice(0, 78).replace(/\s+\S*$/, "") + "…"; return k + (oy ? " Bence: " + oy + "." : ""); };
+
+async function masadaSor(kim) {
+  if (kes) { kes.abort(); return; }
+  let soru = kutu.value.trim(); const devam = gecmis.length > 0;
+  if (kim !== "masa" && devam && soru.length < 8) soru = gecmis[0].soru;
+  if (soru.length < (devam ? 1 : 8)) { durum.textContent = devam ? "Önce cevabını ya da sorunu yaz." : "Önce kararını yaz. Örnek: Dükkan açayım mı? 300 bin TL birikimim var."; kutu.focus(); return; }
+  const turlar = []; gecmis.forEach(g => { if (g.cevap) turlar.push({ role: "user", content: g.mesaj }, { role: "assistant", content: g.cevap }); });
+  const mesaj = kim !== "masa" ? yazi(kim, soru) : turlar.length ? soru + DEVAM : yazi("masa", soru) + BICIM; turlar.push({ role: "user", content: mesaj });
+  const g = { kim, soru, mesaj, cevap: "" }, ctl = kes = new AbortController(); gecmis.push(g); sec(null); elle.hidden = true; kipAyarla();
+  durum.textContent = kim === "masa" ? "Altısı birden çalışıyor. Cevap 1-2 dakika sürebilir." : uz(kim).ad + " çalışıyor. Cevap 1-2 dakika sürebilir.";
+  if (sahne) sahne.dinle(kim, true); const dedi = new Set();
+  const konustur = (m, son) => { if (kim !== "masa" || !sahne) return; const b = ayristir(m); b.forEach((x, i) => { if (x.tip === "uzman" && x.satir.length && (son || i < b.length - 1) && !dedi.has(x.id)) { dedi.add(x.id); sahne.soyle(x.id, ozet(x.satir)); } }); };
+  let bitisSozu = "", tamam = false;
+  try {
+    const s = await sonuc(turlar, ctl.signal, m => { g.cevap = m; cevapCiz(true); konustur(m, false); });
+    g.cevap = s.text; if (s.truncated) g.not = "Cevap uzun geldi, sonu kesildi. \"Devam et\" yazıp gönderebilirsin."; konustur(s.text, true); tamam = true;
+    const kartVar = kim === "masa" && ayristir(s.text).some(x => x.tip === "kart");
+    if (kim !== "masa") { bitisSozu = "Analizim hazır. Yanılabilirim, son karar senin."; durum.textContent = "Analiz hazır. Yanlış gelen yeri yaz, tekrar baksın."; }
+    else if (kartVar) { bitisSozu = "Görüşümüz hazır. Yanılabiliriz, son karar senin."; durum.textContent = "Karar kartın hazır. Aklına takılanı yaz, masa devam etsin."; }
+    else if (!dedi.size) { bitisSozu = "Önce sana sorularımız var."; durum.textContent = "Masa sana soru sordu. Cevaplarını yaz, Gönder'e bas."; }
+    else { bitisSozu = "Cevabımız hazır. Yanılabiliriz."; durum.textContent = "Cevap hazır. Devam etmek istersen yaz."; }
+    kutu.value = "";
+  } catch (e) {
+    const kod = e && e.code; if (e && e.text) g.cevap = e.text; if (kod === "refused") g.cevap = "";
+    durum.textContent = kod === "cancelled" ? "Durduruldu." : HATA[kod] || "Bağlantı koptu. Tekrar dene.";
+    if (!g.cevap) gecmis.pop(); else g.not = "Cevap yarım kaldı."; kutu.value = soru;
+  }
+  kes = null; cevapCiz(false); cevap.scrollTop = 0; kipAyarla(); sakla(); if (sahne) { sahne.kagit(gecmis.length ? gecmis[0].soru : kutu.value); sahne.bitir(bitisSozu, kim, tamam); }
+}
+const sonuc = (turlar, signal, yaz) => ornek(turlar, { signal, cache: false, onText: ({ text }) => yaz(text) });
+const sakla = () => depo.yaz("gecmis", gecmis.slice(-6));
+if (ICERDE) {
+  document.body.classList.add("icerde"); kutu.maxLength = 2000; $("calisSoz").textContent = "Masa düşünüyor";
+  durum.textContent = "Cevap burada, masada çıkar. Claude ilk seferde izin ister, izin ver.";
+  $("yeni").addEventListener("click", () => { gecmis = []; kutu.value = ""; sakla(); cevapCiz(false); kipAyarla(); durum.textContent = "Yeni kararını yaz."; if (sahne) { sahne.kagit(""); sahne.sus(); } kutu.focus(); });
+}
+
 // 3 boyut açılmazsa da her şey çalışsın diye düz liste
 { const l = $("liste"); UZ.forEach(u => { const b = document.createElement("button"); b.className = "kisi"; b.style.setProperty("--renk", u.renk); const a = document.createElement("b"); a.textContent = u.ad; const s = document.createElement("span"); s.textContent = u.unvan; b.append(a, s); b.addEventListener("click", () => sec(u.id)); l.append(b); }); }
 
@@ -51,6 +142,11 @@ function sec(id) {
 let sahne = null;
 try { sahne = kur(); document.body.classList.add("uc"); } catch (e) { document.body.classList.add("duz"); }
 $("yukleniyor").remove();
+if (ICERDE) { // son konuşma kapanıp açılınca da masada dursun
+  const hot = window.claude.hot; try { hot && hot.snapshot(() => ({ k: kutu.value, g: gecmis.filter(g => g.cevap) })); } catch (e) {}
+  const kur2 = v => { const g = v && v.g || depo.oku("gecmis", []); if (!gecmis.length && Array.isArray(g)) gecmis = g.filter(x => x && typeof x.cevap === "string" && x.cevap && METIN[x.kim]); if (v && v.k) kutu.value = v.k; else if (gecmis.length) kutu.value = ""; cevapCiz(false); kipAyarla(); if (sahne) sahne.kagit(gecmis.length ? gecmis[0].soru : kutu.value); };
+  kur2(hot && hot.data);
+}
 
 function kur() {
   const cv = $("sahne");
@@ -158,21 +254,23 @@ function kur() {
   function odak(id) { odakId = id; if (id) { const p = kisiler[id].g.position; hYaw = clamp(Math.atan2(-(p.x - GOZ.x), -(p.z - GOZ.z)) * 0.8, -YMAX, YMAX); hPit = -0.1; } }
 
   // Soru sorulunca hepsi aynı anda işe koyulur. Sen bu sekmeye dönünce başlarını kaldırırlar.
-  let dT = -1, dKim = null, calis = false, cT = 0, gittin = false, bitti = -1;
-  function dinle(kim) { dT = 0; dKim = kim; calis = true; cT = 0; gittin = document.hidden; bitti = -1; odakId = null; hYaw = 0; hPit = PB; }
-  function bitir() { if (calis) { calis = false; bitti = 0; } }
-  document.addEventListener("visibilitychange", () => { if (document.hidden) gittin = true; else if (calis && gittin && cT > 4) bitir(); });
+  let soz = [], sozT = 0, icte = false, bitSoz = "", bitKim = "hakem"; let dT = -1, dKim = null, calis = false, cT = 0, gittin = false, bitti = -1;
+  function soyle(id, y) { soz.push({ id, y, s: Math.min(6, 2.4 + y.length * 0.035) }); }
+  function sus() { soz = []; sozT = 0; calis = false; bitti = -1; }
+  function dinle(kim, ic = false) { soz = []; sozT = 0; icte = ic; bitSoz = ""; dT = 0; dKim = kim; calis = true; cT = 0; gittin = document.hidden; bitti = -1; odakId = null; hYaw = 0; hPit = PB; }
+  function bitir(y = "", kim = "masa", tamam = true) { if (calis) { calis = false; bitSoz = y; bitKim = kim === "masa" ? "hakem" : kim; bitti = tamam ? 0 : -1; if (!tamam) soz = []; } }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) gittin = true; else if (calis && !icte && gittin && cT > 4) bitir(); });
 
   const balon = $("balon"), calisYazi = $("calisiyor"), ipucu = $("ipucu"); let sonW = 0, sonH = 0, dikey = null;
-  function boyut() { const pn = $("panel").offsetHeight, H = Math.max(240, innerHeight - pn), W = innerWidth; if (W === sonW && H === sonH) return; sonW = W; sonH = H; cv.style.height = H + "px"; r.setSize(W, H, false); kam.aspect = W / H; const yatay = kam.aspect > 1.9 ? 84 : kam.aspect > 1.2 ? 78 : 52; kam.fov = clamp(2 * Math.atan(Math.tan(yatay * Math.PI / 360) / kam.aspect) * 180 / Math.PI, 30, kam.aspect < 1 ? 54 : 62); if (kam.aspect < 1 !== dikey) { dikey = kam.aspect < 1; PB = dikey ? -0.09 : -0.18; hPit = pit = PB; } kam.updateProjectionMatrix(); }
+  function boyut() { const pn = $("panel").offsetHeight, ck = document.body.classList.contains("acik") && !cevap.hidden, yan = ck && innerWidth >= 900, H = Math.max(ck && !yan ? 190 : 240, innerHeight - pn - (ck && !yan ? cevap.offsetHeight : 0)), W = innerWidth - (yan ? cevap.offsetWidth : 0); if (ck && !yan) cevap.style.bottom = pn + "px"; else cevap.style.bottom = ""; if (W === sonW && H === sonH) return; sonW = W; sonH = H; cv.style.height = H + "px"; cv.style.width = W + "px"; r.setSize(W, H, false); kam.aspect = W / H; const yatay = kam.aspect > 1.9 ? 84 : kam.aspect > 1.2 ? 78 : 52; kam.fov = clamp(2 * Math.atan(Math.tan(yatay * Math.PI / 360) / kam.aspect) * 180 / Math.PI, 30, kam.aspect < 1 ? 54 : 62); if (kam.aspect < 1 !== dikey) { dikey = kam.aspect < 1; PB = dikey ? -0.09 : -0.18; hPit = pit = PB; } kam.updateProjectionMatrix(); }
   boyut();
 
   const saat = new THREE.Clock(), v3 = new THREE.Vector3(), q = new THREE.Quaternion(), pq = new THREE.Quaternion(), q0 = new THREE.Quaternion(), m4 = new THREE.Matrix4(), hb = new THREE.Vector3(), ADIM = 1.5, UST = new THREE.Vector3(0, 1, 0), el = new THREE.Vector3();
   let t = 0; const ilerle = dt => { boyut(); t += dt;
     yaw += (hYaw - yaw) * Math.min(1, dt * 5); pit += (hPit - pit) * Math.min(1, dt * 5);
     kam.position.set(Math.sin(t * 0.45) * 0.008, GOZ.y + Math.sin(t * 1.05) * 0.005, GOZ.z); kam.rotation.set(pit, yaw + Math.sin(t * 0.21) * 0.01, 0, "YXZ"); kam.updateMatrixWorld(); benKur(t);
-    if (dT >= 0) dT += dt; if (calis) { cT += dt; if (cT > 240) bitir(); } if (bitti >= 0) { bitti += dt; if (bitti > 9) bitti = -1; }
-    const sira = dKim === "masa" ? UZ.map(x => x.id) : [dKim], sn = dT - 1.2; let konusan = null; if (calis && sn >= 0 && sn < sira.length * ADIM) konusan = sira[Math.floor(sn / ADIM)];
+    if (dT >= 0) dT += dt; if (calis) { cT += dt; if (cT > 240 && !icte) bitir(); } if (soz.length) { sozT += dt; if (sozT > soz[0].s) { soz.shift(); sozT = 0; } } else if (bitti >= 0) { bitti += dt; if (bitti > 9) bitti = -1; }
+    const sira = dKim === "masa" ? UZ.map(x => x.id) : [dKim], sn = icte && dT > 1.2 ? (dT - 1.2) % (sira.length * ADIM + 5) : dT - 1.2; let konusan = null; if (soz.length) konusan = soz[0].id; else if (calis && sn >= 0 && sn < sira.length * ADIM) konusan = sira[Math.floor(sn / ADIM)];
     ec.offset.y = -Math.floor(t * 5) * 0.0416;
     for (const id in kisiler) { const k = kisiler[id], u = k.u, isde = calis && (dKim === "masa" || dKim === id), ko = id === konusan, f = k.faz;
       k.is += ((isde ? 1 : 0) - k.is) * Math.min(1, dt * 4.5); k.konus += ((ko ? 1 : 0) - k.konus) * Math.min(1, dt * 8); const w = k.is;
@@ -195,7 +293,7 @@ function kur() {
       if (k.ekran) k.ekran.material = w > 0.3 ? ekranM : kapali;
       if (k.sayfa) { const c = (t * 0.22 + f) % 1; k.sayfa.rotation.z = w > 0.6 && c > 0.02 && c < 0.3 ? -Math.sin((c - 0.02) / 0.28 * Math.PI) * 1.25 : 0; } }
     let bId = null, bS = "";
-    if (calis && dT >= 0 && dT < 1.2) { bId = dKim === "masa" ? "hakem" : dKim; bS = "Aldık, çalışıyoruz."; } else if (konusan) { bId = konusan; bS = kisiler[konusan].u.is; } else if (bitti >= 0) { bId = "hakem"; bS = "Cevabın Claude sekmesinde. Yanılabiliriz, son karar senin."; } else if (!calis && odakId) { bId = odakId; bS = kisiler[odakId].u.soz; }
+    if (calis && dT >= 0 && dT < 1.2) { bId = dKim === "masa" ? "hakem" : dKim; bS = "Aldık, çalışıyoruz."; } else if (konusan) { bId = konusan; bS = soz.length ? soz[0].y : kisiler[konusan].u.is; } else if (bitti >= 0) { bId = bitKim; bS = bitSoz || "Cevabın Claude sekmesinde. Yanılabiliriz, son karar senin."; } else if (!calis && odakId) { bId = odakId; bS = kisiler[odakId].u.soz; }
     calisYazi.hidden = !(calis && dT > 1.2); ipucu.style.visibility = calis ? "hidden" : "";
     let gor = false; if (bId) { const k = kisiler[bId]; v3.copy(k.basYer); v3.y += 0.25; v3.project(kam); if (v3.z < 1 && Math.abs(v3.x) < 1.1) { const yr = Math.min(132, sonW / 2); balon.style.transform = `translate(${clamp((v3.x * 0.5 + 0.5) * sonW, yr, sonW - yr)}px,${Math.max(balon.offsetHeight + 8, (-v3.y * 0.5 + 0.5) * sonH)}px) translate(-50%,-100%)`; if (balon.textContent !== bS) balon.textContent = bS; balon.style.borderColor = k.u.renk2 || k.u.renk; gor = true; } } balon.hidden = !gor;
   };
@@ -206,5 +304,5 @@ function kur() {
     if (!window.__dur) requestAnimationFrame(kare); }
   ilerle(0.016); r.render(sc, kam); requestAnimationFrame(kare);
   window.__masa = { THREE, sc, r, kisiler, kam, GOZ, bak: (y, p) => { hYaw = yaw = y; hPit = pit = p; }, dinle, bitir, ilerle, ciz: () => r.render(sc, kam), atla: s => { for (let i = 0; i < s * 30; i++) ilerle(1 / 30); r.render(sc, kam); } };
-  return { odak, dinle, kagit };
+  return { odak, dinle, kagit, soyle, bitir, sus };
 }

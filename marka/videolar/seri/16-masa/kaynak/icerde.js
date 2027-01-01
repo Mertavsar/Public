@@ -1,0 +1,24 @@
+// node icerde.js pc|tel|duz cevap.md : Claude içinde açılmış gibi sınar (sahte sample). Cevap dosyasını akıtır.
+const {chromium}=require('playwright'),fs=require('fs');const kip=process.argv[2],M=fs.readFileSync(process.argv[3],'utf8'),OUT=process.env.OUT||'/tmp';(async()=>{
+const b=await chromium.launch({args:kip==='duz'?['--disable-gpu','--disable-3d-apis']:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const tel=kip!=='pc';
+const c=await b.newContext({offline:true,viewport:tel?{width:390,height:844}:{width:1366,height:768}});const p=await c.newPage();p.setDefaultTimeout(15000);const s=[],hata=[];let dis=0;const T=(a,v)=>s.push((v?'TAMAM ':'KALDI ')+a);p.on('pageerror',e=>hata.push(e.message));p.on('request',r=>{if(!/^(file|blob|data):/.test(r.url()))dis++});
+await p.addInitScript(()=>{window.__cagri=[];window.__ac=0;window.open=()=>{window.__ac++};window.claude={use:async n=>n!=='sample'?null:(t,o)=>new Promise((ok,no)=>{window.__cagri.push(t);window.__ok=ok;window.__no=no;window.__yaz=x=>o.onText({text:x,delta:x});o.signal.addEventListener('abort',()=>no({code:'cancelled'}))})}});
+await p.goto('file://'+require('path').resolve(__dirname,'../karar-masasi.html'));await p.waitForFunction(()=>!document.getElementById('yukleniyor'),null,{timeout:30000});
+const d=()=>p.textContent('#durum'),q=()=>p.evaluate(()=>__cagri.at(-1)),cek=async n=>{if(kip!=='duz')await p.evaluate(()=>{__masa.ilerle(.03);__masa.ciz()});await p.screenshot({path:`${OUT}/ic-${kip}-${n}.png`,timeout:40000})},git=x=>kip==='duz'?0:p.evaluate(x=>__masa.atla(x),x);
+await p.evaluate(()=>{window.__dur=1});
+T('izin yazısı',/izin/.test(await d()));await p.click('#sor');T('boşta uyarır',/Önce kararını/.test(await d()));
+await p.fill('#karar','Kadıköy\'de kahve dükkanı açayım mı? 600 bin TL birikimim var, kira 45 bin TL.');await p.click('#sor');await p.waitForFunction(()=>__cagri.length===1);
+T('soru Claude\'a gitti',(await q())[0].content.includes('Kadıköy')&&(await q())[0].content.includes('Output layout'));T('sekme açılmaz',(await p.evaluate(()=>__ac))===0);T('düğme Durdur',(await p.textContent('#sor'))==='Durdur');
+await git(6);if(kip!=='duz')T('altısı birden çalışır',await p.evaluate(()=>Object.values(__masa.kisiler).every(k=>k.is>.9)));await cek(1);
+await git(60);if(kip!=='duz')T('uzun düşünmede de çalışır',await p.evaluate(()=>Object.values(__masa.kisiler).every(k=>k.is>.9)));
+const ara=M.indexOf('MÜŞTERİ',M.indexOf('ŞÜPHECİ'));await p.evaluate(x=>__yaz(x),M.slice(0,ara+40));await git(1);await cek(2);if(kip!=='duz')T('cevap gelince uzman konuşur',(await p.textContent('#balon')).length>12);
+await p.evaluate(x=>{__yaz(x);__ok({text:x,truncated:false})},M);await p.waitForFunction(()=>document.querySelector('.kk'));await git(1);await cek(3);
+T('karar kartı hükümlü',/YAP|DENE/.test(await p.textContent('.hukum strong')));T('6 uzman kutusu',(await p.locator('.uk .ub').count())===6);T('5 oy',(await p.locator('.oy').count())===5);T('itirazlar 5 satır',(await p.locator('.sorgu p').count())===5);T('uyarı cümlesi',/Bu bir görüş, kesin değil/.test(await p.textContent('#cevap')));
+await git(45);if(kip!=='duz')T('iş bitince durur',await p.evaluate(()=>Object.values(__masa.kisiler).every(k=>k.is<.1)));
+await p.fill('#karar','Kira 20 bin olursa?');await p.click('#sor');await p.waitForFunction(()=>__cagri.length===2);T('devamda eski konuşma gider',(await q()).length===3);await p.click('#sor');await p.waitForFunction(()=>/Durduruldu/.test(document.getElementById('durum').textContent));T('Durdur çalışır, yazı kalır',(await p.inputValue('#karar'))==='Kira 20 bin olursa?');
+await p.click('#sor');await p.waitForFunction(()=>__cagri.length===3);await p.evaluate(()=>__no({code:'rate_limited'}));await p.waitForFunction(()=>/hakkın/.test(document.getElementById('durum').textContent));T('hak bitince söyler',1);
+if(kip!=='duz')await p.evaluate(()=>{document.querySelector('.ub').click()});
+await p.click('#yeni');T('yeni karar temizler',(await p.locator('.tur').count())===0);await p.fill('#karar','Araba alayım mı sence?');await p.click('#sor');await p.waitForFunction(()=>__cagri.length===4);await p.evaluate(()=>__ok({text:'1. Kaç TL birikimin var?\n2. Kredi çekecek misin?',truncated:false}));await p.waitForFunction(()=>document.querySelector('.soru'));T('soru sorunca cevap ister',/soru sordu/.test(await d()));await git(1);await cek(4);
+T('yana taşma yok',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));T('dışarı istek yok',!dis);
+await p.reload();await p.waitForFunction(()=>!document.getElementById('yukleniyor'));T('yenileyince konuşma durur',(await p.locator('.tur').count())===1);T('hata yok '+hata.join('|').slice(0,300),!hata.length);
+console.log('== '+kip+'\n'+s.join('\n'));await b.close()})().catch(e=>{console.log('== '+kip+' COKTU '+e.message.slice(0,500));process.exit(1)})

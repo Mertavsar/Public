@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Karar Masası</title>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Karar Masası</title><meta name="claude:search" content="Karar Masası: Türkçe, 3 boyutlu bir karar danışma sayfası. Kişi toplantı masasında oturur, kararını yazar, altı yapay zeka uzmanı (hesap, risk, müşteri, rakip, fırsat, hakem) konuyu her açıdan tartışır ve sonunda bir karar kartı çıkar. Decision council, board of advisors.">
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#14121c;color:#eef1ff;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
 #sahne{position:fixed;left:0;top:0;width:100%;height:60%;display:block;touch-action:none;cursor:grab}
@@ -29,6 +29,17 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;font-weight:800}
 #liste{display:none}body.duz #liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:74px 14px 260px}
 .kisi{background:#141b33;border-left:5px solid var(--renk);color:#fff;text-align:left;padding:10px 12px;border-radius:10px}.kisi span{display:block;font-weight:500;font-size:12.5px;color:#b9c0dc}
 #yukleniyor{position:fixed;inset:0;display:grid;place-items:center;background:#0b1020;font-weight:700}
+.ust2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#yeni{background:none;color:#ffd98a;font-size:14px;padding:6px 4px;white-space:nowrap;text-decoration:underline}
+#cevap{display:none;position:fixed;right:0;top:0;bottom:0;width:430px;overflow-y:auto;background:#1b1826;border-left:2px solid #d0a158;padding:16px 16px 28px;overscroll-behavior:contain}
+body.acik #cevap{display:block}#cevap p{margin:6px 0 0;font-size:15px;line-height:1.5;color:#e3e6f6;overflow-wrap:anywhere}#cevap .sen{margin:0 0 10px;color:#b9b3c9;font-size:14px}
+.tur+.tur{margin-top:26px;padding-top:18px;border-top:1px solid #ffffff2e}.uk{padding:12px 0 14px;border-top:1px solid #ffffff1c}.uk h3{margin:0;font-size:16px}.soru{background:#2a2438;border:0;border-radius:12px;padding:14px}
+.ub{display:flex;align-items:center;gap:8px;width:100%;background:none;color:#fff;text-align:left;padding:2px 0;border-radius:6px}.ub::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--renk);border:2px solid #ffffff90;flex:none}.ub b{font-size:16px}.ub span{font-weight:500;font-size:13px;color:#b9c0dc;flex:1}
+.oy{font-style:normal;font-size:13px;color:#14121c;border-radius:6px;padding:2px 8px;white-space:nowrap}#cevap p.bas{font-weight:800;margin-top:12px;color:#fff}#cevap p.dip{font-size:13.5px;color:#b9b3c9}
+.kk{background:#f6efe2;color:#221c16;border-radius:14px;padding:16px;margin:0 0 14px}.kk h2{margin:0 0 8px;font-size:15px;font-weight:700}.hukum{background:var(--oy);border-radius:10px;padding:10px 12px;margin-bottom:6px}.hukum span{display:block;font-size:13px}.hukum strong{font-size:25px;line-height:1.1}.kr{padding:8px 0;border-top:1px solid #221c1622}.kr span{font-size:13px;color:#6b5b49}#cevap .kr p,#cevap .kk>p{margin:0;color:#221c16;font-weight:600}
+@media (min-width:900px){body.acik #panel,body.acik #ust{right:430px}body.acik #calisiyor,body.acik #kart{right:444px}}
+@media (max-width:899px){#cevap{top:auto;width:100%;height:42vh;border-left:0;border-top:2px solid #d0a158}body.acik #uyari,body.acik #calisiyor{display:none}body.acik textarea{height:48px}}
+@media (max-width:560px){body.acik .sat{flex-wrap:nowrap}body.acik #sor{width:auto;padding:12px 14px}}
+body.duz.acik #cevap{position:static;width:auto;height:auto;padding-bottom:230px}body.duz.acik #liste{padding-bottom:14px}body.duz.acik #panel,body.duz.acik #ust{right:0}
 [hidden]{display:none!important}
 @media (max-width:560px){#calisiyor{top:56px;font-size:12.5px;padding:6px 12px}#sor{padding:12px 0}#ust p{display:none}#ipucu{display:none}#ust h1{font-size:18px}textarea{height:62px}.sat{flex-wrap:wrap}#sor{width:100%}#kart{top:56px;right:14px;padding:10px 12px}#kart ul,#kart .s{display:none}}
 </style></head><body>
@@ -36,10 +47,11 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;font-weight:800}
 <div id="ust"><div><h1>Karar Masası</h1><p>Masada sen oturuyorsun. Bir uzmana dokun, ne yaptığını söylesin.</p></div><div id="ipucu">Sağa sola bakmak için sürükle</div></div>
 <div id="liste"></div>
 <div id="balon" hidden></div>
-<div id="calisiyor" hidden>Masa çalışıyor. Cevap Claude sekmesinde<i></i><i></i><i></i></div>
+<div id="calisiyor" hidden><span id="calisSoz">Masa çalışıyor. Cevap Claude sekmesinde</span><i></i><i></i><i></i></div>
 <div id="kart" hidden><button id="kapat" aria-label="Kapat">×</button><h2 id="kAd"></h2><div class="u" id="kUnvan"></div><p class="s" id="kSoz"></p><ul id="kBakar"></ul><button id="derin"></button></div>
+<div id="cevap" tabindex="0" aria-label="Masanın cevabı"><div id="cIc"></div></div>
 <div id="panel"><div id="ic">
-<label for="karar">Kararın ne? Rakamlarını da yaz, yazmazsan tahmin eder.</label>
+<div class="ust2"><label for="karar" id="etiket">Kararın ne? Rakamlarını da yaz, yazmazsan tahmin eder.</label><button id="yeni" hidden>Yeni karar</button></div>
 <div class="sat"><textarea id="karar" maxlength="600" placeholder="Örnek: Dükkan açayım mı? 300 bin TL birikimim var, kira 25 bin TL, şu an maaşlı çalışıyorum."></textarea><button id="sor">Masaya sor</button></div>
 <div id="durum" role="status">Basınca Claude yeni sekmede açılır, orada Gönder'e bas. Ücretsiz Claude hesabı gerekir.</div><div id="elle" hidden>Açılmadıysa: <a id="elleLink" target="_blank" rel="noopener">Claude'da aç</a></div>
 <div id="uyari">Masa yanılabilir. Söyledikleri görüştür, garanti değildir. Rakamları kendin doğrula, son karar senin.</div>
