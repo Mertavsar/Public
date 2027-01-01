@@ -1,0 +1,17 @@
+[confident] Markan mı var? Ürününü böyle tanıtmak ister misin?
+[mischievously] Bu vapuru kimse çekmedi! Kamera yok, deniz yok... vapur bile yok.
+[disappointed] Ama Claude'a yazınca sana önce bunu veriyor. Oyuncak gibi.
+[serious] "Daha gerçekçi yap" yazma. Onun yerine şu sekiz şeyi iste.
+[clear] Bir: gerçek ölçülerini yaz, ona göre kur.
+İki: boyası solsun, pas aksın.
+[disappointed] Ama deniz hâlâ plastik gibi!
+[clear] Üç: su dalgalansın, vapuru yansıtsın.
+Dört: arkasına Boğaz'ı kur.
+Beş: gün batımının rengi her yere vursun.
+[calm] Altı: uzaklar puslansın, bulutlar ışık alsın.
+[excited] Yedi: yolcular, martılar, duman!
+[clear] Sekiz: gerçek kamerayla çekilmiş gibi dursun.
+[impressed] Aynı vapur. Sekiz cümle sonra.
+[whispers] İşin sırrı şu: hepsini birden isteme. Tek tek iste.
+[warmly] Şimdi vapurun yerine kendi ürününü koy. Zeytinyağın, dükkanın... ne satıyorsan.
+[excited] Yoruma MARKA yaz! Cümleleri de, bu vapuru da sana yollayayım.

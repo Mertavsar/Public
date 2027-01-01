@@ -1,0 +1,11 @@
+// node paket.js <s0..s8 klasoru> <cikti.html>   her seyi tek dosyaya gomer, disaridan hicbir sey cekmez
+const fs=require('fs'),path=require('path'),es=require(process.env.ESBUILD||'esbuild');const [,,D,O]=process.argv,K=process.env.KIT||path.resolve(__dirname,'../../../../../.claude/kit/node_modules');
+const ek=['utils/BufferGeometryUtils.js','postprocessing/EffectComposer.js','postprocessing/RenderPass.js','postprocessing/UnrealBloomPass.js','postprocessing/OutputPass.js','postprocessing/ShaderPass.js'];
+const ort={bundle:true,write:false,format:'iife',minify:true,charset:'utf8',target:'es2020',legalComments:'none'};
+const html=[0,1,2,3,4,5,6,7,8].map(i=>fs.readFileSync(`${D}/s${i}.html`,'utf8')),kod=html.map(h=>{const a=h.indexOf('<script type="module">')+22;return h.slice(a,h.indexOf('</script>',a))});
+(async()=>{const uc=(await es.build({...ort,nodePaths:[K],stdin:{contents:`import * as T from 'three';`+ek.map((e,i)=>`import * as E${i} from 'three/addons/${e}';`).join('')+`window.__U={three:T,${ek.map((e,i)=>`'three/addons/${e}':E${i}`).join(',')}};`,resolveDir:K}})).outputFiles[0].text;
+const dis={name:'d',setup(b){b.onResolve({filter:/^three/},a=>({path:a.path,namespace:'u'}));b.onLoad({filter:/.*/,namespace:'u'},a=>{if(a.path!=='three'&&!ek.some(e=>'three/addons/'+e===a.path))throw Error('eksik '+a.path);return{contents:`module.exports=window.__U['${a.path}']`,loader:'js'}})}};
+const sev=[];for(const k of kod)sev.push((await es.build({...ort,stdin:{contents:k,loader:'js'},plugins:[dis]})).outputFiles[0].text);
+const m=fs.readFileSync(__dirname+'/../klasor/CUMLELER.txt','utf8'),bas=m.match(/BAŞLANGIÇ\n(Bana .+)/)[1].replace(/\[[^\]]+\]/,'[NE]'),c=[...m.matchAll(/^(\d)\. ([A-ZÇĞİÖŞÜ]+)\n(.+)$/gm)].map(x=>[x[2][0]+x[2].slice(1).toLocaleLowerCase('tr'),x[3]]);if(c.length!==8||!bas.includes('[NE]'))throw Error('cumle '+c.length);
+const J=x=>JSON.stringify(x).replace(/<\/script/gi,'<\\/script').replace(/<!--/g,'<\\!--');
+const s=fs.readFileSync(__dirname+'/sayfa.html','utf8').replace('/*VERI*/',()=>`var BASLANGIC=${J(bas)},CUMLE=${J(c)},UC=${J(uc)},SEV=${J(sev)};`).replace('<style>','<!-- three.js (MIT) dosyanın içine gömülüdür: threejs.org -->\n<style>');fs.writeFileSync(O,s);console.log(s.length)})().catch(e=>{console.error(e);process.exit(1)});
