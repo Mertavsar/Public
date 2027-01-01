@@ -27,7 +27,7 @@ kur(async()=>{
  const s=i=>S(i),OY=W(11,'fikrini'),H1=W(12,'yap'),H2=W(12,'yapma'),H3=W(12,'küçük'),GR=W(10,'gerçeğinden');
  const buyutec=p=>({x:.085,y:1.245,z:.37,ry:-.35,rx:-1.2,yum:1.15,p}),el5=(p,f=12)=>({x:.24+.05*Math.sin(now*f),y:1.27,z:.25,ry:0,rx:-1.5,p});
  w.YONET=(id,k)=>{const c=gozum,t=now;let y={w:0,konus:0,bak:c};
-  if(t<s(1))return kavga(id);
+  if(t<s(1)){const y=kavga(id),f=kim.indexOf(id)*1.7;y.egil=.16+.13*Math.sin(t*7+f);y.kas=-.007;y.konus=nab(9,f)>.3?1:0;if(id=='hakem'){const e=a=>({x:.24,y:1.12+.13*Math.sin(t*13+a),z:.4,rx:-.9,ry:0,p:1});y.el=[e(0),e(1.2)]}if(id=='supheci')y.el=[salla(1),isaret(1,Math.sin(t*12))];if(id=='musteri')y.el=[salla(1),acik(1,2)];if(id=='musteri'&&t>.5&&t<1.3)y.konus=1;return y}
   if(t<s(3)){if(id!='rakip')return{...kavga(id),konus:0};const d=W(2,'neden');return{w:0,bak:c,kas:-.005,egil:t>d-.1?.3*ss(d-.1,d+.35,t):.1,konus:0,el:[null,isaret(1-ss(s(2),s(2)+.3,t),.4*Math.sin(t*5))]}}
   if(t<s(4)){if(id=='musteri')y.el=[el5(1),null];if(id=='hakem')y.egil=.12;return y}
   if(t<s(5))return y;
@@ -53,6 +53,7 @@ kur(async()=>{
  const SH=[];const c=(t,g,ad='vu',gs=.6)=>{SH.push([t,g]);if(t>0)ses(t-.06,ad,gs)};
  const genis=(u,y=1.72,z=2.5,f=66)=>[V(0,y,lerp(z,z-.3,u)),V(0,1.02,-.6),f];
  c(0,u=>[V(lerp(.14,-.06,u),1.42,lerp(1.62,1.25,ss(0,1,u))),V(0,1.24,-.9),62]);
+ c(W(0,'vermeden')-.02,yak('musteri',-.1,.05,0,50,.2));
  c(W(0,'altı')-.1,yak('hesapci',-.12,.05,0,50,-.2));
  c(W(0,'kavga')-.1,u=>genis(u,1.8,2.45,68),'gum',.5);
  c(s(1),yak('rakip',.1,.35,0,44,.12),'vu',1);
@@ -81,14 +82,17 @@ kur(async()=>{
  const p0=s(6)+.15,p1=s(7)-.45,mr=V(0,0,0);{const a=A.hesapci*Math.PI/180;para.rotation.y=a+Math.PI;const m=yer('hesapci',.44,0);para.position.set(m.x,0,m.z)}
  const PR=()=>{para.visible=now>=s(6)&&now<s(7);D.forEach((g,i)=>{const o=g.userData,n=Math.floor(i/12)<3,x=p0+(p1-p0)*(i%36)/36,q=cl((now-x)/.16);g.visible=n&&q>0;g.position.set(o.x,o.y+(1-q)*(1-q)*.25,o.z-.12);g.rotation.x=0;g.scale.setScalar(1)})};
  const BY=()=>{by.visible=now>=s(7)&&now<s(8);if(!by.visible)return;const e=K.supheci.kollar[1].el;e.updateWorldMatrix(true,false);_q.set(-.002,-.004,.07).applyMatrix4(e.matrixWorld);by.position.copy(_q);_d.copy(gozum).sub(_q);by.rotation.set(0,Math.atan2(_d.x,_d.z),0)};
+ // giriş kavgasında masanın ortasında uçuşan kağıtlar
+ const UC=[],ukm=new T.MeshStandardMaterial({color:'#fffdf7',roughness:.9,side:2});for(let i=0;i<14;i++){const m=new T.Mesh(new T.PlaneGeometry(.13,.18),ukm);m.castShadow=true;M.sc.add(m);UC.push(m)}
+ const UK=()=>UC.forEach((m,i)=>{const t=now-(i%5)*.07+.35,a=i*2.4,r=.18+.5*(i/14);m.visible=t>0&&(now<W(0,'vermeden')-.02||now>=W(0,'kavga')-.1)&&now<s(1);const y=.84+.95*t*Math.exp(-t*.55)*(.5+.5*((i*7)%5)/4)-.16*t*t;m.position.set(Math.sin(a)*r*Math.min(1,.5+t*.4),Math.max(YM+.1,y),Math.cos(a)*r*Math.min(1,.5+t*.4)-.15);m.rotation.set(t*3+i,t*2.2+i*2,t*1.4)});
  // her kare: simülasyonu o ana kadar yürüt, kamerayı kur, çiz
  let adim=-1;FR.push(t=>{const h=Math.round(t*30);if(h<adim)adim=h-1;const cek=t=>{let i=0;SH.forEach((x,j)=>{if(t>=x[0]-1e-3)i=j});const a=SH[i][0],b=SH[i+1]?SH[i+1][0]:Z.dur;return SH[i][1](cl((t-a)/(b-a)),t-a)};while(adim<h){adim++;now=adim/30;gozum.copy(cek(now)[0]);M.ilerle(1/30)}now=t;
-  const n=KG();if(n!==eski){eski=n;M.kagit(n)}PR();BY();const [p,l,fv]=cek(t);
+  const n=KG();if(n!==eski){eski=n;M.kagit(n)}PR();BY();UK();const [p,l,fv]=cek(t);
   const sar=[[.1,1],[H1,.8],[H2,.8],[H3,.9],[OY,.7]].reduce((q,[x,g])=>t>=x&&t<x+.35?q+g*(1-(t-x)/.35):q,0);p.x+=Math.sin(t*95)*.011*sar;p.y+=Math.cos(t*83)*.013*sar;
   kam.position.copy(p);kam.fov=fv;kam.aspect=1080/1920;kam.updateProjectionMatrix();kam.lookAt(l);M.ben.g.visible=p.z>2;M.ciz()});
 
  // ---- yazılar ----
- goster('#bas',0,s(1));tl.fromTo('#bas',{scale:1.1},{scale:1,duration:.3,ease:'power3.out'},0);ses(0,'gum',1.1);ses(.1,'damga',1);
+ goster('#bas',0,s(1));tl.fromTo('#bas',{scale:1.05},{scale:1,duration:.3,ease:'power3.out'},0);ses(0,'gum',1.1);ses(.1,'damga',1);
  const D2=W(3,'danışman')-.08;goster('#y1',s(3),D2);goster('#y2',D2,s(4));[['#y1',s(3)+.45],['#y2',D2+.45]].forEach(([q,a])=>{tl.fromTo(q+' u',{scaleX:0},{scaleX:1,duration:.2},a);ses(a,'kalem',3)});
  goster('#yz',s(4),s(5));pat('#yz',s(4),{dr:0,s:.7,ses:0});
  for(let q=ya;q<yb;q+=.085)ses(q,'kalem',1.2);for(let q=yb+.2;q<s(6)-.1;q+=.11)ses(q,'tik',.7);
