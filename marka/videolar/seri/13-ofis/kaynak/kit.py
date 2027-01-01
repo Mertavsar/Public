@@ -37,7 +37,7 @@ r('''(azS.victim === "safa" ? "Safa" : STAFF[azS.victim].ad) + "'ya laf atıyor"
 r('kafasını kurşuna uzatıyor','kurşun döktürüyor',2);r('"Safa, kafanı yakacaksın"','"Safa, elini yakacaksın"')
 # metinler
 r('Bir çalışana 30 dakika iş gelmezse molaya çıkar. ','İşi biten molaya çıkar. ')
-r('<p class="sub">Emrini yaz, ekibe gönder. İşi Claude sohbette yapar, ilerlemesini yukarıdaki ofiste ve emir listesinde izlersin.</p>','<p class="sub">1. Ne istediğini yaz, "Ekibe ver"e bas. 2. Claude yeni sekmede açılır, yazın hazır durur. Gönder\'e bas, işi o yapar. Claude hesabın yoksa ücretsiz açman yeter.</p>')
+r('<p class="sub">Emrini yaz, ekibe gönder. İşi Claude sohbette yapar, ilerlemesini yukarıdaki ofiste ve emir listesinde izlersin.</p>','<p class="sub">1. Ne istediğini yaz, "Ekibe ver"e bas. 2. Claude yeni sekmede açılır, yazın hazır durur. Gönder\'e bas, işi o yapar. 3. İş bitince buraya dön, Bitti\'ye bas, çalışan molaya çıkar. Claude kırmızı bir uyarı gösterebilir, linkle gelen yazılarda çıkar. Yazı senin yazdığınsa gönder. Claude hesabın yoksa ücretsiz aç.</p>')
 r('<button id="send" type="button" disabled>Ekibe gönder</button></div>','<button id="send" type="button">Ekibe ver</button></div>\n      <details class="ekipAyar" id="ekipAyar"><summary>Ofisin adını ve ekibi değiştir</summary><div id="ayarForm"></div></details>')
 r('Bağlanıyor…</span></div>\n  </header>','Ofis açılıyor…</span></div>\n  </header>');r('class="state">Bağlanıyor…','class="state">')
 r('Örn: Yeni video için üç farklı kapak hazırla','Örn: Dükkanım için 5 gönderi fikri bul')

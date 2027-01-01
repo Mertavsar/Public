@@ -5,4 +5,6 @@ https://drive.google.com/uc?export=download&id=1u2zRDm-X7JouzvhHFPoxJWHPhVbgwIR9
 1. Linke bilgisayardan bas, inen dosyaya çift tıkla. Ofis açılır.
 2. Ne istediğini yaz, "Ekibe ver"e bas. Claude yazınla birlikte açılır, orada Gönder'e bas.
 
+Claude kırmızı bir uyarı gösterebilir, linkle gelen yazılarda çıkar. Kutudaki yazı senin yazdığınsa gönder.
+
 Claude hesabın yoksa ücretsiz aç. Takılırsan buraya yaz.
