@@ -1,9 +1,17 @@
 <!DOCTYPE html><html lang="tr"><meta charset="utf-8"><style>
 @font-face{font-family:IT;font-weight:100 900;src:url(/ortak/font/inter-tight-latin-ext-wght-normal.woff2);unicode-range:U+0100-02FF,U+20BA}
 @font-face{font-family:IT;font-weight:100 900;src:url(/ortak/font/inter-tight-latin-wght-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F}
-*{margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:IT;color:#fff;position:relative}
-img{position:absolute;inset:0;width:1080px;height:1920px;transform-origin:50% 0;transform:scale(1.2)}
-#u{position:absolute;inset:0;background:linear-gradient(#3a1430b0,#3a143088 34%,#3a143000 48%)}
-h1{position:absolute;left:70px;right:60px;top:392px;font-weight:800;font-size:212px;line-height:.92;letter-spacing:-.045em;text-shadow:0 6px 40px #2a0d1ecc}h1 em{font-style:normal;color:#ff6a3c}
-p{position:absolute;left:78px;top:300px;font-weight:700;font-size:62px;letter-spacing:-.02em;color:#ffd9b8}
-</style><img src="/gecici/v/v8/0030.jpg"><div id="u"></div><p>Markan varsa izle</p><h1>Bu vapur<br><em>yok</em></h1><script>document.fonts.ready.then(()=>{window.ready=1})</script></html>
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:IT;color:#fff;position:relative;background:#000}
+img{position:absolute;inset:0;width:1080px;height:1920px;transform-origin:50% 50%}
+.z img{transform:translateY(120px) scale(1.16)}.v img{transform-origin:50% 0;transform:translateY(-10px) scale(1.25)}
+#sol{clip-path:inset(0 50% 0 0)}
+#c{position:absolute;top:850px;bottom:0;left:50%;width:10px;margin-left:-5px;background:#fff;box-shadow:0 0 30px 10px #ffd9a0,0 0 70px 18px #ff8a3d88}
+#u{position:absolute;inset:0;background:linear-gradient(#4a1638e6,#4a1638c0 32%,#4a163800 50%)}
+p{position:absolute;left:0;right:0;text-align:center;top:330px;font-weight:750;font-size:84px;letter-spacing:-.025em;color:#ffd9b8}
+h1{position:absolute;left:0;right:0;text-align:center;top:430px;font-weight:850;line-height:.9;letter-spacing:-.045em;text-shadow:0 6px 40px #2a0d1ecc;white-space:nowrap}h1 em{font-style:normal;color:#ff6a3c}
+</style><body><div id="k"></div><div id="u"></div><p></p><h1></h1><script>
+const H={a:['z','z0/1250','z8/0051','Ürünün için','<em>0</em> kamera<br><em>0</em> çekim',222],b:['v','v0/0260','v8/0030','Markan mı var?','<em>0</em> kamera<br><em>0</em> çekim',222],c:['z','z0/1250','z8/0051','Markan mı var?','Bunu <em>kimse</em><br>çekmedi',190]},q=H[location.hash.slice(1)||'b'];
+const k=document.querySelector('#k');k.className=q[0];k.innerHTML=`<img src="/gecici/v/${q[2]}.jpg"><img id="sol" src="/gecici/v/${q[1]}.jpg"><div id="c"></div>`;
+document.querySelector('p').textContent=q[3];const h=document.querySelector('h1');h.innerHTML=q[4];h.style.fontSize=q[5]+'px';
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode())]).then(()=>{window.ready=1});
+</script></html>
