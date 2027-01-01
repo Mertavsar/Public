@@ -2,7 +2,7 @@ Yoruma OFİS yaz, ofisi sana yollayayım.
 
 Ne işe yarıyor? Sabah bilgisayarın başına oturup günün projesini anlatıyorum. Metin, kurgu, kapak ve ses işlerini Claude yapıyor. Hangi işteyse o çalışan masasına geçiyor, ne yaptığını ofise bakınca görüyorum. Sen de raporunu, ödevini ya da dükkanının işini anlatabilirsin.
 
-Sana gelecek olan: gezebileceğin örnek ofis ve kendi ofisini Claude'a kurdurman için hazır yazı.
+Sana gelecek olan: bilgisayarında açılan ofis dosyası. Çalışanların adını ve görevini değiştir, ne istediğini yaz. Claude yazınla birlikte açılır, Gönder'e basarsın, işi o yapar.
 
 Bilmen gereken: Çalışanlara maaş yok ama Claude için ücretli üyelik gerekebilir. Altı ayrı yapay zeka yok, hepsi tek bir Claude. İşi sohbette yapıyor, ofis onu gösteriyor. Görüntüler ofisin kendi sayfasından, eski işler videoda yeniden oynatıldı.
 

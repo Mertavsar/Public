@@ -40,6 +40,7 @@ r('Bir çalışana 30 dakika iş gelmezse molaya çıkar. ','İşi biten molaya 
 r('<p class="sub">Emrini yaz, ekibe gönder. İşi Claude sohbette yapar, ilerlemesini yukarıdaki ofiste ve emir listesinde izlersin.</p>','<p class="sub">1. Ne istediğini yaz, "Ekibe ver"e bas. 2. Claude yeni sekmede açılır, yazın hazır durur. Gönder\'e bas, işi o yapar. Claude hesabın yoksa ücretsiz açman yeter.</p>')
 r('<button id="send" type="button" disabled>Ekibe gönder</button></div>','<button id="send" type="button">Ekibe ver</button></div>\n      <details class="ekipAyar" id="ekipAyar"><summary>Ofisin adını ve ekibi değiştir</summary><div id="ayarForm"></div></details>')
 r('Bağlanıyor…</span></div>\n  </header>','Ofis açılıyor…</span></div>\n  </header>');r('class="state">Bağlanıyor…','class="state">')
+r('Örn: Yeni video için üç farklı kapak hazırla','Örn: Dükkanım için 5 gönderi fikri bul')
 r('İlk emrini soldan gönder.','İlk emrini yaz, ekibe ver.')
 r('"Örnek ofis: ekip çalışıyor"','"Ekip şu an çalışıyor"')
 r('#orders { max-height: 640px; }','''#orders { max-height: 640px; }
@@ -63,7 +64,7 @@ const claudeAdres = t => { const u = "https://claude.ai/new?q=" + encodeURICompo
 const claudeAc = t => { const w = window.open(claudeAdres(t), "_blank"); if (w) { try { w.opener = null; } catch (e) {} } return !!w; };
 // Otomatik: boşta olan ilk çalışanı seçer, önce görev adı emirde geçene bakar
 function kimYapar(metin) { if (dep !== "oto") return dep; const m = metin.toLocaleLowerCase("tr"); const bul = STAFF.find(s => s.rol.toLocaleLowerCase("tr").split(/[^a-zçğıöşü0-9]+/).some(w => w.length > 2 && m.includes(w))); return (bul || STAFF.find(s => !isWorking(s.id)) || STAFF[0]).id; }
-const istek = o => { const s = STAFF.find(x => x.id === o.departman); return "Sen benim ekibimdesin. Adın " + s.ad + ", görevin " + s.rol + ".\\n\\nİşin: " + o.metin + "\\n\\nSonucu kullanmaya hazır halde ver. Eksik bilgi varsa önce bana sor."; };
+const istek = o => { const s = STAFF.find(x => x.id === o.departman); return "Sen benim ekibimdesin. Adın " + s.ad + ", görevin " + s.rol + ".\\n\\nİşin: " + o.metin + "\\n\\nSonucu kullanmaya hazır halde ver. Yapamadığın bir şey varsa uydurma, yapabildiğin en yakın şeyi söyle. Eksik bilgi varsa önce bana sor."; };
 function esitle() { STAFF.forEach(s => { const acik = emirler.find(o => o.departman === s.id && o.durum === "yapiliyor"), son = emirler.find(o => o.departman === s.id); state[s.id] = acik ? { durum: "calisiyor", is: acik.metin, t: acik.t } : { durum: "bos", is: son ? son.metin : "", t: son ? son.bitis || son.t : 0 }; }); depo.yaz("emirler", emirler); depo.yaz("akis", feed); renderCards(); renderOrders(emirler); if (!feed.length) { const b = document.getElementById("feed"); b.textContent = ""; b.append(el("div", "empty", "Akış boş. İlk iş başladığında burada görünecek.")); } renderFeed(); }
 const akisa = (kim, metin) => { feed = [{ kim, metin, t: Date.now() }, ...feed].slice(0, 25); };
 sendBtn.addEventListener("click", async () => {

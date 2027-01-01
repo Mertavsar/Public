@@ -75,3 +75,15 @@ Selam, logo, "bu videoda" ile başlamak. Teklifi başa koymak. Videonun vermedi�
 - 2, 7, 8. adımlar ofis videosunda eklendi. İki zıt sonuç, izleyiciye iş verme ve yorumu gösterme, batuhaneditscom DhQXKUHoqOl videosundan.
 - Genel giriş kuralları: `marka/videolar/seri/ortak/GIRIS-KURALLARI.md`. Daha çok seçenek gerekirse `viral-hooks`.
 - Kullanıcı ofis videosunun tuttuğunu söyledi (2027-01-01); izlenme ve çıkış saniyesi henüz görülmedi. Rakam gelince bu dosyayı ona göre düzelt.
+
+## Yayın öncesi sınav (hepsi geçmeden "hazır" deme)
+
+Ofis dosyası yayına çıktıktan sonra insanlar ne yapacağını anlamadı. Bir daha olmasın diye:
+
+1. Dosyayı hiç bilmeyen biri gibi aç: indir, çift tıkla, tek iş yaptır. İki adımdan uzunsa kısalt.
+2. Kötü şartları dene: kısıtlı internet, engellenen pencere, telefon, 3 boyut açılmayan cihaz, boş kutu, çok uzun yazı.
+3. Dosya dışarıdan kod çekmesin, gereken her şey içinde olsun.
+4. Linki hesapsız dene, inen dosya elimizdekiyle birebir aynı mı bak.
+5. Videodaki, açıklamadaki ve mesajdaki her sözü dosyayla tek tek karşılaştır.
+6. Hesap isteyen adımı (Claude girişi gibi) kullanıcı kendi hesabında bir kere denemeden mesaj dağıtma.
+7. Denenmeyen ne varsa açıkça söyle.

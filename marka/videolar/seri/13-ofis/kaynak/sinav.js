@@ -1,0 +1,11 @@
+const {chromium,devices}=require('playwright');const D='file://'+__dirname+'/kit/paket.html';
+(async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const t=async(ad,o={},pre)=>{const c=await b.newContext(o),er=[];await c.route('https://claude.ai/**',r=>r.fulfill({body:'ok',contentType:'text/html'}));await c.route(/jsdelivr|googleapis|gstatic/,r=>r.abort());const p=await c.newPage();p.on('pageerror',e=>er.push(e.message.slice(0,80)));if(pre)await p.addInitScript(pre);
+await p.goto(D);await p.waitForTimeout(ad=='3b-yok'?5000:2500);const say=()=>c.pages().slice(1).map(x=>{try{return new URL(x.url()).searchParams.get('q')}catch(e){return x.url()}});
+await p.click('#send');const bos=await p.textContent('#sendState');await p.fill('#emir','Menü & fiyat listesi yaz');await p.click('#send');await p.waitForTimeout(900);
+const q=say();console.log(ad.padEnd(11),'| bos:',bos,'| sekme:',q.length,(q[0]||'').slice(0,70).replace(/\n/g,' '),'| durum:',(await p.textContent('#sendState')).slice(0,90),'| ust:',(await p.textContent('#nowtxt')).slice(0,50),'| hata:',er.join(';'));
+if(ad=='engelli'){await p.evaluate(()=>{window.open=window.__o});await p.click("text=Claude'da aç");await p.waitForTimeout(500);console.log('   yesil dugme sekme:',say().length)}
+if(ad=='pc'){await p.fill('#emir','x '.repeat(4000));await p.click('#send');await p.waitForTimeout(700);console.log('   uzun yazi:',c.pages().at(-1).url().length);await p.click('#ekipAyar summary');await p.fill('#ayarForm input >> nth=0','Bizim Dükkan');await p.click('text=Kaydet');await p.waitForTimeout(2500);console.log('   ad:',await p.textContent('h1'),'| emirler kaldi:',await p.locator('.order').count());await p.evaluate(()=>scrollTo(0,0));}
+await p.screenshot({path:'kit/s_'+ad+'.png'});const tas=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);if(tas>0)console.log('   TASMA',tas);await c.close()};
+await Promise.all([t('pc',{viewport:{width:1280,height:800}}),t('telefon',devices['iPhone 13']),t('engelli',{},()=>{window.__o=window.open.bind(window);window.open=()=>null}),t('3b-yok',{},()=>{HTMLCanvasElement.prototype.getContext=()=>null}),t('depo-yok',{},()=>{Object.defineProperty(window,'localStorage',{get(){throw new Error('x')}})})]);
+await b.close()})().catch(e=>{console.log(e.message);process.exit(1)})
