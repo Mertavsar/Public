@@ -88,3 +88,16 @@ Ofis dosyası yayına çıktıktan sonra insanlar ne yapacağını anlamadı. Bi
 6. Hesap isteyen adımı (Claude girişi gibi) kullanıcı kendi hesabında bir kere denemeden mesaj dağıtma.
 7. Denenmeyen ne varsa açıkça söyle.
 8. Ses: `ortak/ses_temiz.py` ile hazırla, esnetme yapma. Bitmiş videonun sesini ham sesle karşılaştır, yankı ya da metalik ses varsa verme (15-vapur'da kullanıcı yankıyı duydu).
+
+## Göndermeden önce göz denetimi (hepsi geçmeden videoyu gönderme)
+
+Masa videosu, dudaklar kopuk ve insanlar kadrajdan taşmışken "hazır" diye gönderildi; kullanıcı gördü. Küçük kare tablosuna bakmak yetmez.
+
+1. Her plandan en az bir kareyi **tam boy** aç. Yüz görünen her planda ağız, göz, burun, saç, kulak ve elleri yakınlaştırıp bak.
+2. Konuşan herkesin ağzına açık ve kapalı hâlde bak: dudak kopuyor mu, diş taşıyor mu?
+3. Kadraj: baş, el, dirsek, isim ve yazı kenarda kesiliyor mu? Yarım insan kalmasın.
+4. Yazı yüzün, elin ya da önemli eşyanın üstüne biniyor mu?
+5. Kişi ve eşyalar birbirinin içinden geçiyor mu?
+6. İnsan çizimi: çene, saç, kulak, burun, boyun ve kıyafet doğal mı? 3 boyutlu kişilerde `16-masa/kaynak/yuzler.js` ile önden ve yandan tablo çıkar.
+7. Videoyu baştan sona izleyen yabancı gözüyle sor: "İlk neye laf ederdim?" Cevap varsa düzelt.
+8. Bitmiş dosyadan (önizlemeden değil) kareleri yeniden al ve aynı listeyi bir kez daha geç.

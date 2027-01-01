@@ -294,7 +294,7 @@ function kur() {
       if (Y && Y.bak) hb.copy(Y.bak);
       m4.lookAt(hb, k.basYer, UST); q.setFromRotationMatrix(m4); k.nefes.getWorldQuaternion(pq); q.premultiply(pq.invert()); const ac = q.angleTo(q0), SN = 0.7; if (ac > SN) q.slerp(q0, 1 - SN / ac); q.normalize(); k.bas.quaternion.slerp(q, 1 - Math.exp(-dt * (Y ? 11 : 6)));
       k.kirp -= dt; if (k.kirp < 0) k.kirp = 2 + rnd() * 3; const kp = k.kirp < 0.16 ? Math.sin(k.kirp / 0.16 * Math.PI) : 0, asagi = isde && !ko && !yana ? 0.28 : 0; k.kapaklar.forEach(o => o.rotation.x = o.userData.acik + asagi + (0.78 - o.userData.acik - asagi) * kp); k.bebekler.forEach(o => { o.rotation.x += ((asagi ? 0.3 : 0) - o.rotation.x) * Math.min(1, dt * 8); o.rotation.y = Math.sin(t * 0.7 + f * 2) > 0.8 ? 0.12 : 0; });
-      const ac2 = k.konus * (0.35 + 0.65 * Math.abs(Math.sin(t * 9) * Math.sin(t * 5.3 + 1))); k.altD.position.y = -0.011 * ac2; k.icAgiz.scale.y = 0.002 + 0.0085 * ac2; k.icAgiz.position.y = k.icAgiz.userData.y ?? (k.icAgiz.userData.y = k.icAgiz.position.y); k.icAgiz.position.y -= 0.006 * ac2;
+      const ac2 = k.konus * (0.35 + 0.65 * Math.abs(Math.sin(t * 9) * Math.sin(t * 5.3 + 1))); k.agizAc(Y && Y.agiz != null ? Y.agiz : ac2, Y && Y.gul != null ? Y.gul : k.u.gul);
       // eller
       k.kollar.forEach((c, i) => { const s = c.s, by = YM + 0.021; let x, y, z, ry, rx = 0.06;
         const bosX = s * (u.kol === "kenet" ? 0.045 : 0.15), bosZ = u.kol === "kenet" ? 0.43 + (s > 0 ? 0.0 : 0.014) : 0.42, bosR = -s * (u.kol === "kenet" ? 0.95 : 0.3);

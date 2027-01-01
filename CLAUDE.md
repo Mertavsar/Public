@@ -12,3 +12,7 @@ Video kurgusu ajans akışının dışındadır: kullanıcı klip veya seslendir
 DijitalPazarlAI kanalı için her yeni videoda konu, kapak yazısı, seslendirme metni veya sahne
 sırası yazmadan önce `.claude/skills/kanca-formulu/SKILL.md` dosyasını oku ve metni o kontrol
 listesinden geçir. Kullanıcı bunu her videoda istiyor.
+
+**Kullanıcı hatayı senden önce bulmasın** (kullanıcının kalıcı isteği, 2027-01-01: "bana haklısın diyebileceğin bir olay yaratma").
+Bir görüntü, video, dosya ya da mesajı vermeden önce `.claude/skills/kanca-formulu/SKILL.md` içindeki
+"Göndermeden önce göz denetimi" listesini tam boy karelerle uygula. Kusur görürsen önce düzelt, sonra gönder.

@@ -41,7 +41,8 @@
    "Senin emeğin de para, onu da yazıyorum.",
    "En çok hangi rakam sonucu değiştiriyor?",
    "Topladım, bir de tersinden sağlıyorum."
-  ]
+  ],
+  "bicim": "yan"
  },
  {
   "id": "supheci",
@@ -84,7 +85,8 @@
    "İlk tehlike işareti ne olur?",
    "En kötü günü düşünüyorum.",
    "Bir şey gözden kaçmış olabilir."
-  ]
+  ],
+  "bicim": "kivircik"
  },
  {
   "id": "hakem",
@@ -131,7 +133,8 @@
    "Bu itirazı ciddiye alıyorum.",
    "Ortasını bulmak yetmez, haklıyı arıyorum.",
    "Eksik kalan soru var mı?"
-  ]
+  ],
+  "bicim": "geri"
  },
  {
   "id": "musteri",
@@ -220,7 +223,8 @@
    "90 günlük planımı kuruyorum.",
    "Burada senden hızlı olabilirim.",
    "Elinde bende olmayan ne var?"
-  ]
+  ],
+  "bicim": "geri"
  },
  {
   "id": "cesur",
@@ -262,6 +266,7 @@
    "Şüpheci'ye bir cevabım var.",
    "Cesaret ayrı, kumar ayrı.",
    "En küçük ilk adımı arıyorum."
-  ]
+  ],
+  "bicim": "kabarik"
  }
 ]
