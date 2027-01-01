@@ -26,5 +26,5 @@ kur(async()=>{
  const dz=document.createElement('img');dz.id='dosya';dz.src='/gecici/dosya.png';$('#s').append(dz);await dz.decode();goster(dz,W(16,'cümle')-.05,Z.dur);tl.fromTo(dz,{y:160,opacity:0,rotation:0},{y:0,opacity:1,rotation:-3,duration:.45,ease:'power3.out'},W(16,'cümle')-.05);ses(W(16,'cümle')-.05,'kagit',1);
  // yorum kutusu
  const y=document.createElement('div');y.id='yaz';y.innerHTML='<span></span><u>Gönder</u>';$('#s').append(y);goster(y,S(16)+.1,Z.dur);pat(y,S(16)+.1,{dr:0,s:.85,y:40,ses:0,ease:'power3.out'});const mk=W(16,'marka');FR.push(t=>{const n=cl(Math.floor((t-mk)/.09)+1,0,5);y.firstChild.innerHTML='MARKA'.slice(0,n)+(t%1<.5?'<span style="color:#ff6a3c;font-weight:300">|</span>':'')||'&nbsp;'});for(let i=0;i<5;i++)ses(mk+i*.09,'tik',1.1);
- ses(0,'gum',.8);ses(S(1)-.05,'vu',.6);P.slice(1).forEach(([a,t])=>ses(t,'vu',.95));ses(S(3)+.02,'pop',.5);ses(W(3,'yazma')-.1,'kalem',1.5);ses(ge,'pop',.6);ses(ay,'vu',.9);ses(ay+.65,'gum',.6);ses(S(12)+.5,'pir',.5);
+ ses(0,'gum',.8);ses(S(1)-.05,'vu',.6);P.slice(1).forEach(([a,t])=>ses(t,'vu',.5));ses(S(3)+.02,'pop',.5);ses(W(3,'yazma')-.1,'kalem',1.5);ses(ge,'pop',.6);ses(ay,'vu',.9);ses(ay+.65,'gum',.6);ses(S(12)+.5,'pir',.5);
 });

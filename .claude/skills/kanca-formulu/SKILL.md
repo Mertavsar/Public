@@ -87,3 +87,4 @@ Ofis dosyası yayına çıktıktan sonra insanlar ne yapacağını anlamadı. Bi
 5. Videodaki, açıklamadaki ve mesajdaki her sözü dosyayla tek tek karşılaştır.
 6. Hesap isteyen adımı (Claude girişi gibi) kullanıcı kendi hesabında bir kere denemeden mesaj dağıtma.
 7. Denenmeyen ne varsa açıkça söyle.
+8. Ses: `ortak/ses_temiz.py` ile hazırla, esnetme yapma. Bitmiş videonun sesini ham sesle karşılaştır, yankı ya da metalik ses varsa verme (15-vapur'da kullanıcı yankıyı duydu).

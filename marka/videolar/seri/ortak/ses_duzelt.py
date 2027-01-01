@@ -1,3 +1,4 @@
+# KULLANMA: esnetme ve cift tiz ayari sesi yankili yapiyor (15-vapur, kullanici duydu). Yerine ses_temiz.py.
 import subprocess,wave,numpy as np
 SR=48000;H=480
 f=wave.open('ham.wav');a=np.frombuffer(f.readframes(f.getnframes()),'int16').astype(float)/32768
