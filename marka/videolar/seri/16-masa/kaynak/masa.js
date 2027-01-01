@@ -286,12 +286,13 @@ function kur() {
     if (dT >= 0) dT += dt; if (calis) { cT += dt; if (cT > 240 && !icte) bitir(); } if (soz.length) { sozT += dt; if (sozT > soz[0].s) { soz.shift(); sozT = 0; } } else if (bitti >= 0) { bitti += dt; if (bitti > 9) bitti = -1; }
     let konusan = null; if (soz.length) { konusan = soz[0].id; mir = null; } else if (calis && dT > 1.2) { mirT -= dt; if (mirT <= 0) { if (mir) { mir = null; mirT = 0.9; } else { mir = siradaki(); mirT = 1.7 + mir.y.length * 0.03; } } if (mir) konusan = mir.id; } else mir = null;
     ec.offset.y = -Math.floor(t * 5) * 0.0416;
-    for (const id in kisiler) { const k = kisiler[id], u = k.u, isde = calis && (dKim === "masa" || dKim === id), ko = id === konusan, f = k.faz;
-      k.is += ((isde ? 1 : 0) - k.is) * Math.min(1, dt * 4.5); k.konus += ((ko ? 1 : 0) - k.konus) * Math.min(1, dt * 8); const w = k.is;
-      k.nefes.scale.y = 1 + Math.sin(t * 1.4 + f) * 0.0035; k.nefes.rotation.x = 0.015 + w * 0.15 + Math.sin(t * 0.55 + f) * 0.008; k.nefes.rotation.z = Math.sin(t * 0.4 + f) * 0.008; k.nefes.updateWorldMatrix(true, false); k.bas.getWorldPosition(k.basYer);
+    for (const id in kisiler) { const k = kisiler[id], u = k.u, isde = calis && (dKim === "masa" || dKim === id), ko = id === konusan, f = k.faz, Y = window.YONET ? window.YONET(id, k, t) || {} : null; // YONET: yalnız tanıtım videosu çekilirken
+      k.is += ((isde ? 1 : 0) - k.is) * Math.min(1, dt * 4.5); k.konus += ((ko ? 1 : 0) - k.konus) * Math.min(1, dt * 8); if (Y) { k.is = Y.w ?? 0; k.konus = Y.konus ?? 0; } const w = k.is;
+      k.nefes.scale.y = 1 + Math.sin(t * 1.4 + f) * 0.0035; k.nefes.rotation.x = 0.015 + w * 0.15 + Math.sin(t * 0.55 + f) * 0.008; k.nefes.rotation.z = Math.sin(t * 0.4 + f) * 0.008; if (Y) { k.nefes.rotation.x += Y.egil ?? 0; k.kaslar.forEach((o, i) => { o.position.y = Y.kas ?? 0; }); } k.nefes.updateWorldMatrix(true, false); k.bas.getWorldPosition(k.basYer);
       const yana = isde && Math.sin(t * 0.8 + f * 5) > 0.94, kom = UZ[(k.no + 1) % UZ.length].id;
-      if (ko) hb.copy(kam.position); else if (isde) { if (yana) kisiler[kom].bas.getWorldPosition(hb); else hb.copy(k.isYer); } else if (konusan) kisiler[konusan].bas.getWorldPosition(hb); else if (bitti < 0 && Math.sin(t * 0.23 + f * 3) > 0.93) hb.set(0, YM, 0.9); else hb.copy(kam.position);
-      m4.lookAt(hb, k.basYer, UST); q.setFromRotationMatrix(m4); k.nefes.getWorldQuaternion(pq); q.premultiply(pq.invert()); const ac = q.angleTo(q0), SN = 0.7; if (ac > SN) q.slerp(q0, 1 - SN / ac); q.normalize(); k.bas.quaternion.slerp(q, 1 - Math.exp(-dt * 6));
+      if (Y || ko) hb.copy(GOZ); else if (isde) { if (yana) kisiler[kom].bas.getWorldPosition(hb); else hb.copy(k.isYer); } else if (konusan) kisiler[konusan].bas.getWorldPosition(hb); else if (bitti < 0 && Math.sin(t * 0.23 + f * 3) > 0.93) hb.set(0, YM, 0.9); else hb.copy(kam.position);
+      if (Y && Y.bak) hb.copy(Y.bak);
+      m4.lookAt(hb, k.basYer, UST); q.setFromRotationMatrix(m4); k.nefes.getWorldQuaternion(pq); q.premultiply(pq.invert()); const ac = q.angleTo(q0), SN = 0.7; if (ac > SN) q.slerp(q0, 1 - SN / ac); q.normalize(); k.bas.quaternion.slerp(q, 1 - Math.exp(-dt * (Y ? 11 : 6)));
       k.kirp -= dt; if (k.kirp < 0) k.kirp = 2 + rnd() * 3; const kp = k.kirp < 0.16 ? Math.sin(k.kirp / 0.16 * Math.PI) : 0, asagi = isde && !ko && !yana ? 0.28 : 0; k.kapaklar.forEach(o => o.rotation.x = o.userData.acik + asagi + (0.78 - o.userData.acik - asagi) * kp); k.bebekler.forEach(o => { o.rotation.x += ((asagi ? 0.3 : 0) - o.rotation.x) * Math.min(1, dt * 8); o.rotation.y = Math.sin(t * 0.7 + f * 2) > 0.8 ? 0.12 : 0; });
       const ac2 = k.konus * (0.35 + 0.65 * Math.abs(Math.sin(t * 9) * Math.sin(t * 5.3 + 1))); k.altD.position.y = -0.011 * ac2; k.icAgiz.scale.y = 0.002 + 0.0085 * ac2; k.icAgiz.position.y = k.icAgiz.userData.y ?? (k.icAgiz.userData.y = k.icAgiz.position.y); k.icAgiz.position.y -= 0.006 * ac2;
       // eller
@@ -301,9 +302,9 @@ function kur() {
         else if (i === 0) { const sat = (t * 0.55 + f) % 1, str = (Math.floor(t * 0.55 + f) % 5) * 0.014; x = 0.02 - sat * 0.1 - 0.0; x = -x; x = -(0.0 + 0.0) + (0.05 - sat * 0.11); y = YM + 0.05; z = 0.53 - str * 0.6 + Math.sin(t * 15) * 0.003; ry = 0.35; rx = 0.14; }
         else { x = 0.135; y = YM + 0.042 + 0.0; z = 0.47; ry = -0.25; }
         if (!k.ekran && i === 1) { const c = (t * 0.22 + f) % 1, p = c < 0.3 ? Math.sin(c / 0.3 * Math.PI) : 0; x = 0.15 - p * 0.05; y += p * 0.05; }
-        el.set(bosX + (x - bosX) * w, by + (y - by) * w, bosZ + (z - bosZ) * w); const ara = Math.sin(Math.PI * w) * 0.03; el.y += ara; c.kur(el, bosR + (ry - bosR) * w, rx * w, k.nefes.rotation.x);
-        c.parmak.forEach((p, n) => { const vur = k.ekran ? Math.max(0, Math.sin(t * (10 + n * 1.3) + n * 2.1 + i * 1.3 + f)) : 0; p.rotation.x = 0.1 + w * (k.ekran ? 0.06 + vur * 0.3 : i === 0 ? 0.55 : 0.1); });
-        if (i === 0 && k.kalem) { k.kalem.visible = true; if (w > 0.4) { c.el.updateMatrix(); k.kalem.position.set(0.012, -0.046, 0.086).applyMatrix4(c.el.matrix); k.kalem.position.y = Math.max(YM + 0.0215, k.kalem.position.y); k.kalem.rotation.set(-0.55, 0.3, -0.25); } else { k.kalem.position.set(-0.172, YM + 0.0075, 0.6); k.kalem.rotation.set(Math.PI / 2, 0, 0); } } });
+        el.set(bosX + (x - bosX) * w, by + (y - by) * w, bosZ + (z - bosZ) * w); const ara = Math.sin(Math.PI * w) * 0.03; el.y += ara; let dn = bosR + (ry - bosR) * w, yt = rx * w; const J = Y && Y.el && Y.el[i]; if (J) { const p = J.p; el.x += (J.x * s - el.x) * p; el.y += (J.y - el.y) * p; el.z += (J.z - el.z) * p; dn += ((J.ry ?? 0) * s - dn) * p; yt += ((J.rx ?? 0) - yt) * p; } c.kur(el, dn, yt, k.nefes.rotation.x);
+        c.parmak.forEach((p, n) => { const vur = k.ekran ? Math.max(0, Math.sin(t * (10 + n * 1.3) + n * 2.1 + i * 1.3 + f)) : 0; p.rotation.x = 0.1 + w * (k.ekran ? 0.06 + vur * 0.3 : i === 0 ? 0.55 : 0.1); if (J) { const gos = n === (s > 0 ? 0 : 3); p.rotation.x += ((J.isaret && !gos ? 1.5 : J.isaret ? -0.35 : J.yum ?? 0) - p.rotation.x) * J.p; } });
+        if (i === 0 && k.kalem) { k.kalem.visible = true; if (w > 0.4 && !J) { c.el.updateMatrix(); k.kalem.position.set(0.012, -0.046, 0.086).applyMatrix4(c.el.matrix); k.kalem.position.y = Math.max(YM + 0.0215, k.kalem.position.y); k.kalem.rotation.set(-0.55, 0.3, -0.25); } else { k.kalem.position.set(-0.172, YM + 0.0075, 0.6); k.kalem.rotation.set(Math.PI / 2, 0, 0); } } });
       if (k.ekran) k.ekran.material = w > 0.3 ? ekranM : kapali;
       if (k.sayfa) { const c = (t * 0.22 + f) % 1; k.sayfa.rotation.z = w > 0.6 && c > 0.02 && c < 0.3 ? -Math.sin((c - 0.02) / 0.28 * Math.PI) * 1.25 : 0; } }
     let bId = null, bS = "";
@@ -317,6 +318,6 @@ function kur() {
     if (++kareNo > 20 && gd < 0.5 && hafif < 2) { yavas += gd > 0.04 ? 1 : -0.5; if (yavas < 0) yavas = 0; if (yavas > 40) { yavas = 0; hafif++; if (hafif === 1) { r.setPixelRatio(1); sonW = 0; } else { r.shadowMap.autoUpdate = false; } } }
     if (!window.__dur) requestAnimationFrame(kare); }
   ilerle(0.016); r.render(sc, kam); requestAnimationFrame(kare);
-  window.__masa = { THREE, sc, r, kisiler, kam, GOZ, mirildan, bak: (y, p) => { hYaw = yaw = y; hPit = pit = p; }, dinle, bitir, ilerle, ciz: () => r.render(sc, kam), atla: s => { for (let i = 0; i < s * 30; i++) ilerle(1 / 30); r.render(sc, kam); } };
+  window.__masa = { THREE, ben, kagit, YM, sc, r, kisiler, kam, GOZ, mirildan, bak: (y, p) => { hYaw = yaw = y; hPit = pit = p; }, dinle, bitir, ilerle, ciz: () => r.render(sc, kam), atla: s => { for (let i = 0; i < s * 30; i++) ilerle(1 / 30); r.render(sc, kam); } };
   return { odak, dinle, kagit, mirildan, soyle, bitir, sus };
 }

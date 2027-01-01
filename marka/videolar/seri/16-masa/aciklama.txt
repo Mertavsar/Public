@@ -1,0 +1,19 @@
+Yoruma MASA yaz, bu karar masasını sana yollayayım.
+
+600 bin lirayla kahve dükkanı açılır mı? Altı yapay zekaya sordum, kavga ettiler. Sen olsan açar mıydın?
+
+Masada kim var?
+1. Hesapçı: paranın hesabını yapar.
+2. Şüpheci: neyin ters gidebileceğini söyler.
+3. Müşteri: senden alır mı, onu söyler.
+4. Rakip: seni nasıl yeneceğini anlatır.
+5. Cesur: fırsatı gösterir.
+6. Hakem: hepsini dinler, karar kartını yazar.
+
+Araba, iş, ev, dükkan... Kararını yaz, onlar tartışsın.
+
+Bilmen gereken: Hepsi tek bir Claude, her biri kendi alanına göre hazırlandı. Yanılabilirler, son karar senin. Claude hesabı gerekir, ücretsiz hesapta sınırın dolarsa biraz beklersin.
+
+Müzik: "Funkorama" Kevin MacLeod (incompetech.com), CC BY 4.0
+
+#yapayzeka #claude #kararvermek #işfikri

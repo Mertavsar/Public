@@ -1,0 +1,14 @@
+Selam, karar masan hazır 👇
+
+1. "Masayı Aç"a bas.
+2. Claude hesabınla gir. Yoksa ücretsiz aç.
+3. Kararını sayılarla yaz. Örnek: 400 bin TL param var, ikinci el araba alayım mı, kirada oturuyorum.
+4. Sor'a bas. İzin isterse onay ver.
+5. Altısı çalışıp masada cevap verir. Altına yazıp devam edebilirsin.
+
+Bilmen gereken: Yanılabilirler, son karar senin. Sınırın dolarsa biraz bekle, tekrar sor.
+
+Takılırsan buraya yaz.
+
+(Düğmenin linki. ÖNCE sayfayı Paylaş menüsünden herkese aç, yoksa kimsede açılmaz:)
+https://claude.ai/artifact/HiaeBA1arv7SC6KEuBWUHa

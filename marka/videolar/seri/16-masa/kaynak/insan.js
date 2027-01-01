@@ -88,7 +88,7 @@ export function kisiYap(u) {
     const kr = ekle(new THREE.TorusGeometry(R + 0.0024, u.kadin ? 0.0022 : 0.0011, 6, 28, Math.PI), std("#171016"), 0, 0, 0, k); kr.rotation.x = Math.PI / 2; k.userData.acik = -0.62 + u.kapak; k.rotation.x = k.userData.acik; kapaklar.push(k); });
   // kaş
   const kasM = std(u.kasRenk || u.sacRenk, { roughness: 0.9 });
-  [-1, 1].forEach(s => { const t = u.kas; bas.add(cizgi(u, [[s * 0.17, 0.315 + t * 0.13], [s * 0.32, 0.375], [s * 0.45, 0.365 - t * 0.05], [s * 0.56, 0.3 - t * 0.08]], u.kadin ? 0.0052 : 0.0078, 0.001, kasM)); });
+  const kaslar = []; [-1, 1].forEach(s => { const t = u.kas; kaslar.push(cizgi(u, [[s * 0.17, 0.315 + t * 0.13], [s * 0.32, 0.375], [s * 0.45, 0.365 - t * 0.05], [s * 0.56, 0.3 - t * 0.08]], u.kadin ? 0.0052 : 0.0078, 0.001, kasM)); bas.add(kaslar.at(-1)); });
   // ağız: koyu iç + üst ve alt dudak, konuşunca alt dudak iner
   const g0 = u.gul, agizY = -0.5, aD = yon(0, agizY), aP = yuz(aD, u), ag = new THREE.Group(); bas.add(ag);
   const icAgiz = ekle(new THREE.SphereGeometry(1, 20, 14), std("#3a0f14", { roughness: 0.6 }), aP.x, aP.y - 0.001, aP.z - 0.0035, ag); icAgiz.scale.set(0.029, 0.002, 0.007);
@@ -116,5 +116,5 @@ export function kisiYap(u) {
     const dr = V(), d = V(), bk = V(), bil = V(), kutup = V(s * 0.75, -0.62, -0.35);
     return { s, el, parmak, hedef: V(), kur(h, ry, rx = 0, egim = 0) { omuz.z = 0.588 * Math.sin(egim); omuz.y = 0.5 + 0.588 * Math.cos(egim); bil.copy(h); d.copy(h).sub(omuz); let l = d.length(); const mx = (L1 + L2) * 0.995; if (l > mx) { d.multiplyScalar(mx / l); l = mx; bil.copy(omuz).add(d); } d.normalize(); const x = (L1 * L1 - L2 * L2 + l * l) / (2 * l), y = Math.sqrt(Math.max(0, L1 * L1 - x * x)); bk.copy(kutup).addScaledVector(d, -kutup.dot(d)).normalize(); dr.copy(omuz).addScaledVector(d, x).addScaledVector(bk, y); kemik(a, omuz, dr); a.rotateX(Math.PI); kemik(b, dr, bil); b.rotateX(Math.PI); kemik(ms, bil, bil.clone().addScaledVector(yay.copy(dr).sub(bil).normalize(), -0.012)); om.position.copy(omuz); di.position.copy(dr); el.position.copy(bil); el.rotation.set(rx, ry, 0); } }; });
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  return { g, nefes, bas, kapaklar, bebekler, altD, icAgiz, kollar };
+  return { g, nefes, bas, kaslar, kapaklar, bebekler, altD, icAgiz, kollar };
 }

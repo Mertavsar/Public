@@ -1,0 +1,17 @@
+[excited] Altı kişi altı yüz bin lira için kavga ediyor!
+[whispers] Şu soldaki beni batırmaya çalışıyor.
+[mischievously] Onu masaya ben oturttum! Neden mi?
+[playful] Arkadaşlarım değiller, danışman da değiller.
+[whispers] Hepsi yapay zeka.
+[curious] Masaya sordum: Kahve dükkanı açayım mı?
+[serious] Hesapçı: Açtığın gün elinde altmış beş bin kalıyor!
+[worried] Şüpheci: Paran ilk aylarda bitebilir.
+[mischievously] Rakip: Ben dayanırım, sen dayanamazsın!
+[confident] Onu bunun için oturttum: Gerçek rakibimden önce söylesin!
+[excited] Cesur direniyor: Küçük bir tezgahla dene!
+[surprised] Derken Müşteri oyunu değiştiriyor!
+[curious] Son söz Hakem'de. Sence? Aç mı, açma mı?
+[serious] Yapma! Plan tutsa bile maaşından az kazanıyorsun.
+[whispers] Hepsi tek bir Claude, altı ayrı meslek. Yanılabilir, son karar senin.
+[warmly] Araba, iş, ev... Sen neyi sorardın?
+[excited] Yoruma MASA yaz! Bu masayı sana yollayayım.
