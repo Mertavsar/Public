@@ -1,6 +1,6 @@
 Yoruma MARKA yaz, 8 cümleyi ve vapurun çalışan dosyasını sana yollayayım.
 
-Ürün tanıtımı için çekim yapmadan önce bunu dene. Bu vapuru Claude'a sırayla 8 cümle yazarak yaptırdım. Sondaki fırın ve zeytinyağı da aynı cümlelerle çıktı. Senin ürünün, dükkanın ya da araban için de yazabilirsin.
+Ürün tanıtımı için çekim yapmadan önce bunu dene. Bu vapuru Claude bu 8 cümleyle yaptı. Sondaki fırın ve zeytinyağı da aynı cümlelerden çıktı. Senin ürünün, dükkanın ya da araban için de yazabilirsin.
 
 Nasıl yapılıyor?
 1. Dosyayı aç, ürününü yaz.
